@@ -23,7 +23,7 @@ export function PageHero({
   breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#14532D] py-16 sm:py-24 text-white">
+    <section className="relative overflow-hidden bg-neutral-900 py-16 sm:py-24 text-white">
       <div className="absolute inset-0">
         <Image
           src={image}
@@ -31,23 +31,23 @@ export function PageHero({
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-30"
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B2E19]/95 via-[#14532D]/85 to-[#14532D]/65" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/40 to-black/15" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-emerald-100/80"
+            className="mb-5 flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/80"
           >
             <Link href="/" className="hover:text-white transition-colors">
               Home
             </Link>
             {breadcrumbs.map((crumb) => (
               <span key={crumb.label} className="inline-flex items-center gap-1.5">
-                <ChevronRight className="h-3.5 w-3.5 text-emerald-300/60" />
+                <ChevronRight className="h-3.5 w-3.5 text-white/60" />
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
@@ -71,7 +71,7 @@ export function PageHero({
         <h1 className="max-w-3xl font-heading text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
           {description}
         </p>
       </div>

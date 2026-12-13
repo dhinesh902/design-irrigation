@@ -1,9 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Droplets,
+  Sprout,
+  Cpu,
+  SlidersHorizontal,
+  Filter,
+  Gauge,
+  Wrench,
+  Radio,
+} from "lucide-react";
 import { getFeaturedProducts, productCategories } from "@/data/products";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/MotionPrimitives";
+
+const categoryIcons: Record<string, React.ReactNode> = {
+  sprinklers: <Droplets className="h-4 w-4" />,
+  "drip-systems": <Sprout className="h-4 w-4" />,
+  controllers: <Cpu className="h-4 w-4" />,
+  valves: <SlidersHorizontal className="h-4 w-4" />,
+  filters: <Filter className="h-4 w-4" />,
+  pumps: <Gauge className="h-4 w-4" />,
+  "pipes-fittings": <Wrench className="h-4 w-4" />,
+  "sensors-automation": <Radio className="h-4 w-4" />,
+};
 
 export function FeaturedProducts() {
   const featured = getFeaturedProducts();
@@ -19,10 +40,12 @@ export function FeaturedProducts() {
           />
           <Link
             href="/products"
-            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F3F22] transition-colors"
+            className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[#14532D] py-2 pl-5 pr-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1B7F37] transition-colors"
           >
-            Full Product Catalog
-            <ArrowRight className="h-4 w-4" />
+            <span>Full Product Catalog</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#14532D]">
+              <ArrowRight className="h-4 w-4" />
+            </span>
           </Link>
         </div>
 
@@ -32,7 +55,7 @@ export function FeaturedProducts() {
             <Link
               key={cat.slug}
               href={`/products?category=${cat.slug}`}
-              className="rounded-full border border-[#D4E2D6] bg-white px-4 py-1.5 text-xs font-semibold text-[#14532D] hover:border-[#22A447] hover:bg-[#14532D] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E2D6] bg-white px-4 py-1.5 text-xs font-semibold text-[#14532D] hover:border-[#22A447] hover:bg-[#14532D] hover:text-white transition-colors"
             >
               {cat.name}
             </Link>
@@ -43,11 +66,12 @@ export function FeaturedProducts() {
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((product, idx) => (
             <Reveal key={product.id} delay={idx * 0.05}>
-              <div className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E2EBE2] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#22A447]/60 hover:shadow-md">
-                <Link
-                  href={`/products/${product.slug}`}
-                  className="relative h-48 w-full overflow-hidden bg-[#F5F8F5]"
-                >
+              <Link
+                href={`/products/${product.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE7DD] bg-white shadow-[0_8px_26px_rgba(20,83,45,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#22A447]/65 hover:shadow-[0_16px_36px_rgba(20,83,45,0.12)]"
+              >
+                {/* Top Photo with Curved White Bottom Cutout & Floating Icon Badge */}
+                <div className="relative h-48 w-full overflow-hidden bg-[#F5F8F5]">
                   <Image
                     src={product.image}
                     alt={product.name}
@@ -55,37 +79,50 @@ export function FeaturedProducts() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </Link>
+                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#168AAD] shadow-xs backdrop-blur-xs">
+                    {product.categoryName}
+                  </span>
 
-                <div className="flex flex-1 flex-col justify-between p-5">
+                  {/* Curved White Bottom Transition */}
+                  <svg
+                    viewBox="0 0 320 36"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 -bottom-px h-7 w-full"
+                  >
+                    <path
+                      d="M0,26 C95,2 225,2 320,26 L320,36 L0,36 Z"
+                      fill="#FFFFFF"
+                    />
+                  </svg>
+
+                  {/* Circular Category Icon perched on the curve */}
+                  <div className="absolute bottom-1 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] ring-4 ring-white shadow-sm transition-colors group-hover:bg-[#22A447] group-hover:text-white">
+                    {categoryIcons[product.categorySlug] ?? (
+                      <Droplets className="h-4 w-4" />
+                    )}
+                  </div>
+                </div>
+
+                {/* Card Content */}
+                <div className="flex flex-1 flex-col justify-between px-5 pb-5 pt-2">
                   <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#168AAD]">
-                      {product.categoryName}
-                    </span>
-                    <h3 className="mt-1.5 font-heading text-lg font-bold text-[#14532D]">
-                      <Link
-                        href={`/products/${product.slug}`}
-                        className="hover:text-[#22A447] transition-colors"
-                      >
-                        {product.name}
-                      </Link>
+                    <h3 className="font-heading text-base font-bold leading-snug text-[#111827] group-hover:text-[#14532D] transition-colors">
+                      {product.name}
                     </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#4B5563]">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
                       {product.shortDescription}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-[#F0F5F0]">
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#14532D]/20 bg-[#F5F8F5] px-4 py-2 text-sm font-semibold text-[#14532D] group-hover:bg-[#14532D] group-hover:text-white transition-colors"
-                    >
-                      View Product
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
+                  <div className="mt-5 flex items-center justify-between border-t border-[#F0F5F0] pt-3.5 text-xs font-semibold text-[#1B7F37]">
+                    <span>View Product</span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] transition-colors group-hover:bg-[#14532D] group-hover:text-white">
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             </Reveal>
           ))}
         </div>

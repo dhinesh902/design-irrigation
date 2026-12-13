@@ -21,7 +21,6 @@ import {
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { productCategories, products } from "@/data/products";
 import { solutions } from "@/data/solutions";
-import { industries } from "@/data/industries";
 
 const categoryIcons: Record<string, React.ReactNode> = {
   sprinklers: <Droplets className="h-4 w-4 text-[#168AAD]" />,
@@ -109,12 +108,14 @@ export function Header() {
     }
   };
 
-  const navLinkClass = (href: string) =>
-    `inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors rounded-md ${
-      pathname === href
-        ? "text-[#14532D] bg-[#F5F8F5]"
-        : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]/70"
+  const navLinkClass = (href: string) => {
+    const isActive = pathname === href;
+    return `inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold transition-all rounded-full ${
+      isActive
+        ? "bg-[#22A447] text-white shadow-sm"
+        : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]"
     }`;
+  };
 
   return (
     <header
@@ -123,42 +124,17 @@ export function Header() {
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
           ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-[#E2EBE2]"
-          : "bg-white border-b border-[#E2EBE2]/80"
+          : "bg-white/95 backdrop-blur-md border-b border-[#E2EBE2]/60"
       }`}
     >
-      {/* Top utility strip */}
-      <div className="hidden lg:block bg-[#14532D] text-white text-xs">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1.5">
-          <p className="text-emerald-100/90">
-            Precision Water Engineering for Agriculture, Commercial Turf & Smart
-            Landscapes
-          </p>
-          <div className="flex items-center gap-5">
-            <Link
-              href="/resources"
-              className="text-emerald-100 hover:text-white transition-colors"
-            >
-              Technical Guides & Catalogues
-            </Link>
-            <span className="text-emerald-400/50">|</span>
-            <Link
-              href="/contact"
-              className="text-emerald-100 hover:text-white transition-colors"
-            >
-              Request Engineering Consultation
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Nav Bar */}
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <BrandLogo showTagline />
+      {/* Main Clean Single-Row Nav Bar */}
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <BrandLogo />
 
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1"
+          className="hidden lg:flex items-center gap-1.5"
         >
           <Link href="/" className={navLinkClass("/")}>
             Home
@@ -180,11 +156,12 @@ export function Header() {
                 )
               }
               aria-expanded={activeMegaMenu === "products"}
-              className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors rounded-md ${
-                pathname.startsWith("/products") ||
-                activeMegaMenu === "products"
-                  ? "text-[#14532D] bg-[#F5F8F5]"
-                  : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]/70"
+              className={`inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold transition-all rounded-full ${
+                pathname.startsWith("/products")
+                  ? "bg-[#22A447] text-white shadow-sm"
+                  : activeMegaMenu === "products"
+                  ? "bg-[#F5F8F5] text-[#14532D]"
+                  : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]"
               }`}
             >
               Products
@@ -209,11 +186,12 @@ export function Header() {
                 )
               }
               aria-expanded={activeMegaMenu === "solutions"}
-              className={`inline-flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors rounded-md ${
-                pathname.startsWith("/solutions") ||
-                activeMegaMenu === "solutions"
-                  ? "text-[#14532D] bg-[#F5F8F5]"
-                  : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]/70"
+              className={`inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold transition-all rounded-full ${
+                pathname.startsWith("/solutions")
+                  ? "bg-[#22A447] text-white shadow-sm"
+                  : activeMegaMenu === "solutions"
+                  ? "bg-[#F5F8F5] text-[#14532D]"
+                  : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]"
               }`}
             >
               Solutions
@@ -225,11 +203,8 @@ export function Header() {
             </button>
           </div>
 
-          <Link href="/industries" className={navLinkClass("/industries")}>
-            Industries
-          </Link>
-          <Link href="/resources" className={navLinkClass("/resources")}>
-            Resources
+          <Link href="/projects" className={navLinkClass("/projects")}>
+            Our Projects
           </Link>
           <Link href="/contact" className={navLinkClass("/contact")}>
             Contact Us
@@ -237,12 +212,12 @@ export function Header() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
             aria-label="Search products"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2EBE2] bg-white text-[#1F2937] hover:border-[#14532D] hover:text-[#14532D] transition-colors"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2EBE2] bg-white text-[#1F2937] hover:border-[#22A447] hover:text-[#14532D] transition-colors"
           >
             {searchOpen ? (
               <X className="h-4 w-4" />
@@ -253,10 +228,12 @@ export function Header() {
 
           <Link
             href="/contact?subject=Quote%20Request"
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#14532D] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#0F3F22] transition-colors"
+            className="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#1B7F37] py-1.5 pl-1.5 pr-4 text-sm font-semibold text-white shadow-sm hover:bg-[#14532D] transition-colors"
           >
-            Get a Quote
-            <ArrowRight className="h-4 w-4" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#1B7F37]">
+              <ArrowRight className="h-4 w-4" />
+            </span>
+            <span>Get in Touch</span>
           </Link>
 
           <button
@@ -264,7 +241,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-lg border border-[#E2EBE2] text-[#1F2937] hover:bg-[#F5F8F5]"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#E2EBE2] text-[#1F2937] hover:bg-[#F5F8F5]"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />
@@ -288,19 +265,19 @@ export function Header() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search sprinklers, drip emitters, smart controllers, valves, pumps..."
-                  className="w-full rounded-lg border border-[#D1DFD3] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#22A447]/20"
+                  className="w-full rounded-full border border-[#D1DFD3] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#22A447]/20"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-lg bg-[#14532D] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F3F22] transition-colors"
+                className="rounded-full bg-[#1B7F37] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14532D] transition-colors"
               >
                 Search
               </button>
             </form>
 
             {searchResults.length > 0 && (
-              <div className="mt-3 rounded-lg border border-[#E2EBE2] bg-white divide-y divide-[#F0F5F0] shadow-md">
+              <div className="mt-3 rounded-xl border border-[#E2EBE2] bg-white divide-y divide-[#F0F5F0] shadow-md">
                 {searchResults.map((product) => (
                   <Link
                     key={product.id}
@@ -371,7 +348,7 @@ export function Header() {
                   Engineering Support
                 </span>
                 <h4 className="mt-3 font-heading text-lg font-bold text-[#14532D]">
-                  Need System Sizing & Hydraulics?
+                  Need System Sizing &amp; Hydraulics?
                 </h4>
                 <p className="mt-2 text-sm text-[#4B5563] leading-relaxed">
                   Share your site plan and water source details. Our team helps
@@ -381,16 +358,16 @@ export function Header() {
               <div className="mt-5 flex flex-col gap-2">
                 <Link
                   href="/contact?subject=System%20Design%20Enquiry"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#14532D] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F3F22] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1B7F37] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14532D] transition-colors"
                 >
                   Request Technical Quote
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/resources"
-                  className="inline-flex items-center justify-center rounded-lg border border-[#D1DFD3] bg-white px-4 py-2 text-xs font-semibold text-[#14532D] hover:border-[#14532D] transition-colors"
+                  href="/products"
+                  className="inline-flex items-center justify-center rounded-full border border-[#D1DFD3] bg-white px-4 py-2 text-xs font-semibold text-[#14532D] hover:border-[#14532D] transition-colors"
                 >
-                  Browse Catalogues & Guides
+                  Browse Full Catalog
                 </Link>
               </div>
             </div>
@@ -439,30 +416,22 @@ export function Header() {
             <div className="col-span-4 rounded-xl bg-[#14532D] p-6 text-white flex flex-col justify-between">
               <div>
                 <span className="inline-block rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-100">
-                  Industries We Serve
+                  Smart Water Systems
                 </span>
                 <h4 className="mt-3 font-heading text-lg font-bold">
-                  Tailored by Sector
+                  Engineered for Water Efficiency
                 </h4>
-                <ul className="mt-3 space-y-2 text-sm text-emerald-100/90">
-                  {industries.map((ind) => (
-                    <li key={ind.slug}>
-                      <Link
-                        href={`/industries/${ind.slug}`}
-                        className="inline-flex items-center gap-2 hover:text-white transition-colors"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#22A447]" />
-                        {ind.name}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-3 text-sm leading-relaxed text-emerald-100/90">
+                  From drip irrigation materials and pop-up turf sprinklers to
+                  rainwater harvesting and automated smart controllers, our team
+                  delivers turnkey execution.
+                </p>
               </div>
               <Link
-                href="/industries"
+                href="/projects"
                 className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-200 hover:text-white"
               >
-                View All Industries
+                Explore Completed Projects
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -472,7 +441,7 @@ export function Header() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E2EBE2] bg-white max-h-[calc(100vh-4.5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-[#E2EBE2] bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
           <div className="space-y-1 px-4 py-4">
             <Link
               href="/"
@@ -566,16 +535,10 @@ export function Header() {
             </div>
 
             <Link
-              href="/industries"
+              href="/projects"
               className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
             >
-              Industries
-            </Link>
-            <Link
-              href="/resources"
-              className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
-            >
-              Resources
+              Our Projects
             </Link>
             <Link
               href="/contact"
@@ -587,9 +550,9 @@ export function Header() {
             <div className="pt-3">
               <Link
                 href="/contact?subject=Quote%20Request"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#14532D] px-4 py-3 text-sm font-semibold text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1B7F37] px-4 py-3 text-sm font-semibold text-white"
               >
-                Get a Quote
+                Get in Touch
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

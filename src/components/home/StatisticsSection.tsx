@@ -1,7 +1,10 @@
 import { siteConfig } from "@/config/site";
-import { products, productCategories } from "@/data/products";
+import {
+  getFeaturedProducts,
+  products,
+  productCategories,
+} from "@/data/products";
 import { solutions } from "@/data/solutions";
-import { industries } from "@/data/industries";
 import { AnimatedCounter, Reveal } from "@/components/ui/MotionPrimitives";
 
 interface StatCard {
@@ -55,10 +58,10 @@ export function StatisticsSection() {
           caption: "Farms, facilities & landscapes",
         }
       : {
-          label: "Industries Served",
-          value: industries.length,
+          label: "Featured Series",
+          value: getFeaturedProducts().length,
           suffix: "",
-          caption: "Dedicated sector applications",
+          caption: "Flagship lines across all categories",
         },
   ];
 

@@ -32,61 +32,76 @@ export const productCategories: ProductCategory[] = [
     slug: "sprinklers",
     name: "Sprinklers",
     description:
-      "Gear-driven rotors, precision rotary nozzles, and impact sprinklers engineered for uniform turf and field distribution.",
+      "Rotors, MP Rotators, rotary nozzles, spray bodies, bubblers, micro-sprays, ST systems, and hose-end sprinkler kits.",
     image: "/images/products/sprinklers.jpg",
   },
   {
     slug: "drip-systems",
     name: "Drip Irrigation Systems",
     description:
-      "Pressure-compensating inline driplines, emitters, and micro-tubes for direct root-zone hydration.",
+      "Drip distribution lines, dripline, control zone components, emission devices, micro-irrigation, and drip tools.",
     image: "/images/products/drip-systems.jpg",
   },
   {
     slug: "controllers",
     name: "Irrigation Controllers",
     description:
-      "Wi-Fi enabled weather-smart controllers and modular multi-station timers for automated scheduling.",
+      "Hydrawise, two-wire, battery-operated, traditional, and central control water management software.",
     image: "/images/products/controllers.jpg",
   },
   {
     slug: "valves",
     name: "Valves",
     description:
-      "Heavy-duty electric solenoid, hydraulic control, and pressure-regulating valves for reliable zone isolation.",
+      "Electric and brass valves, quick couplers, valve boxes, and complete valve accessories.",
     image: "/images/products/valves.jpg",
   },
   {
     slug: "filters",
     name: "Filters",
     description:
-      "Disc, screen, and hydrocyclone filtration assemblies that protect emitters and nozzles from sediment clogging.",
+      "Filters, filtration assemblies, and site drainage solutions built to protect emitters and turf.",
     image: "/images/products/filters.jpg",
   },
   {
     slug: "pumps",
     name: "Pumps",
     description:
-      "Multistage centrifugal booster and agricultural transfer pump stations built for consistent system pressure.",
+      "Pumps, pump stations, and threaded pump connectors (Type-C and assembly configurations).",
     image: "/images/products/pumps.jpg",
   },
   {
     slug: "pipes-fittings",
     name: "Pipes and Fittings",
     description:
-      "UV-stabilized HDPE, PVC, compression couplers, saddles, and manifold assemblies for leak-free distribution.",
+      "Irrigation pipes, foot batten adaptors with M.S. saddle, coupled bends, coupled tees, end caps, and tools.",
     image: "/images/products/pipes-fittings.jpg",
   },
   {
     slug: "sensors-automation",
     name: "Sensors and Automation",
     description:
-      "Soil moisture probes, rain freeze sensors, flow meters, and wireless telemetry nodes for real-time control.",
+      "Flow sensors, water meters, connected devices, remotes, accessories, and support models.",
     image: "/images/products/sensors-automation.jpg",
   },
 ];
 
-export const products: Product[] = [
+const categoryImageMap: Record<string, string> = {
+  sprinklers: "/images/products/sprinklers.jpg",
+  "drip-systems": "/images/products/drip-systems.jpg",
+  controllers: "/images/products/controllers.jpg",
+  valves: "/images/products/valves.jpg",
+  filters: "/images/products/filters.jpg",
+  pumps: "/images/products/pumps.jpg",
+  "pipes-fittings": "/images/products/pipes-fittings.jpg",
+  "sensors-automation": "/images/products/sensors-automation.jpg",
+};
+
+const categoryNameMap: Record<string, string> = Object.fromEntries(
+  productCategories.map((c) => [c.slug, c.name])
+);
+
+const coreProducts: Product[] = [
   {
     id: "di-spr-01",
     slug: "di-pro-rotor-series",
@@ -600,6 +615,338 @@ export const products: Product[] = [
       "DI-Telemetry Wireless Field Node gateway topology, sensor inputs, and power planning.",
   },
 ];
+
+interface CatalogSeed {
+  slug: string;
+  name: string;
+  categorySlug: string;
+  shortDescription: string;
+}
+
+const catalogSeeds: CatalogSeed[] = [
+  {
+    slug: "bubblers-and-micro-sprays",
+    name: "Bubblers & Micro-Sprays",
+    categorySlug: "sprinklers",
+    shortDescription: "Targeted root-basin bubblers and gentle micro-spray emitters for shrubs, trees, and landscape beds.",
+  },
+  {
+    slug: "rotary-nozzles",
+    name: "Rotary Nozzles",
+    categorySlug: "sprinklers",
+    shortDescription: "Multi-stream rotary nozzles delivering uniform low-precipitation water application.",
+  },
+  {
+    slug: "rotors",
+    name: "ROTORS",
+    categorySlug: "sprinklers",
+    shortDescription: "Pop-up gear-driven turf rotors engineered for medium-to-large lawns, sports fields, and parks.",
+  },
+  {
+    slug: "mp-rotator",
+    name: "MP ROTATOR",
+    categorySlug: "sprinklers",
+    shortDescription: "High-efficiency multi-trajectory rotating streams engineered to minimize runoff and wind drift.",
+  },
+  {
+    slug: "nozzles",
+    name: "NOZZLES",
+    categorySlug: "sprinklers",
+    shortDescription: "Fixed, adjustable, and strip-pattern precision spray nozzles for custom landscape zones.",
+  },
+  {
+    slug: "spray-bodies",
+    name: "SPRAY BODIES",
+    categorySlug: "sprinklers",
+    shortDescription: "Durable pop-up spray head bodies with wiper seals and optional pressure regulation.",
+  },
+  {
+    slug: "st-system",
+    name: "ST SYSTEM",
+    categorySlug: "sprinklers",
+    shortDescription: "Specialized synthetic turf cooling and irrigation sprinkler assembly for athletic fields.",
+  },
+  {
+    slug: "hose-end-sprinklers-and-kits",
+    name: "Hose-End Sprinklers & Kits",
+    categorySlug: "sprinklers",
+    shortDescription: "Portable hose-end sprinklers, stands, and quick-setup field watering kits.",
+  },
+  {
+    slug: "nozzle-model-02",
+    name: "Nozzle Model-02",
+    categorySlug: "sprinklers",
+    shortDescription: "Precision Model-02 irrigation nozzle engineered for consistent throw and droplet uniformity.",
+  },
+  {
+    slug: "drip-distribution",
+    name: "Drip Distribution",
+    categorySlug: "drip-systems",
+    shortDescription: "Complete drip distribution tubing, headers, and lateral networks for agricultural and landscape zones.",
+  },
+  {
+    slug: "control-zone-components",
+    name: "Control Zone Components",
+    categorySlug: "drip-systems",
+    shortDescription: "Pre-configured drip control zone kits combining valve, filter, and pressure regulator.",
+  },
+  {
+    slug: "drip-emission-devices",
+    name: "Drip Emission Devices",
+    categorySlug: "drip-systems",
+    shortDescription: "Point-source drippers, button emitters, and multi-outlet manifolds for targeted root hydration.",
+  },
+  {
+    slug: "drip-tools-and-accessories",
+    name: "Drip Tools & Accessories",
+    categorySlug: "drip-systems",
+    shortDescription: "Hole punches, goof plugs, stakes, couplers, and field service accessories for drip laterals.",
+  },
+  {
+    slug: "dripline",
+    name: "Dripline",
+    categorySlug: "drip-systems",
+    shortDescription: "Inline emitter dripline tubing designed for surface and sub-surface landscape and crop rows.",
+  },
+  {
+    slug: "micro-irrigation",
+    name: "MICRO IRRIGATION",
+    categorySlug: "drip-systems",
+    shortDescription: "Low-volume micro-irrigation emitters, foggers, and micro-sprayers for nurseries and orchards.",
+  },
+  {
+    slug: "brass-valves",
+    name: "Brass Valves",
+    categorySlug: "valves",
+    shortDescription: "Heavy-duty brass irrigation control and isolation valves for high-durability manifolds.",
+  },
+  {
+    slug: "valves-series",
+    name: "VALVES",
+    categorySlug: "valves",
+    shortDescription: "Electric solenoid, hydraulic, and check valves for residential, commercial, and agricultural zones.",
+  },
+  {
+    slug: "quick-couplers",
+    name: "Quick Couplers",
+    categorySlug: "valves",
+    shortDescription: "Heavy-duty quick coupler valves and keys providing instant pressurized water access across turf.",
+  },
+  {
+    slug: "valve-boxes",
+    name: "Valve Boxes",
+    categorySlug: "valves",
+    shortDescription: "Reinforced underground valve boxes and lids protecting manifolds and field connections.",
+  },
+  {
+    slug: "valve-accessories",
+    name: "Valve Accessories",
+    categorySlug: "valves",
+    shortDescription: "Solenoid coils, pressure regulators, manifold fittings, and valve service kits.",
+  },
+  {
+    slug: "controllers-line",
+    name: "Controllers",
+    categorySlug: "controllers",
+    shortDescription: "Automated multi-station irrigation controllers for residential, commercial, and farm scheduling.",
+  },
+  {
+    slug: "hydrawise-controllers",
+    name: "HYDRAWISE CONTROLLERS",
+    categorySlug: "controllers",
+    shortDescription: "Cloud-connected Hydrawise smart irrigation controllers with predictive weather adjustments.",
+  },
+  {
+    slug: "two-wire-controllers",
+    name: "Two-Wire Controllers",
+    categorySlug: "controllers",
+    shortDescription: "Two-wire decoder controller systems engineered for expansive commercial and golf installations.",
+  },
+  {
+    slug: "battery-operated-controllers",
+    name: "Battery Operated Controllers",
+    categorySlug: "controllers",
+    shortDescription: "Waterproof DC latching battery controllers for remote zones without AC power.",
+  },
+  {
+    slug: "traditional-controllers",
+    name: "Traditional Controllers",
+    categorySlug: "controllers",
+    shortDescription: "Dependable dial and digital station timers built for straightforward daily irrigation control.",
+  },
+  {
+    slug: "central-control-water-mgmt",
+    name: "Central Control / Water Mgmt",
+    categorySlug: "controllers",
+    shortDescription: "Centralized multi-site irrigation management platforms for campuses, parks, and estates.",
+  },
+  {
+    slug: "water-management-software",
+    name: "WATER MANAGEMENT SOFTWARE",
+    categorySlug: "controllers",
+    shortDescription: "Irrigation monitoring, scheduling, and flow-reporting software for smart water stewardship.",
+  },
+  {
+    slug: "filters-and-filtration",
+    name: "Filters & Filtration",
+    categorySlug: "filters",
+    shortDescription: "Screen, disc, media, and sand-separator filtration systems protecting downstream emitters.",
+  },
+  {
+    slug: "drainage",
+    name: "Drainage",
+    categorySlug: "filters",
+    shortDescription: "Landscape and turf surface/sub-surface drainage grates, basins, and water routing assemblies.",
+  },
+  {
+    slug: "pumps-and-pump-stations",
+    name: "Pumps & Pump Stations",
+    categorySlug: "pumps",
+    shortDescription: "Pre-packaged booster pump stations and agricultural pumping units for steady operating pressure.",
+  },
+  {
+    slug: "threaded-pump-connector-type-c",
+    name: "Threaded Pump Connector (Type-C)",
+    categorySlug: "pumps",
+    shortDescription: "Precision Type-C threaded pump connector engineered for quick, leak-free mainline coupling.",
+  },
+  {
+    slug: "threaded-pump-connector-assy",
+    name: "Threaded Pump Connector (Assy)",
+    categorySlug: "pumps",
+    shortDescription: "Complete threaded pump connector assembly ready for field pump station installation.",
+  },
+  {
+    slug: "pipes",
+    name: "Pipes",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Agricultural and landscape HDPE, PVC, and lateral irrigation pipes for mainline distribution.",
+  },
+  {
+    slug: "foot-batten-adaptor-ms-saddle",
+    name: "Foot Batten Adaptor with M.S. Saddle",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Heavy-duty foot batten riser adaptor paired with M.S. saddle clamp for field sprinkler stability.",
+  },
+  {
+    slug: "coupled-bend-type-c",
+    name: "Coupled Bend (Type-C)",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Type-C quick-coupled pipe bend allowing rapid directional routing in portable sprinkler lines.",
+  },
+  {
+    slug: "coupled-bend-assy",
+    name: "Coupled Bend (Assy)",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Complete coupled bend assembly with sealing gasket and latch mechanism.",
+  },
+  {
+    slug: "end-cap",
+    name: "End Cap",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Heavy-duty mainline and lateral end cap for secure line termination and flushing access.",
+  },
+  {
+    slug: "coupled-tee",
+    name: "Coupled Tee",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Quick-coupled tee fitting for branching portable and semi-permanent irrigation pipelines.",
+  },
+  {
+    slug: "tools",
+    name: "TOOLS",
+    categorySlug: "pipes-fittings",
+    shortDescription: "Specialized installation wrenches, rotor adjustment keys, pipe cutters, and drip punch tools.",
+  },
+  {
+    slug: "remotes",
+    name: "REMOTES",
+    categorySlug: "sensors-automation",
+    shortDescription: "Handheld wireless field remotes for contractor testing, commissioning, and manual zone activation.",
+  },
+  {
+    slug: "sensors-and-meters",
+    name: "Sensors & Meters",
+    categorySlug: "sensors-automation",
+    shortDescription: "Integrated weather, soil moisture, rain, and flow measurement instrumentation.",
+  },
+  {
+    slug: "sensors",
+    name: "SENSORS",
+    categorySlug: "sensors-automation",
+    shortDescription: "Rain, freeze, wind, and soil sensors designed to halt unnecessary irrigation cycles.",
+  },
+  {
+    slug: "connected-devices",
+    name: "Connected Devices",
+    categorySlug: "sensors-automation",
+    shortDescription: "Wi-Fi modules, cellular gateways, and wireless sensor links for smart irrigation control.",
+  },
+  {
+    slug: "flow-sensors-and-water-meters",
+    name: "Flow Sensors & Water Meters",
+    categorySlug: "sensors-automation",
+    shortDescription: "Inline flow sensors and water meters providing real-time usage tracking and leak protection.",
+  },
+  {
+    slug: "accessories",
+    name: "ACCESSORIES",
+    categorySlug: "sensors-automation",
+    shortDescription: "Electrical wire connectors, surge arrestors, decoders, and system maintenance accessories.",
+  },
+  {
+    slug: "discontinued-models",
+    name: "DISCONTINUED MODELS",
+    categorySlug: "sensors-automation",
+    shortDescription: "Reference and replacement support for legacy irrigation models and spare component matching.",
+  },
+];
+
+const catalogProducts: Product[] = catalogSeeds.map((seed, idx) => ({
+  id: `di-cat-${String(idx + 1).padStart(2, "0")}`,
+  slug: seed.slug,
+  name: seed.name,
+  categorySlug: seed.categorySlug,
+  categoryName: categoryNameMap[seed.categorySlug] || "Irrigation Products",
+  shortDescription: seed.shortDescription,
+  overview: `${seed.name} is supplied by Design Irrigation as part of our ${
+    categoryNameMap[seed.categorySlug] || "irrigation"
+  } product portfolio. Contact our counter sales and technical team for compatible sizing, spares, and project-ready supply.`,
+  image:
+    categoryImageMap[seed.categorySlug] || "/images/products/sprinklers.jpg",
+  featured: false,
+  keyFeatures: [
+    "Supplied for agricultural, commercial turf, and landscape applications",
+    "Compatible with standard Design Irrigation hydraulic and control networks",
+    "Available for counter supply as well as complete field installation",
+  ],
+  specifications: [
+    {
+      label: "Product Category",
+      value: categoryNameMap[seed.categorySlug] || "Irrigation Hardware",
+    },
+    {
+      label: "Sizing & Variants",
+      value: "Multiple diameters, ratings, and configurations available on request",
+    },
+    {
+      label: "Supply Mode",
+      value: "Counter sale & project installation support",
+    },
+  ],
+  applications: [
+    "Agricultural & plantation irrigation",
+    "Commercial landscapes & IT campuses",
+    "Residential lawns, gardens & sports turf",
+  ],
+  relatedSlugs: coreProducts
+    .filter((p) => p.categorySlug === seed.categorySlug)
+    .map((p) => p.slug)
+    .slice(0, 3),
+  datasheetSummary: `${seed.name} product overview and enquiry reference from Design Irrigation.`,
+}));
+
+export const products: Product[] = [...coreProducts, ...catalogProducts];
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

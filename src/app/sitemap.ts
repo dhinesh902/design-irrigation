@@ -2,8 +2,6 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { products } from "@/data/products";
 import { solutions } from "@/data/solutions";
-import { industries } from "@/data/industries";
-import { resources } from "@/data/resources";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
@@ -14,11 +12,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/products",
     "/solutions",
-    "/industries",
-    "/resources",
+    "/projects",
     "/contact",
     "/privacy-policy",
     "/terms",
+    "/faqs",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: now,
@@ -40,25 +38,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const industryRoutes = industries.map((industry) => ({
-    url: `${baseUrl}/industries/${industry.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const resourceRoutes = resources.map((resource) => ({
-    url: `${baseUrl}/resources/${resource.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  return [
-    ...staticRoutes,
-    ...productRoutes,
-    ...solutionRoutes,
-    ...industryRoutes,
-    ...resourceRoutes,
-  ];
+  return [...staticRoutes, ...productRoutes, ...solutionRoutes];
 }

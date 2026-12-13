@@ -10,48 +10,60 @@ export interface ConfigurableStat {
 
 export const siteConfig = {
   name: "Design Irrigation",
-  legalName: "Design Irrigation Solutions",
+  legalName: "Design Irrigation",
   tagline: "Smart Irrigation. Sustainable Future.",
   description:
     "Delivering innovative irrigation solutions for agriculture, landscapes, and efficient water management.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://designirrigation.com",
-  /**
-   * Configurable company background details.
-   * Populate via environment variables or edit directly once verified company records are supplied.
-   */
   companyProfile: {
-    foundedYear: process.env.NEXT_PUBLIC_FOUNDED_YEAR || null,
-    headquartersRegion:
-      process.env.NEXT_PUBLIC_HQ_REGION || "Global & Regional Distribution",
+    foundedYear: "2014",
+    headquartersRegion: "South India",
     certifications: [] as string[],
   },
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info@designirrigation.com",
-    salesEmail:
-      process.env.NEXT_PUBLIC_SALES_EMAIL || "sales@designirrigation.com",
-    supportEmail:
-      process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "support@designirrigation.com",
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+1 (000) 000-0000",
-    phoneDisplayNote: "Configure official phone line in src/config/site.ts",
-    whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "10000000000",
+    email: "designirrigation123@gmail.com",
+    secondaryEmail: "designirrigation66@gmail.com",
+    salesEmail: "designirrigation123@gmail.com",
+    supportEmail: "designirrigation66@gmail.com",
+    phone: "+91 96887 66107",
+    secondaryPhone: "+91 88705 74907",
+    phones: ["+91 96887 66107", "+91 88705 74907"],
+    emails: [
+      "designirrigation123@gmail.com",
+      "designirrigation66@gmail.com",
+    ],
+    whatsappNumber: "919688766107",
     whatsappDefaultMessage:
       "Hello Design Irrigation team, I would like to discuss an irrigation project.",
     address: {
-      line1:
-        process.env.NEXT_PUBLIC_ADDRESS_LINE1 ||
-        "Design Irrigation Corporate Office",
-      line2:
-        process.env.NEXT_PUBLIC_ADDRESS_LINE2 ||
-        "Irrigation Engineering & Hydraulics Center",
-      cityStateZip:
-        process.env.NEXT_PUBLIC_ADDRESS_CITY ||
-        "Configurable Business Address",
-      country: process.env.NEXT_PUBLIC_ADDRESS_COUNTRY || "International",
+      line1: "10/19, Iswaraya Hotel Opp, Brough Road",
+      line2: "Erode, Tamil Nadu",
+      cityStateZip: "Erode, Tamil Nadu",
+      country: "India",
     },
-    businessHours: "Monday – Saturday, 8:30 AM – 6:00 PM",
+    headOffice: {
+      label: "Head Office — Erode",
+      address: "10/19, Iswaraya Hotel Opp, Brough Road, Erode, Tamil Nadu",
+      mapsQuery: "10/19, Iswaraya Hotel Opp, Brough Road, Erode, Tamil Nadu",
+      embedUrl:
+        "https://www.google.com/maps?q=Brough+Road,+Erode,+Tamil+Nadu&output=embed",
+      externalUrl:
+        "https://www.google.com/maps/search/?api=1&query=Brough+Road+Erode+Tamil+Nadu",
+    },
+    branchOffice: {
+      label: "Branch Office — Coimbatore",
+      address:
+        "88/366, Opp Ashirwad Apartment, 5th Street, KK Pudhur, Saibaba Colony, Coimbatore",
+      mapsQuery:
+        "KK Pudhur, Saibaba Colony, Coimbatore, Tamil Nadu",
+      embedUrl:
+        "https://www.google.com/maps?q=KK+Pudhur,+Saibaba+Colony,+Coimbatore,+Tamil+Nadu&output=embed",
+      externalUrl:
+        "https://www.google.com/maps/search/?api=1&query=KK+Pudhur+Saibaba+Colony+Coimbatore",
+    },
+    businessHours: "Mon – Sat: 9:00 AM – 6:00 PM",
     googleMapsEmbedUrl:
-      process.env.NEXT_PUBLIC_MAPS_EMBED_URL ||
-      "https://www.google.com/maps?q=Agricultural+Water+Management&output=embed",
+      "https://www.google.com/maps?q=Brough+Road,+Erode,+Tamil+Nadu&output=embed",
   },
   social: {
     linkedin: "https://www.linkedin.com",
@@ -59,21 +71,10 @@ export const siteConfig = {
     instagram: "https://www.instagram.com",
     x: "https://x.com",
   },
-  /**
-   * Company statistics counters.
-   * Replace null values with verified figures in src/config/site.ts or NEXT_PUBLIC_STAT_* env vars.
-   * When null, the Statistics section prioritizes verified platform/catalog metrics instead of inventing numbers.
-   */
   customAchievements: {
-    yearsOfExperience: process.env.NEXT_PUBLIC_STAT_YEARS
-      ? Number(process.env.NEXT_PUBLIC_STAT_YEARS)
-      : null,
-    projectsCompleted: process.env.NEXT_PUBLIC_STAT_PROJECTS
-      ? Number(process.env.NEXT_PUBLIC_STAT_PROJECTS)
-      : null,
-    customersServed: process.env.NEXT_PUBLIC_STAT_CUSTOMERS
-      ? Number(process.env.NEXT_PUBLIC_STAT_CUSTOMERS)
-      : null,
+    yearsOfExperience: 11,
+    projectsCompleted: 66,
+    customersServed: null,
   },
 };
 

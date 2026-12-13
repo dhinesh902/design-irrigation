@@ -63,6 +63,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: "/di-logo.png",
+    shortcut: "/di-logo.png",
+    apple: "/di-logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -75,6 +80,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.siteUrl,
+    logo: `${siteConfig.siteUrl}/di-logo.png`,
     description: siteConfig.description,
     contactPoint: {
       "@type": "ContactPoint",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -17,20 +18,32 @@ import {
   Gauge,
   Wrench,
   Radio,
+  Trees,
+  CloudRain,
+  Leaf,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { productCategories, products } from "@/data/products";
 import { solutions } from "@/data/solutions";
 
 const categoryIcons: Record<string, React.ReactNode> = {
-  sprinklers: <Droplets className="h-4 w-4 text-[#168AAD]" />,
-  "drip-systems": <Sprout className="h-4 w-4 text-[#22A447]" />,
-  controllers: <Cpu className="h-4 w-4 text-[#14532D]" />,
-  valves: <SlidersHorizontal className="h-4 w-4 text-[#168AAD]" />,
-  filters: <Filter className="h-4 w-4 text-[#14532D]" />,
-  pumps: <Gauge className="h-4 w-4 text-[#168AAD]" />,
-  "pipes-fittings": <Wrench className="h-4 w-4 text-[#22A447]" />,
-  "sensors-automation": <Radio className="h-4 w-4 text-[#168AAD]" />,
+  sprinklers: <Droplets className="h-4 w-4" />,
+  "drip-systems": <Sprout className="h-4 w-4" />,
+  controllers: <Cpu className="h-4 w-4" />,
+  valves: <SlidersHorizontal className="h-4 w-4" />,
+  filters: <Filter className="h-4 w-4" />,
+  pumps: <Gauge className="h-4 w-4" />,
+  "pipes-fittings": <Wrench className="h-4 w-4" />,
+  "sensors-automation": <Radio className="h-4 w-4" />,
+};
+
+const solutionIcons: Record<string, React.ReactNode> = {
+  "agricultural-irrigation": <Sprout className="h-4 w-4" />,
+  "landscape-irrigation": <Trees className="h-4 w-4" />,
+  "drip-irrigation": <Droplets className="h-4 w-4" />,
+  "sprinkler-irrigation": <CloudRain className="h-4 w-4" />,
+  "smart-irrigation-systems": <Cpu className="h-4 w-4" />,
+  "water-management-solutions": <Gauge className="h-4 w-4" />,
 };
 
 export function Header() {
@@ -304,137 +317,257 @@ export function Header() {
 
       {/* Mega Menu: Products */}
       {activeMegaMenu === "products" && (
-        <div className="hidden lg:block absolute left-0 right-0 top-full border-t border-[#E2EBE2] bg-white shadow-xl">
-          <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-8 py-8">
-            <div className="col-span-8">
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#168AAD]">
-                  Product Categories
-                </h3>
-                <Link
-                  href="/products"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] hover:text-[#22A447]"
-                >
-                  View Full Product Catalog
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {productCategories.map((cat) => (
+        <div className="hidden lg:block absolute left-0 right-0 top-full z-50 px-6 pt-2">
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#DCE7DD] bg-white shadow-[0_24px_60px_rgba(20,83,45,0.16)]">
+            <div className="grid grid-cols-12 gap-6 p-7">
+              <div className="col-span-8">
+                <div className="mb-4 flex items-center justify-between border-b border-[#EDF3EE] pb-3">
+                  <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1B7F37]">
+                    <span className="h-[2px] w-6 bg-[#22A447]" />
+                    <span>Our Product Range</span>
+                  </div>
                   <Link
-                    key={cat.slug}
-                    href={`/products?category=${cat.slug}`}
-                    className="group flex items-start gap-3 rounded-lg border border-transparent p-3 hover:border-[#E2EBE2] hover:bg-[#F5F8F5] transition-all"
+                    href="/products"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#F0F9F2] px-3.5 py-1.5 text-xs font-semibold text-[#14532D] hover:bg-[#14532D] hover:text-white transition-colors"
                   >
-                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#F5F8F5] group-hover:bg-white transition-colors">
-                      {categoryIcons[cat.slug]}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-[#14532D] group-hover:text-[#22A447] transition-colors">
-                        {cat.name}
-                      </p>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-[#4B5563]">
-                        {cat.description}
-                      </p>
-                    </div>
+                    <span>View Full Catalog</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                ))}
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  {productCategories.map((cat) => (
+                    <Link
+                      key={cat.slug}
+                      href={`/products?category=${cat.slug}`}
+                      onClick={() => setActiveMegaMenu(null)}
+                      className="group flex items-stretch overflow-hidden rounded-2xl border border-[#E2EBE2] bg-white p-1.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22A447]/65 hover:shadow-md"
+                    >
+                      {/* Left Rounded Thumbnail with Curved White Cutout */}
+                      <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F5F8F5]">
+                        <Image
+                          src={cat.image}
+                          alt={cat.name}
+                          fill
+                          sizes="96px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <svg
+                          viewBox="0 0 24 80"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -right-px h-full w-4"
+                        >
+                          <path
+                            d="M24,0 L12,0 C2,26 2,54 12,80 L24,80 Z"
+                            fill="#FFFFFF"
+                          />
+                        </svg>
+                      </div>
+
+                      {/* Right Icon Badge + Title + Short Description */}
+                      <div className="flex min-w-0 flex-1 items-center gap-2.5 px-2.5 py-1">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] transition-colors group-hover:bg-[#22A447] group-hover:text-white">
+                          {categoryIcons[cat.slug]}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate font-heading text-xs font-bold text-[#111827] group-hover:text-[#14532D]">
+                            {cat.name}
+                          </p>
+                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#4B5563]">
+                            {cat.description}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Spotlight Card */}
+              <div className="relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-[#14532D] p-6 text-white shadow-md">
+                <Image
+                  src="/images/smart-irrigation.jpg"
+                  alt="Smart irrigation engineering support"
+                  fill
+                  sizes="360px"
+                  className="object-cover opacity-30"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E3820] via-[#14532D]/90 to-[#14532D]/70" />
+
+                <div className="relative">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#4ADE80] backdrop-blur-xs">
+                    <Leaf className="h-3 w-3" />
+                    Engineering Support
+                  </span>
+                  <h4 className="mt-4 font-heading text-xl font-extrabold leading-snug text-white">
+                    Need System Sizing &amp; Hydraulics?
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-emerald-100/90">
+                    Share your land area and water source details. Our team
+                    pairs compatible pumps, filtration, valves, and emitters.
+                  </p>
+                </div>
+
+                <div className="relative mt-6 space-y-2.5">
+                  <Link
+                    href="/contact?subject=System%20Design%20Enquiry"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="flex w-full items-center justify-between rounded-full bg-white py-2 pl-5 pr-2 text-xs font-bold text-[#14532D] shadow-sm hover:bg-[#F5F8F5] transition-colors"
+                  >
+                    <span>Request Technical Quote</span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1B7F37] text-white">
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </Link>
+                  <Link
+                    href="/products"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="flex w-full items-center justify-center rounded-full border border-white/25 bg-white/10 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+                  >
+                    Explore All 62 Products
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <div className="col-span-4 rounded-xl bg-[#F5F8F5] p-6 flex flex-col justify-between border border-[#E2EBE2]">
-              <div>
-                <span className="inline-block rounded-full bg-[#14532D]/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#14532D]">
-                  Engineering Support
-                </span>
-                <h4 className="mt-3 font-heading text-lg font-bold text-[#14532D]">
-                  Need System Sizing &amp; Hydraulics?
-                </h4>
-                <p className="mt-2 text-sm text-[#4B5563] leading-relaxed">
-                  Share your site plan and water source details. Our team helps
-                  pair compatible pumps, filtration, valves, and emitters.
-                </p>
-              </div>
-              <div className="mt-5 flex flex-col gap-2">
-                <Link
-                  href="/contact?subject=System%20Design%20Enquiry"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1B7F37] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#14532D] transition-colors"
-                >
-                  Request Technical Quote
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/products"
-                  className="inline-flex items-center justify-center rounded-full border border-[#D1DFD3] bg-white px-4 py-2 text-xs font-semibold text-[#14532D] hover:border-[#14532D] transition-colors"
-                >
-                  Browse Full Catalog
-                </Link>
-              </div>
-            </div>
+            {/* Subtle Bottom Green Wave Accent */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#86EFAC] via-[#22A447] to-[#14532D]" />
           </div>
         </div>
       )}
 
       {/* Mega Menu: Solutions */}
       {activeMegaMenu === "solutions" && (
-        <div className="hidden lg:block absolute left-0 right-0 top-full border-t border-[#E2EBE2] bg-white shadow-xl">
-          <div className="mx-auto grid max-w-7xl grid-cols-12 gap-8 px-8 py-8">
-            <div className="col-span-8">
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#168AAD]">
-                  Integrated Irrigation Solutions
-                </h3>
-                <Link
-                  href="/solutions"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#14532D] hover:text-[#22A447]"
-                >
-                  Explore All Solutions
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {solutions.map((sol) => (
+        <div className="hidden lg:block absolute left-0 right-0 top-full z-50 px-6 pt-2">
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#DCE7DD] bg-white shadow-[0_24px_60px_rgba(20,83,45,0.16)]">
+            <div className="grid grid-cols-12 gap-6 p-7">
+              <div className="col-span-8">
+                <div className="mb-4 flex items-center justify-between border-b border-[#EDF3EE] pb-3">
+                  <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1B7F37]">
+                    <span className="h-[2px] w-6 bg-[#22A447]" />
+                    <span>Integrated Irrigation Solutions</span>
+                  </div>
                   <Link
-                    key={sol.slug}
-                    href={`/solutions#${sol.slug}`}
-                    className="group rounded-lg border border-transparent p-3.5 hover:border-[#E2EBE2] hover:bg-[#F5F8F5] transition-all"
+                    href="/solutions"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#F0F9F2] px-3.5 py-1.5 text-xs font-semibold text-[#14532D] hover:bg-[#14532D] hover:text-white transition-colors"
                   >
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#168AAD]">
-                      {sol.highlightTag}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-[#14532D] group-hover:text-[#22A447] transition-colors">
-                      {sol.title}
-                    </p>
-                    <p className="mt-1 line-clamp-2 text-xs text-[#4B5563]">
-                      {sol.shortDescription}
-                    </p>
+                    <span>Explore All Solutions</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                ))}
+                </div>
+
+                <div className="grid grid-cols-2 gap-3.5">
+                  {solutions.map((sol, idx) => (
+                    <Link
+                      key={sol.slug}
+                      href={`/solutions#${sol.slug}`}
+                      onClick={() => setActiveMegaMenu(null)}
+                      className="group relative flex items-stretch overflow-hidden rounded-2xl border border-[#E2EBE2] bg-white p-1.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22A447]/65 hover:shadow-md"
+                    >
+                      {/* Left Rounded Photo with Curved White Cutout */}
+                      <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-[#F5F8F5]">
+                        <Image
+                          src={sol.heroImage}
+                          alt={sol.title}
+                          fill
+                          sizes="112px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <svg
+                          viewBox="0 0 24 96"
+                          preserveAspectRatio="none"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -right-px h-full w-4"
+                        >
+                          <path
+                            d="M24,0 L12,0 C2,32 2,64 12,96 L24,96 Z"
+                            fill="#FFFFFF"
+                          />
+                        </svg>
+                        <span className="absolute left-1.5 top-1.5 rounded-full bg-[#14532D]/85 px-1.5 py-0.5 font-heading text-[9px] font-bold text-white">
+                          {String(idx + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      {/* Right Icon + Tag + Title + Short Desc */}
+                      <div className="flex min-w-0 flex-1 flex-col justify-between px-3 py-1.5">
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] transition-colors group-hover:bg-[#22A447] group-hover:text-white">
+                              {solutionIcons[sol.slug] ?? (
+                                <Droplets className="h-3.5 w-3.5" />
+                              )}
+                            </span>
+                            <span className="truncate text-[10px] font-bold uppercase tracking-wider text-[#168AAD]">
+                              {sol.highlightTag}
+                            </span>
+                          </div>
+                          <p className="mt-1.5 truncate font-heading text-sm font-bold text-[#111827] group-hover:text-[#14532D]">
+                            {sol.title}
+                          </p>
+                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#4B5563]">
+                            {sol.shortDescription}
+                          </p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Spotlight Card */}
+              <div className="relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-[#14532D] p-6 text-white shadow-md">
+                <Image
+                  src="/images/solutions/landscape.jpg"
+                  alt="Completed smart water systems across South India"
+                  fill
+                  sizes="360px"
+                  className="object-cover opacity-30"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E3820] via-[#14532D]/90 to-[#14532D]/70" />
+
+                <div className="relative">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#4ADE80] backdrop-blur-xs">
+                    <Droplets className="h-3 w-3" />
+                    Smart Water Systems
+                  </span>
+                  <h4 className="mt-4 font-heading text-xl font-extrabold leading-snug text-white">
+                    Engineered for Water Efficiency
+                  </h4>
+                  <p className="mt-2 text-xs leading-relaxed text-emerald-100/90">
+                    From drip irrigation materials and pop-up turf sprinklers to
+                    rainwater harvesting and automated smart controllers, our
+                    team delivers turnkey execution across South India.
+                  </p>
+                </div>
+
+                <div className="relative mt-6 space-y-2.5">
+                  <Link
+                    href="/projects"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="flex w-full items-center justify-between rounded-full bg-white py-2 pl-5 pr-2 text-xs font-bold text-[#14532D] shadow-sm hover:bg-[#F5F8F5] transition-colors"
+                  >
+                    <span>Explore 66+ Completed Projects</span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1B7F37] text-white">
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </Link>
+                  <Link
+                    href="/contact?subject=Solution%20Consultation"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="flex w-full items-center justify-center rounded-full border border-white/25 bg-white/10 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
+                  >
+                    Schedule a Consultation
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <div className="col-span-4 rounded-xl bg-[#14532D] p-6 text-white flex flex-col justify-between">
-              <div>
-                <span className="inline-block rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-100">
-                  Smart Water Systems
-                </span>
-                <h4 className="mt-3 font-heading text-lg font-bold">
-                  Engineered for Water Efficiency
-                </h4>
-                <p className="mt-3 text-sm leading-relaxed text-emerald-100/90">
-                  From drip irrigation materials and pop-up turf sprinklers to
-                  rainwater harvesting and automated smart controllers, our team
-                  delivers turnkey execution.
-                </p>
-              </div>
-              <Link
-                href="/projects"
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-200 hover:text-white"
-              >
-                Explore Completed Projects
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            {/* Subtle Bottom Green Wave Accent */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#86EFAC] via-[#22A447] to-[#14532D]" />
           </div>
         </div>
       )}

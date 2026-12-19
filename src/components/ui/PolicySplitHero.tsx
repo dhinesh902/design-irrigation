@@ -53,10 +53,10 @@ export function PolicySplitHero({
       : HelpCircle;
 
   return (
-    <section className="relative overflow-hidden bg-[#14532D] pt-12 text-white sm:pt-16">
+    <section className="relative overflow-hidden bg-[#2F462F] pt-12 text-white sm:pt-16">
       {/* Subtle architectural geometric accents */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#22A447]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-[#168AAD]/25 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#ECC95B]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-[#607D4F]/30 blur-3xl" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -71,14 +71,14 @@ export function PolicySplitHero({
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-emerald-100/75"
+          className="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-white/75"
         >
           <Link href="/" className="hover:text-white transition-colors">
             Home
           </Link>
-          <ChevronRight className="h-3.5 w-3.5 text-emerald-200/50" />
+          <ChevronRight className="h-3.5 w-3.5 text-white/50" />
           <span>Policies</span>
-          <ChevronRight className="h-3.5 w-3.5 text-emerald-200/50" />
+          <ChevronRight className="h-3.5 w-3.5 text-white/50" />
           <span className="font-semibold text-white">
             {tabs.find((t) => t.id === activeTab)?.label}
           </span>
@@ -87,17 +87,17 @@ export function PolicySplitHero({
         {/* Main 2-Column Hero Grid */}
         <div className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#4ADE80] backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#ECC95B] backdrop-blur-sm">
               <ActiveIcon className="h-3.5 w-3.5" />
               <span>{eyebrow}</span>
             </div>
 
             <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.08]">
               {titlePrefix}{" "}
-              <span className="text-[#4ADE80]">{titleAccent}</span>
+              <span className="text-[#ECC95B]">{titleAccent}</span>
             </h1>
 
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-emerald-50/90 sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
               {description}
             </p>
           </div>
@@ -105,27 +105,27 @@ export function PolicySplitHero({
           {/* Right Glass Summary Card */}
           <div className="lg:col-span-4">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4ADE80]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#ECC95B]">
                 Official Policy Desk
               </p>
               <p className="mt-1.5 text-sm font-semibold text-white">
                 Design Irrigation • Est. 2014
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-emerald-100/80">
+              <p className="mt-1 text-xs leading-relaxed text-white/80">
                 Clear service guidelines, customer data protection, and
                 practical irrigation guidance.
               </p>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="inline-flex items-center gap-1.5 font-medium text-emerald-100 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 font-medium text-white/90 hover:text-white transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#4ADE80]" />
+                  <Mail className="h-3.5 w-3.5 text-[#ECC95B]" />
                   {siteConfig.contact.email}
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1 font-semibold text-[#4ADE80] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 font-semibold text-[#ECC95B] hover:text-white transition-colors"
                 >
                   Enquire
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -146,16 +146,16 @@ export function PolicySplitHero({
                 href={tab.href}
                 className={`relative inline-flex items-center gap-2 rounded-t-xl px-5 py-3.5 text-xs font-bold transition-all sm:text-sm ${
                   isActive
-                    ? "bg-[#F5F8F5] text-[#14532D] shadow-sm"
-                    : "bg-white/10 text-emerald-100 hover:bg-white/20 hover:text-white"
+                    ? "bg-[#FAF8F2] text-[#2F462F] shadow-sm"
+                    : "bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
                 }`}
               >
                 {isActive && (
-                  <span className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-[#22A447]" />
+                  <span className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-[#ECC95B]" />
                 )}
                 <Icon
                   className={`h-4 w-4 ${
-                    isActive ? "text-[#22A447]" : "text-emerald-200"
+                    isActive ? "text-[#D6B13A]" : "text-white/75"
                   }`}
                 />
                 <span>{tab.label}</span>

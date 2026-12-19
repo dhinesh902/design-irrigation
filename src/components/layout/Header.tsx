@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -20,30 +19,33 @@ import {
   Radio,
   Trees,
   CloudRain,
-  Leaf,
+  Mail,
+  Phone,
+  Globe,
 } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { siteConfig } from "@/config/site";
 import { productCategories, products } from "@/data/products";
 import { solutions } from "@/data/solutions";
 
 const categoryIcons: Record<string, React.ReactNode> = {
-  sprinklers: <Droplets className="h-4 w-4" />,
-  "drip-systems": <Sprout className="h-4 w-4" />,
-  controllers: <Cpu className="h-4 w-4" />,
-  valves: <SlidersHorizontal className="h-4 w-4" />,
-  filters: <Filter className="h-4 w-4" />,
-  pumps: <Gauge className="h-4 w-4" />,
-  "pipes-fittings": <Wrench className="h-4 w-4" />,
-  "sensors-automation": <Radio className="h-4 w-4" />,
+  sprinklers: <Droplets className="h-5 w-5" strokeWidth={1.6} />,
+  "drip-systems": <Sprout className="h-5 w-5" strokeWidth={1.6} />,
+  controllers: <Cpu className="h-5 w-5" strokeWidth={1.6} />,
+  valves: <SlidersHorizontal className="h-5 w-5" strokeWidth={1.6} />,
+  filters: <Filter className="h-5 w-5" strokeWidth={1.6} />,
+  pumps: <Gauge className="h-5 w-5" strokeWidth={1.6} />,
+  "pipes-fittings": <Wrench className="h-5 w-5" strokeWidth={1.6} />,
+  "sensors-automation": <Radio className="h-5 w-5" strokeWidth={1.6} />,
 };
 
 const solutionIcons: Record<string, React.ReactNode> = {
-  "agricultural-irrigation": <Sprout className="h-4 w-4" />,
-  "landscape-irrigation": <Trees className="h-4 w-4" />,
-  "drip-irrigation": <Droplets className="h-4 w-4" />,
-  "sprinkler-irrigation": <CloudRain className="h-4 w-4" />,
-  "smart-irrigation-systems": <Cpu className="h-4 w-4" />,
-  "water-management-solutions": <Gauge className="h-4 w-4" />,
+  "agricultural-irrigation": <Sprout className="h-5 w-5" strokeWidth={1.6} />,
+  "landscape-irrigation": <Trees className="h-5 w-5" strokeWidth={1.6} />,
+  "drip-irrigation": <Droplets className="h-5 w-5" strokeWidth={1.6} />,
+  "sprinkler-irrigation": <CloudRain className="h-5 w-5" strokeWidth={1.6} />,
+  "smart-irrigation-systems": <Cpu className="h-5 w-5" strokeWidth={1.6} />,
+  "water-management-solutions": <Gauge className="h-5 w-5" strokeWidth={1.6} />,
 };
 
 export function Header() {
@@ -123,10 +125,10 @@ export function Header() {
 
   const navLinkClass = (href: string) => {
     const isActive = pathname === href;
-    return `inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold transition-all rounded-full ${
+    return `relative inline-flex items-center gap-1 rounded-xs px-3 py-2 text-sm font-medium transition-colors ${
       isActive
-        ? "bg-[#22A447] text-white shadow-sm"
-        : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]"
+        ? "font-semibold text-[#2F462F] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
+        : "text-[#4B5563] hover:bg-[#FAF8F2] hover:text-[#2F462F]"
     }`;
   };
 
@@ -134,20 +136,128 @@ export function Header() {
     <header
       ref={headerRef}
       onMouseLeave={() => setActiveMegaMenu(null)}
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-300 ${
         scrolled
-          ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-[#E2EBE2]"
-          : "bg-white/95 backdrop-blur-md border-b border-[#E2EBE2]/60"
+          ? "shadow-[0_6px_24px_rgba(29,45,27,0.08)]"
+          : "border-b border-[#EFECE2]"
       }`}
     >
-      {/* Main Clean Single-Row Nav Bar */}
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <BrandLogo />
+      {/* Tier 1: Warm Cream Top Utility Bar matching Reference Screenshot */}
+      <div className="border-b border-[#EFECE2] bg-[#FAF8F2] text-xs text-[#5A6558]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
+          {/* Left: Welcome & Social Icons */}
+          <div className="flex items-center gap-6">
+            <span className="font-medium text-[#5A6558]">
+              Welcome to {siteConfig.name}.
+            </span>
 
-        {/* Desktop Navigation */}
+            <div className="hidden sm:flex items-center gap-3.5 text-[#5A6558]">
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Design Irrigation on LinkedIn"
+                className="hover:text-[#2F462F] transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.social.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Design Irrigation on YouTube"
+                className="hover:text-[#2F462F] transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Design Irrigation on Instagram"
+                className="hover:text-[#2F462F] transition-colors"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-3.5 w-3.5"
+                  aria-hidden="true"
+                >
+                  <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.social.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Design Irrigation Updates"
+                className="hover:text-[#2F462F] transition-colors"
+              >
+                <Globe className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right: Email, Phone & Search Icon */}
+          <div className="flex items-center gap-4 sm:gap-6">
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-[#2F462F] transition-colors"
+            >
+              <Mail className="h-3.5 w-3.5 text-[#5C7A4D]" />
+              <span>{siteConfig.contact.email}</span>
+            </a>
+
+            <a
+              href="tel:+919688766107"
+              className="inline-flex items-center gap-1.5 font-medium hover:text-[#2F462F] transition-colors"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#5C7A4D]" />
+              <span>{siteConfig.contact.phone}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen((v) => !v)}
+              aria-label="Search products"
+              className="inline-flex h-6 w-6 items-center justify-center rounded text-[#5A6558] hover:text-[#2F462F] transition-colors"
+            >
+              {searchOpen ? (
+                <X className="h-3.5 w-3.5" />
+              ) : (
+                <Search className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Tier 2: Crisp White Main Navigation Bar (Centered Links + Right Logo on Desktop) */}
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Mobile Logo (Left) + Desktop Spacer for Centered Nav Balance */}
+        <div className="lg:hidden">
+          <BrandLogo />
+        </div>
+        <div className="hidden lg:block w-44" aria-hidden="true" />
+
+        {/* Desktop Centered Clean Text Navigation with Gold Underline */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-1.5"
+          className="hidden lg:flex items-center gap-8"
         >
           <Link href="/" className={navLinkClass("/")}>
             Home
@@ -156,7 +266,7 @@ export function Header() {
             About Us
           </Link>
 
-          {/* Products Mega Trigger */}
+          {/* Products Dropdown Trigger + Anchored Hover Card */}
           <div
             onMouseEnter={() => setActiveMegaMenu("products")}
             className="relative"
@@ -169,24 +279,61 @@ export function Header() {
                 )
               }
               aria-expanded={activeMegaMenu === "products"}
-              className={`inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold transition-all rounded-full ${
-                pathname.startsWith("/products")
-                  ? "bg-[#22A447] text-white shadow-sm"
-                  : activeMegaMenu === "products"
-                  ? "bg-[#F5F8F5] text-[#14532D]"
-                  : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]"
+              className={`relative inline-flex items-center gap-1.5 rounded-xs px-3 py-2 text-sm font-medium transition-colors ${
+                activeMegaMenu === "products"
+                  ? "bg-[#FAF8F2] font-semibold text-[#2F462F]"
+                  : pathname.startsWith("/products")
+                  ? "font-semibold text-[#2F462F] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
+                  : "text-[#4B5563] hover:bg-[#FAF8F2] hover:text-[#2F462F]"
               }`}
             >
               Products
               <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
                   activeMegaMenu === "products" ? "rotate-180" : ""
                 }`}
               />
             </button>
+
+            {activeMegaMenu === "products" && (
+              <div className="absolute left-0 top-full z-50 w-[370px] pt-1">
+                <div className="overflow-hidden rounded-xs border border-[#E6E2D5] bg-white shadow-[0_18px_45px_rgba(29,45,27,0.12)]">
+                  <div className="divide-y divide-[#F5F2E9] p-2.5">
+                    {productCategories.map((cat) => (
+                      <Link
+                        key={cat.slug}
+                        href={`/products?category=${cat.slug}`}
+                        onClick={() => setActiveMegaMenu(null)}
+                        className="group flex items-center gap-3.5 rounded-xs px-3 py-2.5 transition-colors hover:bg-[#FAF8F2]"
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xs bg-[#FAF8F2] text-[#2F462F] transition-colors group-hover:bg-[#2F462F] group-hover:text-[#ECC95B]">
+                          {categoryIcons[cat.slug]}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate font-heading text-sm font-semibold text-[#1D2D1B] group-hover:text-[#2F462F]">
+                            {cat.name}
+                          </p>
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[#5A6558]">
+                            {cat.description}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    href="/products"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="flex items-center justify-between border-t border-[#E6E2D5] bg-[#FAF8F2] px-5 py-2.5 text-xs font-semibold text-[#2F462F] hover:bg-[#ECC95B] hover:text-[#1D2D1B] transition-colors"
+                  >
+                    <span>Explore All {products.length} Products</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Solutions Mega Trigger */}
+          {/* Solutions Dropdown Trigger + Anchored Hover Card */}
           <div
             onMouseEnter={() => setActiveMegaMenu("solutions")}
             className="relative"
@@ -199,21 +346,60 @@ export function Header() {
                 )
               }
               aria-expanded={activeMegaMenu === "solutions"}
-              className={`inline-flex items-center gap-1 px-4 py-2 text-sm font-semibold transition-all rounded-full ${
-                pathname.startsWith("/solutions")
-                  ? "bg-[#22A447] text-white shadow-sm"
-                  : activeMegaMenu === "solutions"
-                  ? "bg-[#F5F8F5] text-[#14532D]"
-                  : "text-[#1F2937] hover:text-[#14532D] hover:bg-[#F5F8F5]"
+              className={`relative inline-flex items-center gap-1.5 rounded-xs px-3 py-2 text-sm font-medium transition-colors ${
+                activeMegaMenu === "solutions"
+                  ? "bg-[#FAF8F2] font-semibold text-[#2F462F]"
+                  : pathname.startsWith("/solutions")
+                  ? "font-semibold text-[#2F462F] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
+                  : "text-[#4B5563] hover:bg-[#FAF8F2] hover:text-[#2F462F]"
               }`}
             >
               Solutions
               <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
                   activeMegaMenu === "solutions" ? "rotate-180" : ""
                 }`}
               />
             </button>
+
+            {activeMegaMenu === "solutions" && (
+              <div className="absolute left-0 top-full z-50 w-[370px] pt-1">
+                <div className="overflow-hidden rounded-xs border border-[#E6E2D5] bg-white shadow-[0_18px_45px_rgba(29,45,27,0.12)]">
+                  <div className="divide-y divide-[#F5F2E9] p-2.5">
+                    {solutions.map((sol) => (
+                      <Link
+                        key={sol.slug}
+                        href={`/solutions#${sol.slug}`}
+                        onClick={() => setActiveMegaMenu(null)}
+                        className="group flex items-center gap-3.5 rounded-xs px-3 py-2.5 transition-colors hover:bg-[#FAF8F2]"
+                      >
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xs bg-[#FAF8F2] text-[#2F462F] transition-colors group-hover:bg-[#2F462F] group-hover:text-[#ECC95B]">
+                          {solutionIcons[sol.slug] ?? (
+                            <Droplets className="h-5 w-5" strokeWidth={1.6} />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate font-heading text-sm font-semibold text-[#1D2D1B] group-hover:text-[#2F462F]">
+                            {sol.title}
+                          </p>
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[#5A6558]">
+                            {sol.shortDescription}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    href="/solutions"
+                    onClick={() => setActiveMegaMenu(null)}
+                    className="flex items-center justify-between border-t border-[#E6E2D5] bg-[#FAF8F2] px-5 py-2.5 text-xs font-semibold text-[#2F462F] hover:bg-[#ECC95B] hover:text-[#1D2D1B] transition-colors"
+                  >
+                    <span>Explore All Solutions</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
 
           <Link href="/projects" className={navLinkClass("/projects")}>
@@ -224,37 +410,18 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2.5 sm:gap-3">
-          <button
-            type="button"
-            onClick={() => setSearchOpen((v) => !v)}
-            aria-label="Search products"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2EBE2] bg-white text-[#1F2937] hover:border-[#22A447] hover:text-[#14532D] transition-colors"
-          >
-            {searchOpen ? (
-              <X className="h-4 w-4" />
-            ) : (
-              <Search className="h-4 w-4" />
-            )}
-          </button>
-
-          <Link
-            href="/contact?subject=Quote%20Request"
-            className="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#1B7F37] py-1.5 pl-1.5 pr-4 text-sm font-semibold text-white shadow-sm hover:bg-[#14532D] transition-colors"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#1B7F37]">
-              <ArrowRight className="h-4 w-4" />
-            </span>
-            <span>Get in Touch</span>
-          </Link>
+        {/* Desktop Right-Aligned Brand Logo + Mobile Menu Trigger */}
+        <div className="flex items-center gap-2.5">
+          <div className="hidden lg:block">
+            <BrandLogo showTagline />
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#E2EBE2] text-[#1F2937] hover:bg-[#F5F8F5]"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-md border border-[#E6E2D5] text-[#2F462F] hover:bg-[#FAF8F2]"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />
@@ -267,46 +434,46 @@ export function Header() {
 
       {/* Global Search Drawer */}
       {searchOpen && (
-        <div className="border-t border-[#E2EBE2] bg-[#F5F8F5] px-4 py-4 sm:px-6">
+        <div className="border-t border-[#EFECE2] bg-[#FAF8F2] px-4 py-4 sm:px-6">
           <div className="mx-auto max-w-3xl">
             <form onSubmit={handleSearchSubmit} className="relative flex gap-2">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4B5563]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6558]" />
                 <input
                   ref={searchInputRef}
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search sprinklers, drip emitters, smart controllers, valves, pumps..."
-                  className="w-full rounded-full border border-[#D1DFD3] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#22A447]/20"
+                  className="w-full rounded-md border border-[#DFDACB] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#ECC95B] focus:outline-none focus:ring-2 focus:ring-[#ECC95B]/30"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-full bg-[#1B7F37] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#14532D] transition-colors"
+                className="rounded-md bg-[#ECC95B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#1D2D1B] hover:bg-[#F5D673] transition-colors"
               >
                 Search
               </button>
             </form>
 
             {searchResults.length > 0 && (
-              <div className="mt-3 rounded-xl border border-[#E2EBE2] bg-white divide-y divide-[#F0F5F0] shadow-md">
+              <div className="mt-3 rounded-lg border border-[#E6E2D5] bg-white divide-y divide-[#F3F0E6] shadow-md">
                 {searchResults.map((product) => (
                   <Link
                     key={product.id}
                     href={`/products/${product.slug}`}
                     onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between px-4 py-2.5 hover:bg-[#F5F8F5] transition-colors"
+                    className="flex items-center justify-between px-4 py-2.5 hover:bg-[#FAF8F2] transition-colors"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#14532D]">
+                      <p className="text-sm font-semibold text-[#2F462F]">
                         {product.name}
                       </p>
-                      <p className="text-xs text-[#4B5563]">
+                      <p className="text-xs text-[#5A6558]">
                         {product.categoryName}
                       </p>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-[#22A447]" />
+                    <ArrowRight className="h-4 w-4 text-[#C89D28]" />
                   </Link>
                 ))}
               </div>
@@ -315,281 +482,23 @@ export function Header() {
         </div>
       )}
 
-      {/* Mega Menu: Products */}
-      {activeMegaMenu === "products" && (
-        <div className="hidden lg:block absolute left-0 right-0 top-full z-50 px-6 pt-2">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#DCE7DD] bg-white shadow-[0_24px_60px_rgba(20,83,45,0.16)]">
-            <div className="grid grid-cols-12 gap-6 p-7">
-              <div className="col-span-8">
-                <div className="mb-4 flex items-center justify-between border-b border-[#EDF3EE] pb-3">
-                  <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1B7F37]">
-                    <span className="h-[2px] w-6 bg-[#22A447]" />
-                    <span>Our Product Range</span>
-                  </div>
-                  <Link
-                    href="/products"
-                    onClick={() => setActiveMegaMenu(null)}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F0F9F2] px-3.5 py-1.5 text-xs font-semibold text-[#14532D] hover:bg-[#14532D] hover:text-white transition-colors"
-                  >
-                    <span>View Full Catalog</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  {productCategories.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/products?category=${cat.slug}`}
-                      onClick={() => setActiveMegaMenu(null)}
-                      className="group flex items-stretch overflow-hidden rounded-2xl border border-[#E2EBE2] bg-white p-1.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22A447]/65 hover:shadow-md"
-                    >
-                      {/* Left Rounded Thumbnail with Curved White Cutout */}
-                      <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F5F8F5]">
-                        <Image
-                          src={cat.image}
-                          alt={cat.name}
-                          fill
-                          sizes="96px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                        <svg
-                          viewBox="0 0 24 80"
-                          preserveAspectRatio="none"
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-y-0 -right-px h-full w-4"
-                        >
-                          <path
-                            d="M24,0 L12,0 C2,26 2,54 12,80 L24,80 Z"
-                            fill="#FFFFFF"
-                          />
-                        </svg>
-                      </div>
-
-                      {/* Right Icon Badge + Title + Short Description */}
-                      <div className="flex min-w-0 flex-1 items-center gap-2.5 px-2.5 py-1">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] transition-colors group-hover:bg-[#22A447] group-hover:text-white">
-                          {categoryIcons[cat.slug]}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="truncate font-heading text-xs font-bold text-[#111827] group-hover:text-[#14532D]">
-                            {cat.name}
-                          </p>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#4B5563]">
-                            {cat.description}
-                          </p>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right Spotlight Card */}
-              <div className="relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-[#14532D] p-6 text-white shadow-md">
-                <Image
-                  src="/images/smart-irrigation.jpg"
-                  alt="Smart irrigation engineering support"
-                  fill
-                  sizes="360px"
-                  className="object-cover opacity-30"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E3820] via-[#14532D]/90 to-[#14532D]/70" />
-
-                <div className="relative">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#4ADE80] backdrop-blur-xs">
-                    <Leaf className="h-3 w-3" />
-                    Engineering Support
-                  </span>
-                  <h4 className="mt-4 font-heading text-xl font-extrabold leading-snug text-white">
-                    Need System Sizing &amp; Hydraulics?
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-emerald-100/90">
-                    Share your land area and water source details. Our team
-                    pairs compatible pumps, filtration, valves, and emitters.
-                  </p>
-                </div>
-
-                <div className="relative mt-6 space-y-2.5">
-                  <Link
-                    href="/contact?subject=System%20Design%20Enquiry"
-                    onClick={() => setActiveMegaMenu(null)}
-                    className="flex w-full items-center justify-between rounded-full bg-white py-2 pl-5 pr-2 text-xs font-bold text-[#14532D] shadow-sm hover:bg-[#F5F8F5] transition-colors"
-                  >
-                    <span>Request Technical Quote</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1B7F37] text-white">
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </Link>
-                  <Link
-                    href="/products"
-                    onClick={() => setActiveMegaMenu(null)}
-                    className="flex w-full items-center justify-center rounded-full border border-white/25 bg-white/10 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
-                  >
-                    Explore All 62 Products
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Subtle Bottom Green Wave Accent */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#86EFAC] via-[#22A447] to-[#14532D]" />
-          </div>
-        </div>
-      )}
-
-      {/* Mega Menu: Solutions */}
-      {activeMegaMenu === "solutions" && (
-        <div className="hidden lg:block absolute left-0 right-0 top-full z-50 px-6 pt-2">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-[#DCE7DD] bg-white shadow-[0_24px_60px_rgba(20,83,45,0.16)]">
-            <div className="grid grid-cols-12 gap-6 p-7">
-              <div className="col-span-8">
-                <div className="mb-4 flex items-center justify-between border-b border-[#EDF3EE] pb-3">
-                  <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#1B7F37]">
-                    <span className="h-[2px] w-6 bg-[#22A447]" />
-                    <span>Integrated Irrigation Solutions</span>
-                  </div>
-                  <Link
-                    href="/solutions"
-                    onClick={() => setActiveMegaMenu(null)}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F0F9F2] px-3.5 py-1.5 text-xs font-semibold text-[#14532D] hover:bg-[#14532D] hover:text-white transition-colors"
-                  >
-                    <span>Explore All Solutions</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3.5">
-                  {solutions.map((sol, idx) => (
-                    <Link
-                      key={sol.slug}
-                      href={`/solutions#${sol.slug}`}
-                      onClick={() => setActiveMegaMenu(null)}
-                      className="group relative flex items-stretch overflow-hidden rounded-2xl border border-[#E2EBE2] bg-white p-1.5 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22A447]/65 hover:shadow-md"
-                    >
-                      {/* Left Rounded Photo with Curved White Cutout */}
-                      <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-[#F5F8F5]">
-                        <Image
-                          src={sol.heroImage}
-                          alt={sol.title}
-                          fill
-                          sizes="112px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                        <svg
-                          viewBox="0 0 24 96"
-                          preserveAspectRatio="none"
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-y-0 -right-px h-full w-4"
-                        >
-                          <path
-                            d="M24,0 L12,0 C2,32 2,64 12,96 L24,96 Z"
-                            fill="#FFFFFF"
-                          />
-                        </svg>
-                        <span className="absolute left-1.5 top-1.5 rounded-full bg-[#14532D]/85 px-1.5 py-0.5 font-heading text-[9px] font-bold text-white">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                      </div>
-
-                      {/* Right Icon + Tag + Title + Short Desc */}
-                      <div className="flex min-w-0 flex-1 flex-col justify-between px-3 py-1.5">
-                        <div>
-                          <div className="flex items-center gap-1.5">
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] transition-colors group-hover:bg-[#22A447] group-hover:text-white">
-                              {solutionIcons[sol.slug] ?? (
-                                <Droplets className="h-3.5 w-3.5" />
-                              )}
-                            </span>
-                            <span className="truncate text-[10px] font-bold uppercase tracking-wider text-[#168AAD]">
-                              {sol.highlightTag}
-                            </span>
-                          </div>
-                          <p className="mt-1.5 truncate font-heading text-sm font-bold text-[#111827] group-hover:text-[#14532D]">
-                            {sol.title}
-                          </p>
-                          <p className="mt-0.5 line-clamp-1 text-[11px] text-[#4B5563]">
-                            {sol.shortDescription}
-                          </p>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right Spotlight Card */}
-              <div className="relative col-span-4 flex flex-col justify-between overflow-hidden rounded-2xl bg-[#14532D] p-6 text-white shadow-md">
-                <Image
-                  src="/images/solutions/landscape.jpg"
-                  alt="Completed smart water systems across South India"
-                  fill
-                  sizes="360px"
-                  className="object-cover opacity-30"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E3820] via-[#14532D]/90 to-[#14532D]/70" />
-
-                <div className="relative">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#4ADE80] backdrop-blur-xs">
-                    <Droplets className="h-3 w-3" />
-                    Smart Water Systems
-                  </span>
-                  <h4 className="mt-4 font-heading text-xl font-extrabold leading-snug text-white">
-                    Engineered for Water Efficiency
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-emerald-100/90">
-                    From drip irrigation materials and pop-up turf sprinklers to
-                    rainwater harvesting and automated smart controllers, our
-                    team delivers turnkey execution across South India.
-                  </p>
-                </div>
-
-                <div className="relative mt-6 space-y-2.5">
-                  <Link
-                    href="/projects"
-                    onClick={() => setActiveMegaMenu(null)}
-                    className="flex w-full items-center justify-between rounded-full bg-white py-2 pl-5 pr-2 text-xs font-bold text-[#14532D] shadow-sm hover:bg-[#F5F8F5] transition-colors"
-                  >
-                    <span>Explore 66+ Completed Projects</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1B7F37] text-white">
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </Link>
-                  <Link
-                    href="/contact?subject=Solution%20Consultation"
-                    onClick={() => setActiveMegaMenu(null)}
-                    className="flex w-full items-center justify-center rounded-full border border-white/25 bg-white/10 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors"
-                  >
-                    Schedule a Consultation
-                  </Link>
-                </div>
-              </div>
-            </div>
-
-            {/* Subtle Bottom Green Wave Accent */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#86EFAC] via-[#22A447] to-[#14532D]" />
-          </div>
-        </div>
-      )}
-
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E2EBE2] bg-white max-h-[calc(100vh-5rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-[#EFECE2] bg-white max-h-[calc(100vh-7rem)] overflow-y-auto">
           <div className="space-y-1 px-4 py-4">
             <Link
               href="/"
-              className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
+              className="block rounded-md px-3 py-2.5 text-base font-medium text-[#2F462F] hover:bg-[#FAF8F2]"
             >
               Home
             </Link>
             <Link
               href="/about"
-              className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
+              className="block rounded-md px-3 py-2.5 text-base font-medium text-[#2F462F] hover:bg-[#FAF8F2]"
             >
               About Us
             </Link>
 
-            {/* Mobile Products Accordion */}
             <div>
               <button
                 type="button"
@@ -598,7 +507,7 @@ export function Header() {
                     mobileAccordion === "products" ? null : "products"
                   )
                 }
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
+                className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-base font-medium text-[#2F462F] hover:bg-[#FAF8F2]"
               >
                 <span>Products</span>
                 <ChevronDown
@@ -608,10 +517,10 @@ export function Header() {
                 />
               </button>
               {mobileAccordion === "products" && (
-                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#E2EBE2] pl-3">
+                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#ECC95B] pl-3">
                   <Link
                     href="/products"
-                    className="block py-1.5 text-sm font-semibold text-[#14532D]"
+                    className="block py-1.5 text-sm font-semibold text-[#2F462F]"
                   >
                     All Products
                   </Link>
@@ -619,7 +528,7 @@ export function Header() {
                     <Link
                       key={cat.slug}
                       href={`/products?category=${cat.slug}`}
-                      className="block py-1.5 text-sm text-[#4B5563] hover:text-[#14532D]"
+                      className="block py-1.5 text-sm text-[#5A6558] hover:text-[#2F462F]"
                     >
                       {cat.name}
                     </Link>
@@ -628,7 +537,6 @@ export function Header() {
               )}
             </div>
 
-            {/* Mobile Solutions Accordion */}
             <div>
               <button
                 type="button"
@@ -637,7 +545,7 @@ export function Header() {
                     mobileAccordion === "solutions" ? null : "solutions"
                   )
                 }
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
+                className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-base font-medium text-[#2F462F] hover:bg-[#FAF8F2]"
               >
                 <span>Solutions</span>
                 <ChevronDown
@@ -647,10 +555,10 @@ export function Header() {
                 />
               </button>
               {mobileAccordion === "solutions" && (
-                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#E2EBE2] pl-3">
+                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#ECC95B] pl-3">
                   <Link
                     href="/solutions"
-                    className="block py-1.5 text-sm font-semibold text-[#14532D]"
+                    className="block py-1.5 text-sm font-semibold text-[#2F462F]"
                   >
                     All Solutions
                   </Link>
@@ -658,7 +566,7 @@ export function Header() {
                     <Link
                       key={sol.slug}
                       href={`/solutions#${sol.slug}`}
-                      className="block py-1.5 text-sm text-[#4B5563] hover:text-[#14532D]"
+                      className="block py-1.5 text-sm text-[#5A6558] hover:text-[#2F462F]"
                     >
                       {sol.title}
                     </Link>
@@ -669,13 +577,13 @@ export function Header() {
 
             <Link
               href="/projects"
-              className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
+              className="block rounded-md px-3 py-2.5 text-base font-medium text-[#2F462F] hover:bg-[#FAF8F2]"
             >
               Our Projects
             </Link>
             <Link
               href="/contact"
-              className="block rounded-lg px-3 py-2.5 text-base font-medium text-[#1F2937] hover:bg-[#F5F8F5]"
+              className="block rounded-md px-3 py-2.5 text-base font-medium text-[#2F462F] hover:bg-[#FAF8F2]"
             >
               Contact Us
             </Link>
@@ -683,7 +591,7 @@ export function Header() {
             <div className="pt-3">
               <Link
                 href="/contact?subject=Quote%20Request"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1B7F37] px-4 py-3 text-sm font-semibold text-white"
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-[#ECC95B] px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#1D2D1B]"
               >
                 Get in Touch
                 <ArrowRight className="h-4 w-4" />

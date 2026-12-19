@@ -1,292 +1,143 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Leaf,
-  Droplets,
-  Wifi,
-  TrendingUp,
-  Clock,
-  Sprout,
-  Settings,
-  ShieldCheck,
-  Handshake,
-  SlidersHorizontal,
-  PiggyBank,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
-
-const telemetryNodes = [
-  { label: "Sustainable Growth", icon: Sprout, offset: "mt-8" },
-  { label: "Water Efficiency", icon: Droplets, offset: "mt-2" },
-  { label: "Smart Connect", icon: Wifi, offset: "-mt-4" },
-  { label: "Higher Productivity", icon: TrendingUp, offset: "mt-2" },
-  { label: "Smart Automation", icon: Clock, offset: "mt-8" },
-];
-
-const benefits = [
-  {
-    icon: PiggyBank,
-    title: "Economy",
-    subtitle: "Save Water & Cost",
-  },
-  {
-    icon: Settings,
-    title: "Simplicity",
-    subtitle: "Easy to Manage",
-  },
-  {
-    icon: SlidersHorizontal,
-    title: "Flexibility",
-    subtitle: "Adapt to Your Needs",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Dependability",
-    subtitle: "On-Time Performance",
-  },
-  {
-    icon: Handshake,
-    title: "Expert Support",
-    subtitle: "Always With You",
-  },
-];
 
 export function SmartIrrigationSection() {
   return (
-    <section className="relative overflow-hidden bg-white pt-16 lg:pt-20">
-      {/* Right-side full-bleed sprinkler background with soft left white mist fade */}
-      <div className="relative lg:static">
-        <div className="relative h-80 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-[85%] lg:w-[58%]">
-          <img
-            src="https://static.vecteezy.com/system/resources/thumbnails/076/720/461/small/center-pivot-irrigation-system-in-field-photo.jpg"
-            alt="Smart irrigation controller and automated turf sprinklers"
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover object-center w-full h-full"
-          />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-white via-white/80 via-30% to-transparent lg:block" />
-          <div className="absolute inset-0 hidden bg-gradient-to-t from-white via-transparent to-transparent lg:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/85 via-transparent to-transparent lg:hidden" />
-
-          {/* Telemetry Nodes Arc + Smart Controller Visual */}
-          <div className="pointer-events-none absolute inset-x-4 top-6 flex flex-col items-center lg:left-24 lg:right-6 lg:top-10">
-            <div className="hidden sm:flex items-start justify-center gap-3 md:gap-5">
-              {telemetryNodes.map((node) => {
-                const Icon = node.icon;
-                return (
-                  <div
-                    key={node.label}
-                    className={`flex flex-col items-center text-center ${node.offset}`}
-                  >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/75 bg-[#168AAD]/45 text-white shadow-[0_0_20px_rgba(56,189,248,0.45)] backdrop-blur-xs md:h-12 md:w-12">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="mt-1.5 max-w-[82px] text-[10px] font-bold leading-tight text-white drop-shadow">
-                      {node.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Sleek Smart Controller Display Unit */}
-            <div className="mt-5 hidden sm:block rounded-2xl border-4 border-white/90 bg-[#0F2E1D] p-3.5 shadow-2xl w-52">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#22A447] text-white">
-                    <Leaf className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="font-heading text-xs font-bold leading-tight text-white">
-                    Smart
-                    <br />
-                    Irrigation
-                  </span>
+    <section className="relative bg-white">
+      {/* Clean White Editorial Split Section */}
+      <div className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            {/* Left Clean Rectangular Photo */}
+            <div className="lg:col-span-5">
+              <Reveal>
+                <div className="relative h-80 w-full overflow-hidden bg-[#F5F8F5] shadow-xs sm:h-[430px] lg:h-[470px]">
+                  <Image
+                    src="/images/hero-irrigation.jpg"
+                    alt="Design Irrigation smart water management and engineering infrastructure"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover object-center"
+                  />
                 </div>
-                <span className="h-2 w-2 rounded-full bg-[#4ADE80] animate-pulse" />
-              </div>
-              <div className="mt-2.5 flex items-center justify-around text-emerald-200">
-                <Droplets className="h-4 w-4 text-[#38BDF8]" />
-                <TrendingUp className="h-4 w-4 text-[#4ADE80]" />
-                <Settings className="h-4 w-4 text-white/80" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content Container */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-xl lg:max-w-2xl">
-          <Reveal>
-            <div className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#1B7F37]">
-              <span className="h-[2px] w-7 bg-[#22A447]" />
-              <span>Smart Irrigation Technology</span>
+              </Reveal>
             </div>
 
-            <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-[#111827] sm:text-4xl lg:text-[2.75rem] leading-[1.1]">
-              Intelligent Solutions for{" "}
-              <span className="block">
-                a <span className="text-[#1B7F37]">Greener</span> Tomorrow
-              </span>
-            </h2>
-
-            <p className="mt-4 text-sm leading-relaxed text-[#374151] sm:text-base">
-              We are capable of prompt execution of work by utilizing modern
-              technology that ensures satisfied customers and recommend
-              automation, which is a breakthrough in the field of irrigation,
-              for the reasons of economy, simplicity, flexibility and
-              dependability for past years.
-            </p>
-
-            {/* Two Leaf Bullet Paragraphs */}
-            <div className="mt-6 space-y-4">
-              <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#22A447] text-white shadow-xs">
-                  <Leaf className="h-4 w-4" />
+            {/* Right Editorial Statement + Signature + Sharp Outlined CTA */}
+            <div className="lg:col-span-7">
+              <Reveal delay={0.08}>
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F462F]">
+                  <span className="h-[2px] w-7 bg-[#D6B13A]" />
+                  <span>Smart Irrigation Technology</span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#4B5563] sm:text-[13px]">
-                  The highlight of our company is associated with world-renowned{" "}
-                  <strong className="text-[#14532D]">
-                    Rain Bird smart irrigation systems
+
+                <blockquote className="mt-6 font-heading text-2xl font-light leading-[1.42] text-[#1E293B] sm:text-3xl lg:text-[2.05rem]">
+                  &ldquo;We deliver prompt, modern irrigation automation built for{" "}
+                  <strong className="font-bold text-[#0F172A]">
+                    economy, simplicity, flexibility, and dependability.
                   </strong>{" "}
-                  and with{" "}
-                  <strong className="text-[#14532D]">
-                    PEM Fountains, Canada
+                  Associated with{" "}
+                  <strong className="font-bold text-[#0F172A]">
+                    Rain Bird smart irrigation systems and PEM Fountains, Canada,
+                  </strong>{" "}
+                  our qualified team executes automated landscape and
+                  agricultural projects across South India from{" "}
+                  <strong className="font-bold text-[#0F172A]">
+                    site analysis and system design to turnkey installation and
+                    lifetime service.
                   </strong>
-                  . Design Irrigation consists of a well-qualified and
-                  well-trained team in the field of Landscape Irrigation, giving
-                  us an edge in the market to execute landscape projects both
-                  large and small efficiently to international standards and
-                  within committed timelines.
-                </p>
-              </div>
+                  &rdquo;
+                </blockquote>
 
-              <div className="flex items-start gap-3.5">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#22A447] text-white shadow-xs">
-                  <Leaf className="h-4 w-4" />
-                </div>
-                <p className="text-xs leading-relaxed text-[#4B5563] sm:text-[13px]">
-                  Another significance is the successful completion of numerous{" "}
-                  <strong className="text-[#14532D]">
-                    Automated Landscape Irrigation Projects in South India
-                  </strong>{" "}
-                  over the years. At Design Irrigation, we deliver Site Analysis,
-                  System Design &amp; Execution, Equipment Specification &amp;
-                  Quotation, Equipment Procuring, Installation, Customer
-                  Service, Quality Assurance, and Sales &amp; Services of
-                  Landscape Irrigation and Fountain Products.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <Link
-                href="/solutions#smart-irrigation-systems"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#14532D] py-2 pl-5 pr-2.5 text-xs font-semibold text-white shadow-sm hover:bg-[#1B7F37] transition-colors sm:text-sm"
-              >
-                <span>Discover Smart Irrigation</span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#14532D]">
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-
-        {/* Overlapping White "SMART IRRIGATION BENEFITS" Bar */}
-        <div className="mt-10 rounded-2xl border border-[#DCE7DD] bg-white px-5 py-5 shadow-[0_16px_45px_rgba(20,83,45,0.09)] sm:px-7">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-2">
-              <p className="font-heading text-xs font-extrabold uppercase tracking-wider text-[#1B7F37] sm:text-sm">
-                Smart Irrigation
-                <br />
-                Benefits
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:col-span-10 lg:grid-cols-5 lg:divide-x lg:divide-[#E2EBE2]">
-              {benefits.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="flex flex-col items-center text-center lg:px-3"
-                  >
-                    <Icon className="h-6 w-6 text-[#22A447]" />
-                    <p className="mt-2 font-heading text-sm font-bold text-[#111827]">
-                      {item.title}
+                <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-[#E2E8F0] pt-6">
+                  <div>
+                    <p className="font-heading text-base font-bold text-[#0F172A]">
+                      Design Irrigation
                     </p>
-                    <p className="mt-0.5 text-[11px] font-medium text-[#4B5563]">
-                      {item.subtitle}
+                    <p className="mt-0.5 text-xs text-[#64748B]">
+                      Intelligent Solutions for a Greener Tomorrow
                     </p>
                   </div>
-                );
-              })}
+
+                  <Link
+                    href="/solutions#smart-irrigation-systems"
+                    className="inline-flex items-center gap-3 border border-[#334155] bg-white px-6 py-3.5 text-xs font-semibold text-[#0F172A] transition-colors hover:bg-[#0F172A] hover:text-white"
+                  >
+                    <span>Discover Smart Irrigation</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Trusted Technology Partners Strip */}
-      <div className="relative mt-10 border-t border-[#E2EBE2] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-stretch justify-between gap-6 px-4 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          {/* Left Deep Green Badge */}
-          <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-[#14532D] px-5 py-3 text-white shadow-sm">
-              <p className="font-heading text-xs font-bold leading-snug sm:text-sm">
-                Our Trusted
-                <br />
-                Technology Partners
-              </p>
-            </div>
-          </div>
-
-          {/* Partner Wordmarks */}
-          <div className="flex flex-wrap items-center gap-8 sm:gap-12">
-            {/* Rain Bird Wordmark */}
-            <div className="flex items-center gap-2 border-r border-[#E2EBE2] pr-8">
-              <span className="font-heading text-xl font-black tracking-tight text-[#14532D] sm:text-2xl">
-                RAIN<span className="text-[#22A447]">BIRD</span>
-              </span>
-            </div>
-
-            {/* PEM Fountains Canada Wordmark */}
-            <div className="flex flex-col leading-none">
-              <div className="flex items-center gap-1.5">
-                <span className="font-heading text-xl font-extrabold tracking-widest text-[#1F2937] sm:text-2xl">
-                  PEM
-                </span>
-                <span
+      {/* Smart Irrigation Benefits Editorial Callout Card */}
+      <div className="bg-white pb-16 pt-2">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-xl border-l-4 border-[#D6B13A] bg-[#FAF8F2] px-7 py-8 shadow-[0_6px_24px_rgba(29,45,27,0.06)] sm:px-12 sm:py-10">
+            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
+              {/* Left Botanical Emblem */}
+              <div className="shrink-0 text-[#2F462F]">
+                <svg
+                  viewBox="0 0 80 110"
+                  fill="currentColor"
                   aria-hidden="true"
-                  className="inline-block h-3.5 w-3.5 rotate-45 rounded-xs bg-red-600"
-                />
+                  className="h-20 w-16 sm:h-24 sm:w-20"
+                >
+                  <path d="M40 4L33 22L40 28L47 22L40 4Z" />
+                  <path d="M38 30C29 24 22 25 18 30C23 36 30 37 38 34V30Z" />
+                  <path d="M42 30C51 24 58 25 62 30C57 36 50 37 42 34V30Z" />
+                  <path d="M38 40C24 34 14 38 11 45C17 52 28 53 38 46V40Z" />
+                  <path d="M42 40C56 34 66 38 69 45C63 52 52 53 42 46V40Z" />
+                  <path d="M16 56V104H38V74C29 70 21 63 16 56Z" />
+                  <path d="M64 56C59 63 51 70 42 74V104H64V56Z" />
+                  <rect x="38.5" y="28" width="3" height="76" />
+                </svg>
               </div>
-              <span className="mt-1 text-[10px] font-bold tracking-[0.22em] text-[#4B5563] uppercase">
-                Fountains Canada
-              </span>
+
+              {/* Right Heading & Inline Benefits Summary */}
+              <div>
+                <h3 className="font-heading text-2xl font-bold tracking-tight text-[#111827] sm:text-3xl">
+                  Smart Irrigation Benefits
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#374151] sm:text-base">
+                  <strong className="font-bold text-[#111827]">
+                    Please note:
+                  </strong>{" "}
+                  Modern automated irrigation delivers{" "}
+                  <strong className="font-semibold text-[#111827]">
+                    Economy
+                  </strong>{" "}
+                  (Save Water &amp; Cost),{" "}
+                  <strong className="font-semibold text-[#111827]">
+                    Simplicity
+                  </strong>{" "}
+                  (Easy to Manage),{" "}
+                  <strong className="font-semibold text-[#111827]">
+                    Flexibility
+                  </strong>{" "}
+                  (Adapt to Your Needs),{" "}
+                  <strong className="font-semibold text-[#111827]">
+                    Dependability
+                  </strong>{" "}
+                  (On-Time Performance), and{" "}
+                  <strong className="font-semibold text-[#111827]">
+                    Expert Support
+                  </strong>{" "}
+                  (Always With You) by{" "}
+                  <strong className="font-bold text-[#111827]">
+                    Design Irrigation
+                  </strong>
+                  .
+                </p>
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Bottom-right fresh green wave accent */}
-        <svg
-          viewBox="0 0 1440 36"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="pointer-events-none block h-6 w-full"
-        >
-          <path
-            d="M720,36 C980,30 1240,12 1440,0 L1440,36 Z"
-            fill="url(#smartPartnerWave)"
-          />
-          <defs>
-            <linearGradient id="smartPartnerWave" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#86EFAC" stopOpacity="0.6" />
-              <stop offset="55%" stopColor="#22A447" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#14532D" stopOpacity="0.95" />
-            </linearGradient>
-          </defs>
-        </svg>
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { MouseFollower } from "@/components/ui/MouseFollower";
 import { siteConfig } from "@/config/site";
 
 const inter = localFont({
@@ -106,6 +107,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <MouseFollower />
       </body>
     </html>
   );

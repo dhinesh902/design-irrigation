@@ -59,7 +59,7 @@ const termSections = [
 
 export default function TermsPage() {
   return (
-    <div className="bg-[#F5F8F5]">
+    <div className="bg-[#FAF8F2]">
       <PolicySplitHero
         eyebrow="Company Policies"
         titlePrefix="Terms &"
@@ -75,21 +75,21 @@ export default function TermsPage() {
             return (
               <div
                 key={sec.number}
-                className="relative overflow-hidden rounded-2xl border border-[#DCE7DD] bg-white p-7 shadow-[0_8px_28px_rgba(20,83,45,0.05)]"
+                className="relative overflow-hidden rounded-2xl border border-[#E6E2D5] bg-white p-7 shadow-[0_8px_28px_rgba(29,45,27,0.05)]"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#14532D]/15" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#ECC95B]" />
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F9F2] text-[#14532D]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF8F2] text-[#2F462F]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-heading text-2xl font-extrabold text-[#E2EBE2]">
+                  <span className="font-heading text-2xl font-extrabold text-[#E6E2D5]">
                     {sec.number}
                   </span>
                 </div>
-                <h2 className="mt-4 font-heading text-lg font-bold text-[#14532D]">
+                <h2 className="mt-4 font-heading text-lg font-bold text-[#2F462F]">
                   {sec.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#5A6558]">
                   {sec.body}
                 </p>
               </div>
@@ -98,25 +98,25 @@ export default function TermsPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#14532D] p-7 text-white sm:flex-row sm:items-center sm:p-9">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#2F462F] p-7 text-white sm:flex-row sm:items-center sm:p-9">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#4ADE80]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#ECC95B]">
               Official Quotations &amp; Terms
             </p>
             <h2 className="mt-1 font-heading text-xl font-bold sm:text-2xl">
               Ready to request a formal project proposal?
             </h2>
-            <p className="mt-1 text-sm text-emerald-100/85">
+            <p className="mt-1 text-sm text-white/85">
               Connect with our engineering team for site assessment and project
               pricing.
             </p>
           </div>
           <Link
             href="/contact?subject=Project%20Quote"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#14532D] hover:bg-[#F5F8F5] transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#ECC95B] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D2D1B] hover:bg-[#F5D673] transition-colors"
           >
             Request a Quote
-            <ArrowRight className="h-4 w-4 text-[#22A447]" />
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>

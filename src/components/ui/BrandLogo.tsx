@@ -19,11 +19,10 @@ export function BrandLogo({
       aria-label="Design Irrigation Home"
     >
       <div
-        className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full shadow-sm transition-transform duration-300 group-hover:scale-105 ${
-          isLight
-            ? "ring-2 ring-white/25 bg-white"
-            : "ring-1 ring-[#14532D]/15 bg-white"
-        }`}
+        className={`relative h-11 w-11 shrink-0 overflow-hidden rounded-full shadow-sm transition-transform duration-300 group-hover:scale-105 ${isLight
+          ? "ring-2 ring-white/25 bg-white"
+          : "ring-1 ring-[#14532D]/15 bg-white"
+          }`}
       >
         <Image
           src="/di-logo.png"
@@ -36,21 +35,11 @@ export function BrandLogo({
       </div>
       <div className="flex flex-col leading-tight">
         <span
-          className={`font-heading text-lg font-bold tracking-tight ${
-            isLight ? "text-white" : "text-[#14532D]"
-          }`}
-        >
-          Design<span className="text-[#22A447]">Irrigation</span>
-        </span>
-        {showTagline && (
-          <span
-            className={`text-[11px] font-medium tracking-wider uppercase ${
-              isLight ? "text-emerald-100/80" : "text-[#4B5563]"
+          className={`font-heading text-lg font-bold tracking-tight ${isLight ? "text-white" : "text-[#14532D]"
             }`}
-          >
-            Smart Water Engineering
-          </span>
-        )}
+        >
+          Design<span className="text-[#22A447]"> Irrigation</span>
+        </span>
       </div>
     </Link>
   );

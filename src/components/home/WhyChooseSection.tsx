@@ -1,5 +1,6 @@
-import Image from "next/image";
-import Link from "next/link";
+"use client";
+
+import { useRef, useState } from "react";
 import {
   Droplets,
   Sprout,
@@ -8,8 +9,8 @@ import {
   Handshake,
   Globe,
   Leaf,
-  ArrowRight,
-  Wifi,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 
@@ -47,128 +48,156 @@ const advantages = [
 ];
 
 export function WhyChooseSection() {
-  return (
-    <section className="relative overflow-hidden bg-white py-16 lg:py-24">
-      {/* Right-side full-bleed background photography with soft left white fade */}
-      <div className="relative lg:static">
-        <div className="relative h-72 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[58%]">
-          <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRq4nABKOQeK1PzJtyPWKBdyQVQWyAFVVc2V4JZ2VUVoxsuawWjmx3GznY&s=10"
-            alt="Smart automated sprinkler irrigation technology in green agricultural field"
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            className="object-cover object-center w-full h-full"
-          />
-          {/* Soft horizontal white-to-transparent mist blend */}
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-white via-white/70 via-25% to-transparent lg:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-transparent lg:hidden" />
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-          {/* Floating Smart Telemetry Arc Overlay */}
-          <div className="pointer-events-none absolute right-6 top-8 hidden sm:flex lg:right-16 lg:top-14 flex-col items-center">
-            <div className="relative flex items-center gap-6 rounded-full border border-white/30 bg-[#168AAD]/20 px-6 py-3 backdrop-blur-xs shadow-lg">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-inner">
-                <Wifi className="h-5 w-5" />
-              </div>
-              <div className="-mt-5 flex h-13 w-13 items-center justify-center rounded-full border-2 border-white/80 bg-[#168AAD]/45 text-white shadow-md">
-                <Droplets className="h-6 w-6" />
-              </div>
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/60 bg-white/25 text-white shadow-inner">
-                <Sprout className="h-5 w-5" />
-              </div>
+  const scrollToCard = (index: number) => {
+    const clamped = Math.max(0, Math.min(index, advantages.length - 1));
+    setActiveIndex(clamped);
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.children[clamped] as HTMLElement | undefined;
+    if (card) {
+      track.scrollTo({
+        left: card.offsetLeft,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const children = Array.from(track.children) as HTMLElement[];
+    if (children.length === 0) return;
+
+    let closestIdx = 0;
+    let minDistance = Infinity;
+    for (let i = 0; i < children.length; i++) {
+      const dist = Math.abs(children[i].offsetLeft - track.scrollLeft);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = i;
+      }
+    }
+    if (closestIdx !== activeIndex) {
+      setActiveIndex(closestIdx);
+    }
+  };
+
+  return (
+    <section
+      className="relative overflow-x-clip bg-[#D6B13A] py-20 lg:py-24 bg-cover bg-center lg:bg-fixed"
+      style={{ backgroundImage: "url('/images/smart-irrigation.jpg')" }}
+    >
+      {/* Warm Golden-Olive Translucent Wash matching Reference Image 1 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#DFBC49]/85 via-[#D4AE38]/82 to-[#C8A12E]/86"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Top Centered Emblem + Eyebrow + Heading matching Reference Image 1 */}
+        <Reveal>
+          <div className="mx-auto flex max-w-xl items-center justify-center gap-4">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border-2 border-[#ECC95B] bg-[#2F462F] text-[#ECC95B] shadow-md">
+              <Leaf className="h-7 w-7" strokeWidth={1.6} />
+            </div>
+            <div className="text-left">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#1D2D1B]/85">
+                Why Choose Design Irrigation
+              </p>
+              <h2 className="mt-0.5 font-heading text-2xl font-extrabold tracking-tight text-[#1D2D1B] sm:text-3xl">
+                Smart Irrigation Technology
+              </h2>
             </div>
           </div>
-        </div>
-      </div>
+        </Reveal>
 
-      {/* Main Content Container */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <Reveal>
-            {/* Eyebrow Pill with Side Hairlines */}
-            <div className="inline-flex items-center gap-3">
-              <span className="hidden h-[1px] w-10 bg-[#22A447]/60 sm:inline-block" />
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#22A447]/45 bg-white/95 px-4 py-1.5 text-xs font-bold text-[#14532D] shadow-xs">
-                <Leaf className="h-3.5 w-3.5 text-[#22A447]" />
-                Why Choose Design Irrigation
-              </span>
-              <span className="hidden h-[1px] w-16 bg-[#22A447]/60 sm:inline-block" />
-            </div>
+        {/* Slidable Card Track + Subtle Edge Navigation */}
+        <div className="relative mt-11">
+          {/* Desktop Previous / Next Slide Arrows */}
+          <button
+            type="button"
+            onClick={() => scrollToCard(activeIndex - 1)}
+            disabled={activeIndex === 0}
+            aria-label="Previous advantage card"
+            className="hidden lg:flex absolute -left-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2F462F] shadow-md transition-all hover:bg-[#2F462F] hover:text-[#ECC95B] disabled:pointer-events-none disabled:opacity-35"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
 
-            <h2 className="mt-5 font-heading text-4xl font-extrabold tracking-tight text-[#111827] sm:text-5xl leading-[1.08]">
-              Smart Irrigation{" "}
-              <span className="block text-[#1B7F37]">Technology</span>
-            </h2>
+          <button
+            type="button"
+            onClick={() => scrollToCard(activeIndex + 1)}
+            disabled={activeIndex >= advantages.length - 1}
+            aria-label="Next advantage card"
+            className="hidden lg:flex absolute -right-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2F462F] shadow-md transition-all hover:bg-[#2F462F] hover:text-[#ECC95B] disabled:pointer-events-none disabled:opacity-35"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
 
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#4B5563]">
-              Innovative solutions for efficient water management and
-              sustainable agriculture.
-            </p>
-
-            {/* Accent Progress Bar */}
-            <div className="mt-4 flex h-1 w-28 overflow-hidden rounded-full bg-[#E2EBE2]">
-              <div className="h-full w-10 rounded-full bg-[#22A447]" />
-            </div>
-          </Reveal>
-
-          {/* 2x3 Compact Feature Cards */}
-          <div className="mt-7 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-            {advantages.map((item, idx) => {
+          {/* Horizontal Scroll-Snap Slidable Cards Container (3 visible on desktop, 2 on tablet, 1 on mobile) */}
+          <div
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {advantages.map((item) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.title} delay={idx * 0.04}>
-                  <div className="group flex items-center gap-3.5 rounded-2xl border border-[#E2EBE2] bg-white/95 p-3.5 shadow-[0_8px_24px_rgba(20,83,45,0.06)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22A447]/60 hover:shadow-[0_12px_28px_rgba(20,83,45,0.1)]">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1B7F37] text-white shadow-xs transition-colors group-hover:bg-[#14532D]">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0">
-                      <h3 className="font-heading text-sm font-bold text-[#111827]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs leading-snug text-[#4B5563]">
-                        {item.description}
-                      </p>
-                    </div>
+                <div
+                  key={item.title}
+                  className="group relative w-full shrink-0 snap-start rounded-lg bg-white p-8 shadow-[0_14px_34px_rgba(29,45,27,0.12)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#2F462F] hover:shadow-[0_20px_42px_rgba(29,45,27,0.22)] md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] sm:p-9"
+                >
+                  {/* Golden Outline Icon Top-Left */}
+                  <div className="inline-flex text-[#E5BD42] transition-transform duration-300 group-hover:scale-105 group-hover:text-[#ECC95B]">
+                    <Icon className="h-12 w-12" strokeWidth={1.35} />
                   </div>
-                </Reveal>
+
+                  {/* Card Title */}
+                  <h3 className="mt-7 font-heading text-lg font-bold text-[#1D2D1B] transition-colors duration-300 group-hover:text-white">
+                    {item.title}
+                  </h3>
+
+                  {/* Card Description */}
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#5A6558] transition-colors duration-300 group-hover:text-white/80">
+                    {item.description}
+                  </p>
+
+                  {/* Subtle Bottom Accent Bar */}
+                  <div className="mt-6 h-[2px] w-10 bg-transparent transition-all duration-300 group-hover:w-16 group-hover:bg-[#ECC95B]" />
+                </div>
               );
             })}
           </div>
-
-          {/* CTA Pill Button */}
-          <div className="mt-8 flex items-center gap-5">
-            <Link
-              href="/solutions"
-              className="inline-flex items-center gap-3 rounded-full bg-[#14532D] py-2.5 pl-6 pr-3 text-sm font-semibold text-white shadow-md hover:bg-[#1B7F37] transition-colors"
-            >
-              <span>Explore Our Solutions</span>
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[#14532D]">
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </Link>
-            <span className="hidden h-[1px] w-24 bg-[#22A447]/40 sm:inline-block" />
-          </div>
         </div>
-      </div>
 
-      {/* Bottom Flowing Green Wave Accent */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-14 overflow-hidden">
-        <svg
-          viewBox="0 0 1440 90"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          className="h-full w-full"
+        {/* Centered Carousel Pagination Dots matching Reference Image 1 */}
+        <div
+          className="mt-5 flex items-center justify-center gap-2.5"
+          role="tablist"
+          aria-label="Slide advantages"
         >
-          <path
-            d="M420,90 C680,78 980,45 1220,25 C1320,17 1390,4 1440,0 L1440,90 Z"
-            fill="url(#whyWaveGrad)"
-          />
-          <defs>
-            <linearGradient id="whyWaveGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#86EFAC" stopOpacity="0.65" />
-              <stop offset="50%" stopColor="#22A447" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#14532D" stopOpacity="0.95" />
-            </linearGradient>
-          </defs>
-        </svg>
+          {advantages.map((item, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-label={`Show ${item.title}`}
+                onClick={() => scrollToCard(idx)}
+                className={`rounded-full transition-all duration-200 ${
+                  isActive
+                    ? "h-3 w-3 bg-[#2F462F] ring-2 ring-white/40"
+                    : "h-2 w-2 bg-[#2F462F]/35 hover:bg-[#2F462F]/65"
+                }`}
+              />
+            );
+          })}
+        </div>
       </div>
     </section>
   );

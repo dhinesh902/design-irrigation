@@ -64,7 +64,7 @@ export function PageHero({
         )}
 
         {eyebrow && (
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#4ADE80]">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#ECC95B]">
             {eyebrow}
           </p>
         )}

@@ -1,131 +1,154 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Droplets,
-  Sprout,
-  Cpu,
-  SlidersHorizontal,
-  Filter,
-  Gauge,
-  Wrench,
-  Radio,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getFeaturedProducts, productCategories } from "@/data/products";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/MotionPrimitives";
-
-const categoryIcons: Record<string, React.ReactNode> = {
-  sprinklers: <Droplets className="h-4 w-4" />,
-  "drip-systems": <Sprout className="h-4 w-4" />,
-  controllers: <Cpu className="h-4 w-4" />,
-  valves: <SlidersHorizontal className="h-4 w-4" />,
-  filters: <Filter className="h-4 w-4" />,
-  pumps: <Gauge className="h-4 w-4" />,
-  "pipes-fittings": <Wrench className="h-4 w-4" />,
-  "sensors-automation": <Radio className="h-4 w-4" />,
-};
+import { solutions } from "@/data/solutions";
 
 export function FeaturedProducts() {
+  const [activeTab, setActiveTab] = useState<"products" | "solutions">(
+    "products"
+  );
   const featured = getFeaturedProducts();
 
   return (
-    <section className="bg-[#F5F8F5] py-20 lg:py-24 border-y border-[#E2EBE2]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading
-            eyebrow="Featured Products"
-            title="Precision-Engineered Irrigation Hardware"
-            description="Explore field-proven sprinklers, pressure-compensating driplines, smart controllers, valves, filtration units, and pumping systems."
-          />
-          <Link
-            href="/products"
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[#14532D] py-2 pl-5 pr-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#1B7F37] transition-colors"
+    <section className="bg-white py-16 lg:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Clean Split Tab Bar matching Reference Image 1 (PRODUCTS | SOLUTIONS) */}
+        <div
+          role="tablist"
+          aria-label="Browse Products and Solutions"
+          className="grid grid-cols-2 border-b-2 border-[#354E33]"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "products"}
+            onClick={() => setActiveTab("products")}
+            className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
+              activeTab === "products"
+                ? "bg-[#354E33] text-white"
+                : "bg-[#F2F1EE] text-[#2D2D2D] hover:bg-[#E7E5DF]"
+            }`}
           >
-            <span>Full Product Catalog</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#14532D]">
-              <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
+            Products
+            {activeTab === "products" && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[7px] border-b-[7px] border-x-transparent border-b-white/95"
+              />
+            )}
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "solutions"}
+            onClick={() => setActiveTab("solutions")}
+            className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
+              activeTab === "solutions"
+                ? "bg-[#354E33] text-white"
+                : "bg-[#F2F1EE] text-[#2D2D2D] hover:bg-[#E7E5DF]"
+            }`}
+          >
+            Solutions
+            {activeTab === "solutions" && (
+              <span
+                aria-hidden="true"
+                className="absolute bottom-0 left-1/2 h-0 w-0 -translate-x-1/2 border-x-[7px] border-b-[7px] border-x-transparent border-b-white/95"
+              />
+            )}
+          </button>
         </div>
 
-        {/* Category Quick Pills */}
-        <div className="mt-8 flex flex-wrap gap-2">
-          {productCategories.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/products?category=${cat.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E2D6] bg-white px-4 py-1.5 text-xs font-semibold text-[#14532D] hover:border-[#22A447] hover:bg-[#14532D] hover:text-white transition-colors"
-            >
-              {cat.name}
-            </Link>
-          ))}
-        </div>
-
-        {/* 8 Featured Product Cards (1 per category) */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {featured.map((product, idx) => (
-            <Reveal key={product.id} delay={idx * 0.05}>
-              <Link
-                href={`/products/${product.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DCE7DD] bg-white shadow-[0_8px_26px_rgba(20,83,45,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#22A447]/65 hover:shadow-[0_16px_36px_rgba(20,83,45,0.12)]"
-              >
-                {/* Top Photo with Curved White Bottom Cutout & Floating Icon Badge */}
-                <div className="relative h-48 w-full overflow-hidden bg-[#F5F8F5]">
+        {/* 3-Column Photo Cards with Dark Bottom Title Overlay Bar */}
+        {activeTab === "products" ? (
+          <>
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {featured.map((product) => (
+                <Link
+                  key={product.id}
+                  href={`/products/${product.slug}`}
+                  className="group relative block h-56 overflow-hidden bg-[#F3F2EE] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                >
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute left-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#168AAD] shadow-xs backdrop-blur-xs">
-                    {product.categoryName}
-                  </span>
 
-                  {/* Curved White Bottom Transition */}
-                  <svg
-                    viewBox="0 0 320 36"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 -bottom-px h-7 w-full"
-                  >
-                    <path
-                      d="M0,26 C95,2 225,2 320,26 L320,36 L0,36 Z"
-                      fill="#FFFFFF"
-                    />
-                  </svg>
-
-                  {/* Circular Category Icon perched on the curve */}
-                  <div className="absolute bottom-1 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] ring-4 ring-white shadow-sm transition-colors group-hover:bg-[#22A447] group-hover:text-white">
-                    {categoryIcons[product.categorySlug] ?? (
-                      <Droplets className="h-4 w-4" />
-                    )}
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="flex flex-1 flex-col justify-between px-5 pb-5 pt-2">
-                  <div>
-                    <h3 className="font-heading text-base font-bold leading-snug text-[#111827] group-hover:text-[#14532D] transition-colors">
+                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#354E33]/92">
+                    <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
                       {product.name}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#4B5563]">
-                      {product.shortDescription}
-                    </p>
                   </div>
+                </Link>
+              ))}
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#F0F5F0] pt-3.5 text-xs font-semibold text-[#1B7F37]">
-                    <span>View Product</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#EAF7ED] text-[#1B7F37] transition-colors group-hover:bg-[#14532D] group-hover:text-white">
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
+              {/* 9th Tile: Full Catalog Card to Complete 3x3 Grid */}
+              <Link
+                href="/products"
+                className="group relative block h-56 overflow-hidden bg-[#1D3520] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+              >
+                <Image
+                  src="/images/hero-irrigation.jpg"
+                  alt="Full Irrigation Product Catalog"
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#354E33]/95">
+                  <h3 className="inline-flex items-center justify-center gap-2 font-heading text-sm font-bold uppercase tracking-[0.07em] text-white sm:text-[15px]">
+                    <span>View All Products</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </h3>
                 </div>
               </Link>
-            </Reveal>
-          ))}
-        </div>
+            </div>
+
+            {/* Category Quick Filter Strip */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+              {productCategories.map((cat) => (
+                <Link
+                  key={cat.slug}
+                  href={`/products?category=${cat.slug}`}
+                  className="rounded border border-[#E5E3DC] bg-[#FAF9F5] px-3.5 py-1.5 text-xs font-semibold text-[#2D2D2D] transition-colors hover:border-[#354E33] hover:bg-[#354E33] hover:text-white"
+                >
+                  {cat.name}
+                </Link>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {solutions.map((solution) => (
+              <Link
+                key={solution.slug}
+                href={`/solutions#${solution.slug}`}
+                className="group relative block h-56 overflow-hidden bg-[#F3F2EE] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+              >
+                <Image
+                  src={solution.heroImage}
+                  alt={solution.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#1B75A6]/90">
+                  <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
+                    {solution.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

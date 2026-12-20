@@ -556,8 +556,8 @@ export function Header() {
     const isActive = pathname === href;
     return `relative inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-xs px-2 py-2 font-heading text-[11px] font-bold uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:text-xs ${
       isActive
-        ? "text-[#ECC95B] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
-        : "text-white/90 hover:text-[#ECC95B]"
+        ? "text-[#3D91A5] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#3D91A5]"
+        : "text-white/90 hover:text-[#3D91A5]"
     }`;
   };
 
@@ -569,14 +569,14 @@ export function Header() {
     <header
       ref={headerRef}
       onMouseLeave={() => setActiveMegaMenu(null)}
-      className={`sticky top-0 z-50 w-full bg-[#233E26] text-white transition-shadow duration-300 ${
+      className={`sticky top-0 z-50 w-full bg-[#163E50] text-white transition-shadow duration-300 ${
         scrolled
-          ? "shadow-[0_8px_28px_rgba(13,26,15,0.28)]"
+          ? "shadow-[0_8px_28px_rgba(16,45,58,0.28)]"
           : "border-b border-white/10"
       }`}
     >
       {/* Tier 1: Deep Dark Olive Utility & Division Bar */}
-      <div className="border-b border-white/10 bg-[#152817] text-white">
+      <div className="border-b border-white/10 bg-[#102D3A] text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <nav
             aria-label="Business Divisions"
@@ -604,8 +604,8 @@ export function Header() {
                   onClick={() => setActiveMegaMenu(null)}
                   className={`shrink-0 whitespace-nowrap transition-colors ${
                     isActive
-                      ? "font-bold text-[#ECC95B]"
-                      : "text-white/80 hover:text-[#ECC95B]"
+                      ? "font-bold text-[#3D91A5]"
+                      : "text-white/80 hover:text-[#3D91A5]"
                   }`}
                 >
                   {item.label}
@@ -618,9 +618,9 @@ export function Header() {
           <div className="flex shrink-0 items-center gap-4">
             <a
               href="tel:+919688766107"
-              className="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-white/85 transition-colors hover:text-[#ECC95B]"
+              className="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-white/85 transition-colors hover:text-[#3D91A5]"
             >
-              <Phone className="h-3.5 w-3.5 text-[#ECC95B]" />
+              <Phone className="h-3.5 w-3.5 text-[#3D91A5]" />
               <span>{siteConfig.contact.phone}</span>
             </a>
 
@@ -631,8 +631,8 @@ export function Header() {
               aria-expanded={searchOpen}
               className={`group inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider shadow-xs transition-all ${
                 searchOpen
-                  ? "border-[#ECC95B] bg-[#ECC95B] text-[#1D2D1B]"
-                  : "border-[#ECC95B]/55 bg-white/12 text-white hover:border-[#ECC95B] hover:bg-[#ECC95B] hover:text-[#1D2D1B]"
+                  ? "border-[#3D91A5] bg-[#286F85] text-white"
+                  : "border-[#3D91A5]/55 bg-white/12 text-white hover:border-[#3D91A5] hover:bg-[#286F85] hover:text-white"
               }`}
             >
               {searchOpen ? (
@@ -643,7 +643,7 @@ export function Header() {
               ) : (
                 <>
                   <Search
-                    className="h-3.5 w-3.5 text-[#ECC95B] transition-colors group-hover:text-[#1D2D1B]"
+                    className="h-3.5 w-3.5 text-[#3D91A5] transition-colors group-hover:text-[#102D3A]"
                     strokeWidth={2.3}
                   />
                   <span className="hidden sm:inline">Search</span>
@@ -690,8 +690,8 @@ export function Header() {
               className={`relative inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-xs px-2 py-2 font-heading text-[11px] font-bold uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:text-xs ${
                 activeMegaMenu === "products" ||
                 pathname.startsWith("/products")
-                  ? "text-[#ECC95B] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
-                  : "text-white/90 hover:text-[#ECC95B]"
+                  ? "text-[#3D91A5] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#3D91A5]"
+                  : "text-white/90 hover:text-[#3D91A5]"
               }`}
             >
               <Link href="/products" onClick={() => setActiveMegaMenu(null)}>
@@ -726,8 +726,8 @@ export function Header() {
               className={`relative inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-xs px-2 py-2 font-heading text-[11px] font-bold uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:text-xs ${
                 activeMegaMenu === "solutions" ||
                 pathname.startsWith("/solutions")
-                  ? "text-[#ECC95B] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
-                  : "text-white/90 hover:text-[#ECC95B]"
+                  ? "text-[#3D91A5] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#3D91A5]"
+                  : "text-white/90 hover:text-[#3D91A5]"
               }`}
             >
               <Link href="/solutions" onClick={() => setActiveMegaMenu(null)}>
@@ -774,8 +774,8 @@ export function Header() {
                 <div
                   className={`relative inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-xs px-2 py-2 font-heading text-[11px] font-bold uppercase tracking-[0.08em] transition-colors xl:px-2.5 xl:text-xs ${
                     isOpen || isRouteActive
-                      ? "text-[#ECC95B] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#ECC95B]"
-                      : "text-white/90 hover:text-[#ECC95B]"
+                      ? "text-[#3D91A5] after:absolute after:inset-x-2 after:bottom-0 after:h-[2px] after:bg-[#3D91A5]"
+                      : "text-white/90 hover:text-[#3D91A5]"
                   }`}
                 >
                   <Link
@@ -845,7 +845,7 @@ export function Header() {
 
       {/* Unified Full-Width 4-Column Dark Mega Menu (Products, Solutions, Landscape, Agriculture & Golf) */}
       {activeMegaColumns && (
-        <div className="hidden lg:block absolute inset-x-0 top-full z-50 border-t border-white/15 bg-[#19301C] text-white shadow-[0_24px_55px_rgba(10,20,11,0.45)]">
+        <div className="hidden lg:block absolute inset-x-0 top-full z-50 border-t border-white/15 bg-[#163E50] text-white shadow-[0_24px_55px_rgba(16,45,58,0.45)]">
           <div className="mx-auto max-w-7xl px-6 py-9 lg:px-8">
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {activeMegaColumns.map((column) => (
@@ -859,7 +859,7 @@ export function Header() {
                         <Link
                           href={link.href}
                           onClick={() => setActiveMegaMenu(null)}
-                          className="inline-block text-[13px] font-normal text-white/85 transition-colors hover:text-[#ECC95B]"
+                          className="inline-block text-[13px] font-normal text-white/85 transition-colors hover:text-[#3D91A5]"
                         >
                           {link.label}
                         </Link>
@@ -875,46 +875,46 @@ export function Header() {
 
       {/* Global Search Drawer */}
       {searchOpen && (
-        <div className="border-t border-white/10 bg-[#FAF8F2] px-4 py-4 text-[#1F2937] sm:px-6">
+        <div className="border-t border-white/10 bg-[#F0F7F9] px-4 py-4 text-[#102D3A] sm:px-6">
           <div className="mx-auto max-w-3xl">
             <form onSubmit={handleSearchSubmit} className="relative flex gap-2">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A6558]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#627D89]" />
                 <input
                   ref={searchInputRef}
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search sprinklers, drip emitters, smart controllers, valves, pumps..."
-                  className="w-full rounded-md border border-[#DFDACB] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1F2937] placeholder:text-gray-400 focus:border-[#ECC95B] focus:outline-none focus:ring-2 focus:ring-[#ECC95B]/30"
+                  className="w-full rounded-md border border-[#D5E5E9] bg-white py-2.5 pl-10 pr-4 text-sm text-[#102D3A] placeholder:text-gray-400 focus:border-[#3D91A5] focus:outline-none focus:ring-2 focus:ring-[#3D91A5]/30"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-md bg-[#ECC95B] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#1D2D1B] hover:bg-[#F5D673] transition-colors"
+                className="rounded-md bg-[#286F85] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#1D5368] transition-colors"
               >
                 Search
               </button>
             </form>
 
             {searchResults.length > 0 && (
-              <div className="mt-3 rounded-lg border border-[#E6E2D5] bg-white divide-y divide-[#F3F0E6] shadow-md">
+              <div className="mt-3 rounded-lg border border-[#D5E5E9] bg-white divide-y divide-[#D5E5E9] shadow-md">
                 {searchResults.map((product) => (
                   <Link
                     key={product.id}
                     href={`/products/${product.slug}`}
                     onClick={() => setSearchOpen(false)}
-                    className="flex items-center justify-between px-4 py-2.5 hover:bg-[#FAF8F2] transition-colors"
+                    className="flex items-center justify-between px-4 py-2.5 hover:bg-[#F0F7F9] transition-colors"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#2F462F]">
+                      <p className="text-sm font-semibold text-[#102D3A]">
                         {product.name}
                       </p>
-                      <p className="text-xs text-[#5A6558]">
+                      <p className="text-xs text-[#627D89]">
                         {product.categoryName}
                       </p>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-[#C89D28]" />
+                    <ArrowRight className="h-4 w-4 text-[#286F85]" />
                   </Link>
                 ))}
               </div>
@@ -925,17 +925,17 @@ export function Header() {
 
       {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#19301C] text-white max-h-[calc(100vh-7rem)] overflow-y-auto">
+        <div className="lg:hidden border-t border-white/10 bg-[#163E50] text-white max-h-[calc(100vh-7rem)] overflow-y-auto">
           <div className="space-y-1 px-4 py-4">
             <Link
               href="/"
-              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#ECC95B]"
+              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#3D91A5]"
             >
               Home
             </Link>
             <Link
               href="/about"
-              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#ECC95B]"
+              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#3D91A5]"
             >
               About Us
             </Link>
@@ -958,10 +958,10 @@ export function Header() {
                 />
               </button>
               {mobileAccordion === "products" && (
-                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#ECC95B] pl-3">
+                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#3D91A5] pl-3">
                   <Link
                     href="/products"
-                    className="block py-1.5 text-sm font-semibold text-[#ECC95B]"
+                    className="block py-1.5 text-sm font-semibold text-[#3D91A5]"
                   >
                     All Products
                   </Link>
@@ -969,7 +969,7 @@ export function Header() {
                     <Link
                       key={cat.slug}
                       href={`/products?category=${cat.slug}`}
-                      className="block py-1.5 text-sm text-white/85 hover:text-[#ECC95B]"
+                      className="block py-1.5 text-sm text-white/85 hover:text-[#3D91A5]"
                     >
                       {cat.name}
                     </Link>
@@ -996,10 +996,10 @@ export function Header() {
                 />
               </button>
               {mobileAccordion === "solutions" && (
-                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#ECC95B] pl-3">
+                <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#3D91A5] pl-3">
                   <Link
                     href="/solutions"
-                    className="block py-1.5 text-sm font-semibold text-[#ECC95B]"
+                    className="block py-1.5 text-sm font-semibold text-[#3D91A5]"
                   >
                     All Solutions
                   </Link>
@@ -1007,7 +1007,7 @@ export function Header() {
                     <Link
                       key={sol.slug}
                       href={`/solutions#${sol.slug}`}
-                      className="block py-1.5 text-sm text-white/85 hover:text-[#ECC95B]"
+                      className="block py-1.5 text-sm text-white/85 hover:text-[#3D91A5]"
                     >
                       {sol.title}
                     </Link>
@@ -1018,7 +1018,7 @@ export function Header() {
 
             <Link
               href="/projects"
-              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#ECC95B]"
+              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#3D91A5]"
             >
               Our Projects
             </Link>
@@ -1043,10 +1043,10 @@ export function Header() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#ECC95B] pl-3">
+                    <div className="ml-3 mt-1 space-y-1 border-l-2 border-[#3D91A5] pl-3">
                       <Link
                         href={item.href}
-                        className="block py-1.5 text-sm font-semibold text-[#ECC95B]"
+                        className="block py-1.5 text-sm font-semibold text-[#3D91A5]"
                       >
                         {item.label} Overview
                       </Link>
@@ -1054,7 +1054,7 @@ export function Header() {
                         <Link
                           key={prodLink.href}
                           href={prodLink.href}
-                          className="block py-1.5 text-sm text-white/85 hover:text-[#ECC95B]"
+                          className="block py-1.5 text-sm text-white/85 hover:text-[#3D91A5]"
                         >
                           {prodLink.label}
                         </Link>
@@ -1067,14 +1067,14 @@ export function Header() {
 
             <Link
               href="/where-to-buy"
-              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#ECC95B]"
+              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#3D91A5]"
             >
               Where to Buy
             </Link>
 
             <Link
               href="/contact"
-              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#ECC95B]"
+              className="block rounded-md px-3 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10 hover:text-[#3D91A5]"
             >
               Contact Us
             </Link>
@@ -1082,7 +1082,7 @@ export function Header() {
             <div className="pt-3">
               <Link
                 href="/contact?subject=Quote%20Request"
-                className="flex w-full items-center justify-center gap-2 rounded-md bg-[#ECC95B] px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#1D2D1B]"
+                className="flex w-full items-center justify-center gap-2 rounded-md bg-[#286F85] px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-white"
               >
                 Get in Touch
                 <ArrowRight className="h-4 w-4" />

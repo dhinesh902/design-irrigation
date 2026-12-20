@@ -80,31 +80,31 @@ export default async function ProjectDetailPage({
   );
 
   return (
-    <div className="bg-white text-[#1D2D1B]">
+    <div className="bg-white text-[#102D3A]">
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#E6E2D5] bg-[#FAF8F2]">
+      <div className="border-b border-[#D5E5E9] bg-[#F0F7F9]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#5A6558]"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#627D89]"
           >
-            <Link href="/" className="transition-colors hover:text-[#2F462F]">
+            <Link href="/" className="transition-colors hover:text-[#102D3A]">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
               href="/projects"
-              className="transition-colors hover:text-[#2F462F]"
+              className="transition-colors hover:text-[#102D3A]"
             >
               Our Projects
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="font-semibold text-[#2F462F]">{project.name}</span>
+            <span className="font-semibold text-[#102D3A]">{project.name}</span>
           </nav>
 
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#354E33] transition-colors hover:text-[#1D2D1B]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#102D3A] transition-colors hover:text-[#102D3A]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to All Projects</span>
@@ -113,18 +113,18 @@ export default async function ProjectDetailPage({
       </div>
 
       {/* Top 50/50 Olive-Green Project Split Hero */}
-      <section className="border-b border-[#E6E2D5] bg-white">
+      <section className="border-b border-[#D5E5E9] bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-2">
-          <div className="flex flex-col justify-center bg-[#354E33] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="flex flex-col justify-center bg-[#102D3A] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div className="mx-auto w-full max-w-xl">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full bg-[#607D4F] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ECC95B]">
+                <span className="rounded-full bg-[#1D5368] px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#3D91A5]">
                   Project #{String(project.id).padStart(2, "0")} •{" "}
                   {project.sector}
                 </span>
                 {project.year && (
                   <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90">
-                    <Calendar className="h-3 w-3 text-[#ECC95B]" />
+                    <Calendar className="h-3 w-3 text-[#3D91A5]" />
                     {project.year}
                   </span>
                 )}
@@ -134,7 +134,7 @@ export default async function ProjectDetailPage({
                 {project.name}
               </h1>
 
-              <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#ECC95B]">
+              <p className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3D91A5]">
                 <MapPin className="h-4 w-4 shrink-0" />
                 <span>{project.location}, South India</span>
               </p>
@@ -148,7 +148,7 @@ export default async function ProjectDetailPage({
                   href={`/contact?subject=${encodeURIComponent(
                     `Similar Project Enquiry: ${project.name}`
                   )}`}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#ECC95B] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D2D1B] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#F5D673]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#286F85] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#1D5368]"
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>Enquire Similar Project</span>
@@ -157,9 +157,9 @@ export default async function ProjectDetailPage({
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-[#1D2D1B]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-[#102D3A]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#ECC95B]" />
+                  <MessageCircle className="h-4 w-4 text-[#3D91A5]" />
                   <span>WhatsApp Team</span>
                 </a>
               </div>
@@ -182,11 +182,11 @@ export default async function ProjectDetailPage({
       {/* Project Images Gallery */}
       <section className="bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F462F]">
-            <span className="h-[2px] w-7 bg-[#D6B13A]" />
+          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#102D3A]">
+            <span className="h-[2px] w-7 bg-[#3D91A5]" />
             <span>Installation Showcase</span>
           </div>
-          <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#2F462F] sm:text-3xl">
+          <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#102D3A] sm:text-3xl">
             Project Gallery &amp; Site Views
           </h2>
 
@@ -194,7 +194,7 @@ export default async function ProjectDetailPage({
             {project.gallery.map((imgSrc, idx) => (
               <div
                 key={`${imgSrc}-${idx}`}
-                className="group relative h-64 overflow-hidden rounded-2xl border border-[#E6E2D5] bg-[#FAF8F2] shadow-xs sm:h-72"
+                className="group relative h-64 overflow-hidden rounded-2xl border border-[#D5E5E9] bg-[#F0F7F9] shadow-xs sm:h-72"
               >
                 <Image
                   src={imgSrc}
@@ -217,18 +217,18 @@ export default async function ProjectDetailPage({
       </section>
 
       {/* Installation Scope & Technical Details */}
-      <section className="border-y border-[#E6E2D5] bg-[#FAF8F2] py-16">
+      <section className="border-y border-[#D5E5E9] bg-[#F0F7F9] py-16">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Left: Installation Milestones */}
           <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F462F]">
-              <span className="h-[2px] w-7 bg-[#D6B13A]" />
+            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#102D3A]">
+              <span className="h-[2px] w-7 bg-[#3D91A5]" />
               <span>Turnkey Execution</span>
             </div>
-            <h2 className="mt-2 font-heading text-2xl font-bold text-[#2F462F]">
+            <h2 className="mt-2 font-heading text-2xl font-bold text-[#102D3A]">
               Installation &amp; Engineering Scope
             </h2>
-            <p className="mt-2 text-sm text-[#5A6558]">
+            <p className="mt-2 text-sm text-[#627D89]">
               How Design Irrigation delivered {project.name} from initial survey
               through commissioning:
             </p>
@@ -237,17 +237,17 @@ export default async function ProjectDetailPage({
               {project.installationScope.map((step, idx) => (
                 <div
                   key={step}
-                  className="flex items-start gap-4 rounded-xl border border-[#E6E2D5] bg-white p-4 shadow-2xs"
+                  className="flex items-start gap-4 rounded-xl border border-[#D5E5E9] bg-white p-4 shadow-2xs"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#354E33] font-heading text-xs font-bold text-[#ECC95B]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#102D3A] font-heading text-xs font-bold text-white">
                     0{idx + 1}
                   </span>
                   <div className="flex-1 pt-0.5">
-                    <p className="text-sm font-medium leading-relaxed text-[#1D2D1B]">
+                    <p className="text-sm font-medium leading-relaxed text-[#102D3A]">
                       {step}
                     </p>
                   </div>
-                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#637D3B]" />
+                  <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#1D5368]" />
                 </div>
               ))}
             </div>
@@ -255,39 +255,39 @@ export default async function ProjectDetailPage({
 
           {/* Right: Structured Project Specifications */}
           <div className="lg:col-span-6">
-            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F462F]">
-              <span className="h-[2px] w-7 bg-[#D6B13A]" />
+            <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#102D3A]">
+              <span className="h-[2px] w-7 bg-[#3D91A5]" />
               <span>Project Summary</span>
             </div>
-            <h2 className="mt-2 font-heading text-2xl font-bold text-[#2F462F]">
+            <h2 className="mt-2 font-heading text-2xl font-bold text-[#102D3A]">
               Technical &amp; Site Details
             </h2>
-            <p className="mt-2 text-sm text-[#5A6558]">
+            <p className="mt-2 text-sm text-[#627D89]">
               Verified installation record and architectural parameters:
             </p>
 
-            <div className="mt-6 overflow-hidden rounded-2xl border border-[#E6E2D5] bg-white shadow-xs">
-              <div className="flex items-center justify-between bg-[#354E33] px-5 py-3.5 text-white">
-                <span className="inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-[#ECC95B]">
+            <div className="mt-6 overflow-hidden rounded-2xl border border-[#D5E5E9] bg-white shadow-xs">
+              <div className="flex items-center justify-between bg-[#102D3A] px-5 py-3.5 text-white">
+                <span className="inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-wider text-[#3D91A5]">
                   <Cpu className="h-4 w-4" />
                   <span>Project Dossier</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/85">
-                  <Layers className="h-3.5 w-3.5 text-[#ECC95B]" />
+                  <Layers className="h-3.5 w-3.5 text-[#3D91A5]" />
                   South India Portfolio
                 </span>
               </div>
 
-              <dl className="divide-y divide-[#E6E2D5]">
+              <dl className="divide-y divide-[#D5E5E9]">
                 {projectDetails.map((detail) => (
                   <div
                     key={detail.label}
-                    className="grid grid-cols-1 gap-1 px-5 py-4 even:bg-[#FAF8F2]/60 sm:grid-cols-3 sm:gap-4"
+                    className="grid grid-cols-1 gap-1 px-5 py-4 even:bg-[#F0F7F9]/60 sm:grid-cols-3 sm:gap-4"
                   >
-                    <dt className="text-sm font-semibold text-[#2F462F]">
+                    <dt className="text-sm font-semibold text-[#102D3A]">
                       {detail.label}
                     </dt>
-                    <dd className="text-sm text-[#5A6558] sm:col-span-2">
+                    <dd className="text-sm text-[#627D89] sm:col-span-2">
                       {detail.value}
                     </dd>
                   </div>
@@ -300,9 +300,9 @@ export default async function ProjectDetailPage({
 
       {/* Related Sector Projects */}
       {relatedProjects.length > 0 && (
-        <section className="border-t border-[#E6E2D5] bg-[#FAF8F2] py-14">
+        <section className="border-t border-[#D5E5E9] bg-[#F0F7F9] py-14">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading text-xl font-extrabold text-[#2F462F] sm:text-2xl">
+            <h2 className="font-heading text-xl font-extrabold text-[#102D3A] sm:text-2xl">
               More {project.sector} Installations
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -321,10 +321,10 @@ export default async function ProjectDetailPage({
                       className="object-cover"
                     />
                   </div>
-                  <h3 className="mt-4 font-heading text-sm font-bold uppercase tracking-wide text-[#2F462F] transition-colors group-hover:text-[#637D3B]">
+                  <h3 className="mt-4 font-heading text-sm font-bold uppercase tracking-wide text-[#102D3A] transition-colors group-hover:text-[#1D5368]">
                     {rel.name}
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#5A6558]">
+                  <p className="mt-1.5 text-xs text-[#627D89]">
                     {rel.location}
                     {rel.year ? ` • ${rel.year}` : ""}
                   </p>

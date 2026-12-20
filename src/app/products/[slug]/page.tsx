@@ -85,43 +85,43 @@ export default async function ProductDetailPage({
   };
 
   return (
-    <div className="bg-[#F6F7F4] text-[#1D2D1B]">
+    <div className="bg-[#F0F7F9] text-[#102D3A]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
 
       {/* Top Airy Navigation & Breadcrumb Strip */}
-      <div className="bg-white/80 backdrop-blur-xs border-b border-[#E5E8E0]">
+      <div className="bg-white/80 backdrop-blur-xs border-b border-[#D5E5E9]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#5A6558]"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#627D89]"
           >
-            <Link href="/" className="transition-colors hover:text-[#2F462F]">
+            <Link href="/" className="transition-colors hover:text-[#102D3A]">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
               href="/products"
-              className="transition-colors hover:text-[#2F462F]"
+              className="transition-colors hover:text-[#102D3A]"
             >
               Products
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
               href={`/products?category=${product.categorySlug}`}
-              className="transition-colors hover:text-[#2F462F]"
+              className="transition-colors hover:text-[#102D3A]"
             >
               {product.categoryName}
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="font-semibold text-[#2F462F]">{product.name}</span>
+            <span className="font-semibold text-[#102D3A]">{product.name}</span>
           </nav>
 
           <Link
             href={`/products?category=${product.categorySlug}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE1D6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2F462F] transition-colors hover:border-[#354E33] hover:bg-[#354E33] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#D5E5E9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#102D3A] transition-colors hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to {product.categoryName}</span>
@@ -132,7 +132,7 @@ export default async function ProductDetailPage({
       {/* 1. Framed Full-Bleed Photographic Hero with Floating Bottom-Right Info Card */}
       <section className="bg-white pb-12 pt-6 lg:pb-16 lg:pt-8">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2px] bg-[#182B1B] shadow-[0_24px_60px_rgba(24,43,27,0.14)]">
+          <div className="relative overflow-hidden rounded-[2px] bg-[#163E50] shadow-[0_24px_60px_rgba(16,45,58,0.14)]">
             <Image
               src={product.image}
               alt={product.name}
@@ -142,19 +142,19 @@ export default async function ProductDetailPage({
               className="object-cover object-center"
             />
             {/* Smooth Dark Olive Vignette for High-Contrast Editorial Readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E11]/90 via-[#152B19]/45 to-[#152B19]/25" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0E1E11]/85 via-[#152B19]/40 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#102D3A]/90 via-[#163E50]/45 to-[#163E50]/25" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#102D3A]/85 via-[#163E50]/40 to-transparent" />
 
             <div className="relative z-10 flex min-h-[430px] flex-col justify-between p-6 sm:min-h-[480px] sm:p-10 lg:min-h-[520px] lg:p-12">
               {/* Top Pill Row inside Hero */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ECC95B]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3D91A5]" />
                   {product.categoryName}
                 </span>
 
                 {product.featured && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECC95B] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#1D2D1B] shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#286F85] px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white shadow-sm">
                     Featured Series
                   </span>
                 )}
@@ -176,7 +176,7 @@ export default async function ProductDetailPage({
                       href={`/contact?subject=${encodeURIComponent(
                         `Enquiry: ${product.name}`
                       )}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#1D2D1B] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#ECC95B]"
+                      className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#102D3A] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#3D91A5] hover:text-white"
                     >
                       <span>Send Product Enquiry</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -186,7 +186,7 @@ export default async function ProductDetailPage({
                       href={whatsappProductHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#1D2D1B]"
+                      className="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/10 px-6 py-3 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#102D3A]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>WhatsApp Quote</span>
@@ -197,7 +197,7 @@ export default async function ProductDetailPage({
                 {/* Bottom-Right Floating White Card matching Reference "Free Online Training" Card */}
                 <div className="lg:col-span-5 lg:flex lg:justify-end">
                   <div className="flex w-full max-w-md items-center gap-4 rounded-[0px] bg-white p-3.5 shadow-[0_18px_40px_rgba(0,0,0,0.22)]">
-                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F6F7F4]">
+                    <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F0F7F9]">
                       <Image
                         src={product.image}
                         alt={product.name}
@@ -205,21 +205,21 @@ export default async function ProductDetailPage({
                         sizes="96px"
                         className="object-cover"
                       />
-                      <span className="absolute bottom-1.5 left-1.5 rounded-full bg-[#354E33]/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#ECC95B]">
+                      <span className="absolute bottom-1.5 left-1.5 rounded-full bg-[#102D3A]/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                         Spec
                       </span>
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="font-heading text-sm font-bold text-[#1D2D1B] line-clamp-1">
+                      <p className="font-heading text-sm font-bold text-[#102D3A] line-clamp-1">
                         Series {product.id.toUpperCase()}
                       </p>
-                      <p className="mt-0.5 text-xs text-[#5A6558]">
+                      <p className="mt-0.5 text-xs text-[#627D89]">
                         {product.specifications.length} Hydraulic Specs •{" "}
                         {product.applications.length} Applications
                       </p>
 
-                      <div className="mt-3 [&>button]:!rounded-full [&>button]:!border-[#354E33] [&>button]:!bg-[#354E33] [&>button]:!px-4 [&>button]:!py-2 [&>button]:!text-xs [&>button]:!font-bold [&>button]:!text-white hover:[&>button]:!bg-[#243922]">
+                      <div className="mt-3 [&>button]:!rounded-full [&>button]:!border-[#102D3A] [&>button]:!bg-[#102D3A] [&>button]:!px-4 [&>button]:!py-2 [&>button]:!text-xs [&>button]:!font-bold [&>button]:!text-white hover:[&>button]:!bg-[#163E50]">
                         <DownloadDatasheetButton product={product} />
                       </div>
                     </div>
@@ -232,20 +232,20 @@ export default async function ProductDetailPage({
       </section>
 
       {/* 2. Editorial Statement With Inline Rounded Photo Pills (Reference "About Us" Block) */}
-      <section className="border-b border-[#E5E8E0] bg-white py-14 lg:py-20">
+      <section className="border-b border-[#D5E5E9] bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE1D6] bg-[#F6F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#2F462F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#354E33]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D5E5E9] bg-[#F0F7F9] px-3.5 py-1.5 text-xs font-semibold text-[#102D3A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#102D3A]" />
                 Product Overview
               </span>
             </div>
 
             <div className="lg:col-span-9">
-              <h2 className="font-heading text-2xl font-medium leading-[1.42] tracking-tight text-[#1D2D1B] sm:text-3xl lg:text-[2.15rem]">
+              <h2 className="font-heading text-2xl font-medium leading-[1.42] tracking-tight text-[#102D3A] sm:text-3xl lg:text-[2.15rem]">
                 Engineered for{" "}
-                <span className="relative mx-1 inline-block h-8 w-16 align-middle overflow-hidden rounded-full border border-[#DCE1D6] sm:h-10 sm:w-20">
+                <span className="relative mx-1 inline-block h-8 w-16 align-middle overflow-hidden rounded-full border border-[#D5E5E9] sm:h-10 sm:w-20">
                   <Image
                     src={product.image}
                     alt=""
@@ -256,7 +256,7 @@ export default async function ProductDetailPage({
                 </span>{" "}
                 {product.categoryName.toLowerCase()} reliability, delivering
                 consistent{" "}
-                <span className="relative mx-1 inline-block h-8 w-16 align-middle overflow-hidden rounded-full border border-[#DCE1D6] sm:h-10 sm:w-20">
+                <span className="relative mx-1 inline-block h-8 w-16 align-middle overflow-hidden rounded-full border border-[#D5E5E9] sm:h-10 sm:w-20">
                   <Image
                     src="/images/solutions/drip.jpg"
                     alt=""
@@ -266,7 +266,7 @@ export default async function ProductDetailPage({
                   />
                 </span>{" "}
                 water distribution and{" "}
-                <span className="relative mx-1 inline-block h-8 w-16 align-middle overflow-hidden rounded-full border border-[#DCE1D6] sm:h-10 sm:w-20">
+                <span className="relative mx-1 inline-block h-8 w-16 align-middle overflow-hidden rounded-full border border-[#D5E5E9] sm:h-10 sm:w-20">
                   <Image
                     src="/images/solutions/smart-systems.jpg"
                     alt=""
@@ -278,14 +278,14 @@ export default async function ProductDetailPage({
                 long-term field performance.
               </h2>
 
-              <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#5A6558]">
+              <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#627D89]">
                 {product.overview}
               </p>
 
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#E5E8E0] bg-[#F6F7F4] p-5">
-                <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#354E33]" />
-                <p className="text-sm leading-relaxed text-[#5A6558]">
-                  <strong className="font-semibold text-[#1D2D1B]">
+              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#D5E5E9] bg-[#F0F7F9] p-5">
+                <FileText className="mt-0.5 h-5 w-5 shrink-0 text-[#102D3A]" />
+                <p className="text-sm leading-relaxed text-[#627D89]">
+                  <strong className="font-semibold text-[#102D3A]">
                     Sizing &amp; Configuration Note:
                   </strong>{" "}
                   {product.datasheetSummary}
@@ -301,16 +301,16 @@ export default async function ProductDetailPage({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-end gap-6 pb-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE1D6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2F462F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#354E33]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D5E5E9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#102D3A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#102D3A]" />
                 Engineering Features
               </span>
             </div>
             <div className="lg:col-span-8 lg:text-right">
-              <h2 className="font-heading text-3xl font-bold tracking-tight text-[#1D2D1B] sm:text-4xl">
+              <h2 className="font-heading text-3xl font-bold tracking-tight text-[#102D3A] sm:text-4xl">
                 Built for Field Performance
               </h2>
-              <p className="mt-2 text-sm text-[#5A6558]">
+              <p className="mt-2 text-sm text-[#627D89]">
                 Core engineering advantages integrated into every {product.name}{" "}
                 unit.
               </p>
@@ -324,23 +324,23 @@ export default async function ProductDetailPage({
               return (
                 <div
                   key={feature}
-                  className={`flex min-h-[200px] flex-col justify-between rounded-2xl border border-[#E5E8E0] bg-white p-6 shadow-[0_8px_24px_rgba(29,45,27,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#354E33]/40 hover:shadow-[0_16px_32px_rgba(29,45,27,0.09)] ${isFlipped ? "lg:flex-col-reverse" : ""
+                  className={`flex min-h-[200px] flex-col justify-between rounded-2xl border border-[#D5E5E9] bg-white p-6 shadow-[0_8px_24px_rgba(16,45,58,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#102D3A]/40 hover:shadow-[0_16px_32px_rgba(16,45,58,0.09)] ${isFlipped ? "lg:flex-col-reverse" : ""
                     }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F6F7F4] text-[#354E33]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F7F9] text-[#102D3A]">
                       <Icon className="h-5 w-5" strokeWidth={1.75} />
                     </span>
-                    <span className="font-heading text-xs font-bold text-[#8B9687]">
+                    <span className="font-heading text-xs font-bold text-[#627D89]">
                       0{idx + 1}
                     </span>
                   </div>
 
                   <div className={isFlipped ? "pb-4" : "pt-5"}>
-                    <h3 className="font-heading text-base font-bold leading-snug text-[#1D2D1B]">
+                    <h3 className="font-heading text-base font-bold leading-snug text-[#102D3A]">
                       {feature}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#5A6558]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#627D89]">
                       Verified for agricultural, landscape, and turnkey projects.
                     </p>
                   </div>
@@ -354,7 +354,7 @@ export default async function ProductDetailPage({
       {/* 4. Dark Frosted-Glass Photo Impact Banner (Reference "Growing Impact, Harvesting Success") */}
       <section className="pb-16 lg:pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-[2px] bg-[#162819] p-5 sm:p-8 lg:p-12">
+          <div className="relative overflow-hidden rounded-[2px] bg-[#163E50] p-5 sm:p-8 lg:p-12">
             <Image
               src="/images/smart-irrigation.jpg"
               alt="Precision agricultural and landscape water engineering"
@@ -362,10 +362,10 @@ export default async function ProductDetailPage({
               sizes="(max-width: 1280px) 100vw, 1280px"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0E1E11]/75 via-[#182E1B]/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#102D3A]/75 via-[#163E50]/45 to-transparent" />
 
             {/* Frosted Dark Glass Card Left */}
-            <div className="relative z-10 max-w-xl rounded-[0px] border border-white/20 bg-[#102013]/65 p-6 text-white backdrop-blur-md sm:p-8">
+            <div className="relative z-10 max-w-xl rounded-[0px] border border-white/20 bg-[#102D3A]/65 p-6 text-white backdrop-blur-md sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2 className="font-heading text-2xl font-bold leading-tight text-white sm:text-3xl">
@@ -375,7 +375,7 @@ export default async function ProductDetailPage({
                   </h2>
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/90">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#ECC95B]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#3D91A5]" />
                   Key Specs
                 </span>
               </div>
@@ -405,19 +405,19 @@ export default async function ProductDetailPage({
       </section>
 
       {/* 5. Technical Specifications Rows & Applications Cards (Reference Accordion/Row + Cards Style) */}
-      <section className="border-y border-[#E5E8E0] bg-white py-16 lg:py-20">
+      <section className="border-y border-[#D5E5E9] bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left: Clean Pill-Row Technical Specifications */}
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE1D6] bg-[#F6F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#2F462F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#354E33]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D5E5E9] bg-[#F0F7F9] px-3.5 py-1.5 text-xs font-semibold text-[#102D3A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#102D3A]" />
                 Specifications
               </span>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#1D2D1B]">
+              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#102D3A]">
                 Technical Specifications
               </h2>
-              <p className="mt-2 text-sm text-[#5A6558]">
+              <p className="mt-2 text-sm text-[#627D89]">
                 Detailed operating parameters and hardware configurations for{" "}
                 {product.name}.
               </p>
@@ -426,22 +426,22 @@ export default async function ProductDetailPage({
                 {product.specifications.map((spec, idx) => (
                   <div
                     key={spec.label}
-                    className="group flex flex-col justify-between gap-2 rounded-2xl border border-[#E5E8E0] bg-[#F6F7F4]/80 px-5 py-4 transition-colors hover:border-[#354E33]/40 hover:bg-white sm:flex-row sm:items-center sm:gap-4"
+                    className="group flex flex-col justify-between gap-2 rounded-2xl border border-[#D5E5E9] bg-[#F0F7F9]/80 px-5 py-4 transition-colors hover:border-[#102D3A]/40 hover:bg-white sm:flex-row sm:items-center sm:gap-4"
                   >
                     <div className="flex items-center gap-3.5">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-heading text-xs font-bold text-[#354E33] ring-1 ring-[#E5E8E0]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white font-heading text-xs font-bold text-[#102D3A] ring-1 ring-[#D5E5E9]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-heading text-sm font-bold text-[#1D2D1B]">
+                      <span className="font-heading text-sm font-bold text-[#102D3A]">
                         {spec.label}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-3 pl-12 sm:pl-0">
-                      <span className="text-sm font-medium text-[#5A6558] sm:text-right">
+                      <span className="text-sm font-medium text-[#627D89] sm:text-right">
                         {spec.value}
                       </span>
-                      <ArrowUpRight className="hidden h-4 w-4 shrink-0 text-[#8B9687] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#354E33] sm:block" />
+                      <ArrowUpRight className="hidden h-4 w-4 shrink-0 text-[#627D89] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#102D3A] sm:block" />
                     </div>
                   </div>
                 ))}
@@ -450,38 +450,38 @@ export default async function ProductDetailPage({
 
             {/* Right: Recommended Applications Editorial Card */}
             <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE1D6] bg-[#F6F7F4] px-3.5 py-1.5 text-xs font-semibold text-[#2F462F]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#354E33]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D5E5E9] bg-[#F0F7F9] px-3.5 py-1.5 text-xs font-semibold text-[#102D3A]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#102D3A]" />
                 Applications
               </span>
-              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#1D2D1B]">
+              <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#102D3A]">
                 Where It Excels
               </h2>
-              <p className="mt-2 text-sm text-[#5A6558]">
+              <p className="mt-2 text-sm text-[#627D89]">
                 Recommended deployment environments across landscapes &amp; farms.
               </p>
 
-              <div className="mt-7 rounded-3xl border border-[#E5E8E0] bg-[#F6F7F4] p-6 shadow-xs">
+              <div className="mt-7 rounded-3xl border border-[#D5E5E9] bg-[#F0F7F9] p-6 shadow-xs">
                 <div className="space-y-3">
                   {product.applications.map((app, idx) => (
                     <div
                       key={app}
-                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#E5E8E0] bg-white px-4 py-3.5 text-sm font-medium text-[#1D2D1B]"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#D5E5E9] bg-white px-4 py-3.5 text-sm font-medium text-[#102D3A]"
                     >
                       <div className="flex items-center gap-3">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#354E33] font-heading text-[11px] font-bold text-[#ECC95B]">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#102D3A] font-heading text-[11px] font-bold text-white">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
                         <span>{app}</span>
                       </div>
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#637D3B]" />
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1D5368]" />
                     </div>
                   ))}
                 </div>
 
                 {/* Quick Engineering CTA inside Applications Card */}
-                <div className="mt-6 rounded-2xl bg-[#354E33] p-5 text-white">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ECC95B]">
+                <div className="mt-6 rounded-2xl bg-[#102D3A] p-5 text-white">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#3D91A5]">
                     Need Project Sizing?
                   </p>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/85">
@@ -492,7 +492,7 @@ export default async function ProductDetailPage({
                     href={`/contact?subject=${encodeURIComponent(
                       `BOQ & Sizing Request: ${product.name}`
                     )}`}
-                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#1D2D1B] transition-colors hover:bg-[#ECC95B]"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:bg-[#3D91A5] hover:text-white"
                   >
                     <span>Request Free Consultation</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -510,18 +510,18 @@ export default async function ProductDetailPage({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE1D6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2F462F]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#354E33]" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#D5E5E9] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#102D3A]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#102D3A]" />
                   Compatible Systems
                 </span>
-                <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#1D2D1B]">
+                <h2 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#102D3A]">
                   Related &amp; Compatible Products
                 </h2>
               </div>
 
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-full border border-[#DCE1D6] bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#2F462F] transition-colors hover:border-[#354E33] hover:bg-[#354E33] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D5E5E9] bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-white"
               >
                 <span>See All Products</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -533,7 +533,7 @@ export default async function ProductDetailPage({
                 <Link
                   key={rel.id}
                   href={`/products/${rel.slug}`}
-                  className="group relative block h-56 overflow-hidden bg-[#F3F2EE] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                  className="group relative block h-56 overflow-hidden bg-[#F0F7F9] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
                 >
                     <Image
                       src={rel.image}
@@ -543,7 +543,7 @@ export default async function ProductDetailPage({
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
 
-                    <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#354E33]/92">
+                    <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#102D3A]/92">
                       <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
                         {rel.name}
                       </h3>

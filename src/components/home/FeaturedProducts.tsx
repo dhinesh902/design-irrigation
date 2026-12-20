@@ -20,7 +20,7 @@ export function FeaturedProducts() {
         <div
           role="tablist"
           aria-label="Browse Products and Solutions"
-          className="grid grid-cols-2 border-b-2 border-[#354E33]"
+          className="grid grid-cols-2 border-b-2 border-[#102D3A]"
         >
           <button
             type="button"
@@ -29,8 +29,8 @@ export function FeaturedProducts() {
             onClick={() => setActiveTab("products")}
             className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
               activeTab === "products"
-                ? "bg-[#354E33] text-white"
-                : "bg-[#F2F1EE] text-[#2D2D2D] hover:bg-[#E7E5DF]"
+                ? "bg-[#102D3A] text-white"
+                : "bg-[#F0F7F9] text-[#102D3A] hover:bg-[#D5E5E9]"
             }`}
           >
             Products
@@ -49,8 +49,8 @@ export function FeaturedProducts() {
             onClick={() => setActiveTab("solutions")}
             className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
               activeTab === "solutions"
-                ? "bg-[#354E33] text-white"
-                : "bg-[#F2F1EE] text-[#2D2D2D] hover:bg-[#E7E5DF]"
+                ? "bg-[#102D3A] text-white"
+                : "bg-[#F0F7F9] text-[#102D3A] hover:bg-[#D5E5E9]"
             }`}
           >
             Solutions
@@ -71,7 +71,7 @@ export function FeaturedProducts() {
                 <Link
                   key={product.id}
                   href={`/products/${product.slug}`}
-                  className="group relative block h-56 overflow-hidden bg-[#F3F2EE] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                  className="group relative block h-56 overflow-hidden bg-[#F0F7F9] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
                 >
                   <Image
                     src={product.image}
@@ -81,7 +81,7 @@ export function FeaturedProducts() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#354E33]/92">
+                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#102D3A]/92">
                     <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
                       {product.name}
                     </h3>
@@ -92,7 +92,7 @@ export function FeaturedProducts() {
               {/* 9th Tile: Full Catalog Card to Complete 3x3 Grid */}
               <Link
                 href="/products"
-                className="group relative block h-56 overflow-hidden bg-[#1D3520] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                className="group relative block h-56 overflow-hidden bg-[#102D3A] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
               >
                 <Image
                   src="/images/hero-irrigation.jpg"
@@ -102,7 +102,7 @@ export function FeaturedProducts() {
                   className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#354E33]/95">
+                <div className="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#102D3A]/95">
                   <h3 className="inline-flex items-center justify-center gap-2 font-heading text-sm font-bold uppercase tracking-[0.07em] text-white sm:text-[15px]">
                     <span>View All Products</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -117,7 +117,7 @@ export function FeaturedProducts() {
                 <Link
                   key={cat.slug}
                   href={`/products?category=${cat.slug}`}
-                  className="rounded border border-[#E5E3DC] bg-[#FAF9F5] px-3.5 py-1.5 text-xs font-semibold text-[#2D2D2D] transition-colors hover:border-[#354E33] hover:bg-[#354E33] hover:text-white"
+                  className="rounded border border-[#D5E5E9] bg-[#F0F7F9] px-3.5 py-1.5 text-xs font-semibold text-[#102D3A] transition-colors hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-white"
                 >
                   {cat.name}
                 </Link>
@@ -130,7 +130,7 @@ export function FeaturedProducts() {
               <Link
                 key={solution.slug}
                 href={`/solutions#${solution.slug}`}
-                className="group relative block h-56 overflow-hidden bg-[#F3F2EE] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                className="group relative block h-56 overflow-hidden bg-[#F0F7F9] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
               >
                 <Image
                   src={solution.heroImage}
@@ -140,7 +140,7 @@ export function FeaturedProducts() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#1B75A6]/90">
+                <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#1D5368]/90">
                   <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
                     {solution.title}
                   </h3>

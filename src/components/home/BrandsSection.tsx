@@ -4,10 +4,10 @@ export function BrandsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Heading + Subtle Divider Line */}
         <div className="text-center">
-          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#2F462F] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#102D3A] sm:text-3xl">
             Brands we deal with,
           </h2>
-          <div className="mx-auto mt-3.5 h-[2px] w-16 bg-[#ECC95B]" />
+          <div className="mx-auto mt-3.5 h-[2px] w-16 bg-[#3D91A5]" />
         </div>
 
         {/* Trusted Technology Partner Logos (Rain Bird & PEM Fountains Canada) */}

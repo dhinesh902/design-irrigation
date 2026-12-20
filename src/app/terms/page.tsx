@@ -59,7 +59,7 @@ const termSections = [
 
 export default function TermsPage() {
   return (
-    <div className="bg-[#FAF8F2]">
+    <div className="bg-[#F0F7F9]">
       <PolicySplitHero
         eyebrow="Company Policies"
         titlePrefix="Terms &"
@@ -75,21 +75,21 @@ export default function TermsPage() {
             return (
               <div
                 key={sec.number}
-                className="relative overflow-hidden rounded-2xl border border-[#E6E2D5] bg-white p-7 shadow-[0_8px_28px_rgba(29,45,27,0.05)]"
+                className="relative overflow-hidden rounded-2xl border border-[#D5E5E9] bg-white p-7 shadow-[0_8px_28px_rgba(16,45,58,0.05)]"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#ECC95B]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#3D91A5]" />
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FAF8F2] text-[#2F462F]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F0F7F9] text-[#102D3A]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-heading text-2xl font-extrabold text-[#E6E2D5]">
+                  <span className="font-heading text-2xl font-extrabold text-[#D5E5E9]">
                     {sec.number}
                   </span>
                 </div>
-                <h2 className="mt-4 font-heading text-lg font-bold text-[#2F462F]">
+                <h2 className="mt-4 font-heading text-lg font-bold text-[#102D3A]">
                   {sec.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5A6558]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#627D89]">
                   {sec.body}
                 </p>
               </div>
@@ -98,9 +98,9 @@ export default function TermsPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#2F462F] p-7 text-white sm:flex-row sm:items-center sm:p-9">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#102D3A] p-7 text-white sm:flex-row sm:items-center sm:p-9">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#ECC95B]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#3D91A5]">
               Official Quotations &amp; Terms
             </p>
             <h2 className="mt-1 font-heading text-xl font-bold sm:text-2xl">
@@ -113,7 +113,7 @@ export default function TermsPage() {
           </div>
           <Link
             href="/contact?subject=Project%20Quote"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#ECC95B] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D2D1B] hover:bg-[#F5D673] transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#286F85] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#1D5368] transition-colors"
           >
             Request a Quote
             <ArrowRight className="h-4 w-4" />

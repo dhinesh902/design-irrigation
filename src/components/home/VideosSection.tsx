@@ -129,20 +129,20 @@ export function VideosSection() {
   };
 
   return (
-    <section className="border-b border-[#ECE8DA] bg-white py-16 lg:py-20">
+    <section className="border-b border-[#D5E5E9] bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F462F]">
-                <span className="h-[2px] w-7 bg-[#D6B13A]" />
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#102D3A]">
+                <span className="h-[2px] w-7 bg-[#3D91A5]" />
                 <span>Videos Short List</span>
               </div>
-              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#2F462F] sm:text-3xl">
+              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#102D3A] sm:text-3xl">
                 Irrigation Systems in Action
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#5A6558] sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-[#627D89] sm:text-base">
                 Short clips highlighting automated sprinkler operation, root-zone
                 drip networks, and turnkey landscape execution.
               </p>
@@ -150,7 +150,7 @@ export function VideosSection() {
 
             <Link
               href="/contact?subject=Field%20Demo%20Request"
-              className="inline-flex items-center gap-2 rounded-md border border-[#E2DEC9] bg-[#FAF8F2] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2F462F] transition-colors hover:border-[#ECC95B] hover:bg-[#ECC95B] hover:text-[#1D2D1B]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#D5E5E9] bg-[#F0F7F9] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:border-[#3D91A5] hover:bg-[#286F85] hover:text-white"
             >
               <span>Request Live Demo</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -166,7 +166,7 @@ export function VideosSection() {
               type="button"
               onClick={() => scrollByStep("left")}
               aria-label="Scroll videos left"
-              className="hidden sm:flex absolute left-2 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-xs transition-all hover:bg-[#354E33] hover:text-[#ECC95B]"
+              className="hidden sm:flex absolute left-2 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-xs transition-all hover:bg-[#102D3A] hover:text-white"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -178,7 +178,7 @@ export function VideosSection() {
               type="button"
               onClick={() => scrollByStep("right")}
               aria-label="Scroll videos right"
-              className="flex absolute right-2 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-xs transition-all hover:bg-[#354E33] hover:text-[#ECC95B]"
+              className="flex absolute right-2 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-xs transition-all hover:bg-[#102D3A] hover:text-white"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -195,7 +195,7 @@ export function VideosSection() {
                 type="button"
                 onClick={() => setActiveVideo(video)}
                 aria-label={`Play short video: ${video.title}`}
-                className="group relative aspect-[9/16] w-[62%] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#1D3520] text-left shadow-[0_8px_24px_rgba(29,45,27,0.12)] transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#637D3B] sm:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)]"
+                className="group relative aspect-[9/16] w-[62%] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#102D3A] text-left shadow-[0_8px_24px_rgba(16,45,58,0.12)] transition-transform duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5368] sm:w-[calc(33.333%-0.75rem)] lg:w-[calc(20%-0.8rem)]"
               >
                 <Image
                   src={video.poster}
@@ -215,14 +215,14 @@ export function VideosSection() {
 
                 {/* Centered Play Trigger */}
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/45 backdrop-blur-xs transition-all duration-300 group-hover:scale-110 group-hover:bg-[#ECC95B] group-hover:text-[#1D2D1B] group-hover:ring-[#ECC95B]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-black/45 text-white ring-1 ring-white/45 backdrop-blur-xs transition-all duration-300 group-hover:scale-110 group-hover:bg-[#286F85] group-hover:text-white group-hover:ring-[#3D91A5]">
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                 </div>
 
                 {/* Clean Overlaid Reel Caption Inside Bottom of Card */}
                 <div className="absolute inset-x-0 bottom-0 p-4">
-                  <span className="inline-block rounded-full bg-[#354E33]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ECC95B] backdrop-blur-xs">
+                  <span className="inline-block rounded-full bg-[#102D3A]/90 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-xs">
                     {video.category}
                   </span>
                   <h3 className="mt-2 font-heading text-sm font-bold leading-snug text-white drop-shadow-xs line-clamp-2 sm:text-[15px]">
@@ -250,14 +250,14 @@ export function VideosSection() {
             aria-modal="true"
             aria-label={activeVideo.title}
             onClick={() => setActiveVideo(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#101F12]/80 p-3 backdrop-blur-sm sm:p-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#102D3A]/80 p-3 backdrop-blur-sm sm:p-6"
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl border border-[#E6E2D5]/25 bg-white shadow-[0_30px_80px_rgba(0,0,0,0.45)] md:grid-cols-12 md:overflow-hidden"
+              className="relative grid max-h-[92vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl border border-[#D5E5E9]/25 bg-white shadow-[0_30px_80px_rgba(0,0,0,0.45)] md:grid-cols-12 md:overflow-hidden"
             >
               {/* Left Theater Video Panel */}
-              <div className="relative flex flex-col justify-between bg-[#132617] md:col-span-7">
+              <div className="relative flex flex-col justify-between bg-[#102D3A] md:col-span-7">
                 <div className="relative aspect-video w-full flex-1 bg-black md:aspect-auto md:min-h-[380px]">
                   <video
                     key={activeVideo.id}
@@ -271,24 +271,24 @@ export function VideosSection() {
                 </div>
 
                 {/* Bottom Clip Switcher Bar inside Theater Frame */}
-                <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#172B1A] px-4 py-3 text-xs text-white/85">
+                <div className="flex items-center justify-between gap-3 border-t border-white/10 bg-[#163E50] px-4 py-3 text-xs text-white/85">
                   <button
                     type="button"
                     onClick={() => goRelative(-1)}
-                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[#ECC95B] hover:text-[#1D2D1B]"
+                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[#286F85] hover:text-white"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Prev</span>
                   </button>
 
-                  <span className="font-heading text-[11px] font-bold uppercase tracking-widest text-[#ECC95B]">
+                  <span className="font-heading text-[11px] font-bold uppercase tracking-widest text-[#3D91A5]">
                     Short {activeIdx + 1} of {shortVideos.length}
                   </span>
 
                   <button
                     type="button"
                     onClick={() => goRelative(1)}
-                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[#ECC95B] hover:text-[#1D2D1B]"
+                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white transition-colors hover:bg-[#286F85] hover:text-white"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -297,10 +297,10 @@ export function VideosSection() {
               </div>
 
               {/* Right Light Cream Editorial Panel */}
-              <div className="flex flex-col justify-between bg-[#FAF8F2] p-6 sm:p-7 md:col-span-5">
+              <div className="flex flex-col justify-between bg-[#F0F7F9] p-6 sm:p-7 md:col-span-5">
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center rounded-full bg-[#354E33] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#ECC95B]">
+                    <span className="inline-flex items-center rounded-full bg-[#102D3A] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                       {activeVideo.category} • {activeVideo.duration}
                     </span>
 
@@ -308,23 +308,23 @@ export function VideosSection() {
                       type="button"
                       onClick={() => setActiveVideo(null)}
                       aria-label="Close video player"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E2DEC9] bg-white text-[#2F462F] shadow-xs transition-colors hover:border-[#354E33] hover:bg-[#354E33] hover:text-white"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#D5E5E9] bg-white text-[#102D3A] shadow-xs transition-colors hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-white"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
 
-                  <h3 className="mt-5 font-heading text-xl font-extrabold leading-snug text-[#2F462F]">
+                  <h3 className="mt-5 font-heading text-xl font-extrabold leading-snug text-[#102D3A]">
                     {activeVideo.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[#5A6558]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#627D89]">
                     {activeVideo.summary}
                   </p>
 
                   {/* Short List Playlist Quick Jump */}
-                  <div className="mt-6 border-t border-[#E6E2D5] pt-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#5A6558]">
+                  <div className="mt-6 border-t border-[#D5E5E9] pt-4">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#627D89]">
                       Up Next in Short List
                     </p>
                     <div className="mt-2.5 space-y-2">
@@ -337,8 +337,8 @@ export function VideosSection() {
                             onClick={() => setActiveVideo(item)}
                             className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                               isCurrent
-                                ? "border-[#354E33] bg-[#354E33] font-bold text-white"
-                                : "border-[#E6E2D5] bg-white font-medium text-[#2F462F] hover:border-[#637D3B] hover:bg-[#EFF6F0]"
+                                ? "border-[#102D3A] bg-[#102D3A] font-bold text-white"
+                                : "border-[#D5E5E9] bg-white font-medium text-[#102D3A] hover:border-[#1D5368] hover:bg-[#F0F7F9]"
                             }`}
                           >
                             <span className="truncate">
@@ -346,7 +346,7 @@ export function VideosSection() {
                             </span>
                             <span
                               className={`shrink-0 text-[10px] ${
-                                isCurrent ? "text-[#ECC95B]" : "text-[#5A6558]"
+                                isCurrent ? "text-[#3D91A5]" : "text-[#627D89]"
                               }`}
                             >
                               {item.duration}
@@ -359,13 +359,13 @@ export function VideosSection() {
                 </div>
 
                 {/* Bottom Action Links */}
-                <div className="mt-6 flex flex-col gap-2.5 border-t border-[#E6E2D5] pt-5 sm:flex-row">
+                <div className="mt-6 flex flex-col gap-2.5 border-t border-[#D5E5E9] pt-5 sm:flex-row">
                   <Link
                     href={`/contact?subject=${encodeURIComponent(
                       `Video Enquiry: ${activeVideo.title}`
                     )}`}
                     onClick={() => setActiveVideo(null)}
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#ECC95B] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#1D2D1B] shadow-xs transition-colors hover:bg-[#F5D673]"
+                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#286F85] px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-[#1D5368]"
                   >
                     <span>Enquire Now</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -374,7 +374,7 @@ export function VideosSection() {
                   <Link
                     href={activeVideo.solutionHref}
                     onClick={() => setActiveVideo(null)}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2DEC9] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#2F462F] transition-colors hover:border-[#354E33] hover:text-[#1D2D1B]"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#D5E5E9] bg-white px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:border-[#102D3A] hover:text-[#102D3A]"
                   >
                     <span>Solution</span>
                   </Link>

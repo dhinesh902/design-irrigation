@@ -104,20 +104,20 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section className="border-t border-b border-[#ECE8DA] bg-[#FAF8F2] py-16 lg:py-20">
+    <section className="border-t border-b border-[#D5E5E9] bg-[#F0F7F9] py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6 pb-10">
             <div className="max-w-2xl">
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#2F462F]">
-                <span className="h-[2px] w-7 bg-[#D6B13A]" />
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#102D3A]">
+                <span className="h-[2px] w-7 bg-[#3D91A5]" />
                 <span>Client Testimonials</span>
               </div>
-              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#2F462F] sm:text-3xl">
+              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#102D3A] sm:text-3xl">
                 Trusted Across South India
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#5A6558] sm:text-base">
+              <p className="mt-2 text-sm leading-relaxed text-[#627D89] sm:text-base">
                 Feedback from corporate campuses, textile plants, educational
                 institutions, and estates running our turnkey irrigation systems.
               </p>
@@ -130,7 +130,7 @@ export function TestimonialsSection() {
                   onClick={() => scrollToCard(activeIndex - 1)}
                   disabled={activeIndex === 0}
                   aria-label="Previous testimonial"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2DEC9] bg-white text-[#2F462F] shadow-xs transition-all hover:border-[#2F462F] hover:bg-[#2F462F] hover:text-[#ECC95B] disabled:pointer-events-none disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D5E5E9] bg-white text-[#102D3A] shadow-xs transition-all hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-[#3D91A5] disabled:pointer-events-none disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -139,7 +139,7 @@ export function TestimonialsSection() {
                   onClick={() => scrollToCard(activeIndex + 1)}
                   disabled={activeIndex >= testimonials.length - 1}
                   aria-label="Next testimonial"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E2DEC9] bg-white text-[#2F462F] shadow-xs transition-all hover:border-[#2F462F] hover:bg-[#2F462F] hover:text-[#ECC95B] disabled:pointer-events-none disabled:opacity-40"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D5E5E9] bg-white text-[#102D3A] shadow-xs transition-all hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-[#3D91A5] disabled:pointer-events-none disabled:opacity-40"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -147,7 +147,7 @@ export function TestimonialsSection() {
 
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 rounded-md border border-[#E2DEC9] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2F462F] transition-colors hover:border-[#ECC95B] hover:bg-[#ECC95B] hover:text-[#1D2D1B]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#D5E5E9] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:border-[#3D91A5] hover:bg-[#286F85] hover:text-white"
               >
                 <span>Our Projects</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -165,7 +165,7 @@ export function TestimonialsSection() {
           {testimonials.map((item) => (
             <article
               key={item.id}
-              className="group flex w-[88%] shrink-0 snap-start flex-col justify-between rounded-xl border border-[#E6E2D5] border-t-[3px] border-t-[#ECC95B] bg-white p-7 shadow-[0_10px_28px_rgba(29,45,27,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-t-[#354E33] hover:shadow-[0_18px_36px_rgba(29,45,27,0.12)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+              className="group flex w-[88%] shrink-0 snap-start flex-col justify-between rounded-xl border border-[#D5E5E9] border-t-[3px] border-t-[#3D91A5] bg-white p-7 shadow-[0_10px_28px_rgba(16,45,58,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-t-[#102D3A] hover:shadow-[0_18px_36px_rgba(16,45,58,0.12)] sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
             >
               <div>
                 {/* Top Rating + Sector Pill + Quote Icon */}
@@ -177,36 +177,36 @@ export function TestimonialsSection() {
                     {Array.from({ length: item.rating }).map((_, idx) => (
                       <Star
                         key={idx}
-                        className="h-4 w-4 fill-[#ECC95B] text-[#E5BD42]"
+                        className="h-4 w-4 fill-[#3D91A5] text-[#3D91A5]"
                       />
                     ))}
                   </div>
                   <Quote
-                    className="h-6 w-6 text-[#354E33]/20 transition-colors duration-300 group-hover:text-[#354E33]/40"
+                    className="h-6 w-6 text-[#102D3A]/20 transition-colors duration-300 group-hover:text-[#102D3A]/40"
                     aria-hidden="true"
                   />
                 </div>
 
-                <span className="mt-4 inline-block rounded-full bg-[#FAF8F2] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#354E33]">
+                <span className="mt-4 inline-block rounded-full bg-[#F0F7F9] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#102D3A]">
                   {item.sector}
                 </span>
 
-                <p className="mt-4 text-sm leading-relaxed text-[#374151]">
+                <p className="mt-4 text-sm leading-relaxed text-[#102D3A]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
 
               {/* Client Role & Location */}
-              <div className="mt-6 flex items-center gap-3.5 border-t border-[#ECE8DA] pt-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#354E33] font-heading text-xs font-extrabold tracking-wider text-[#ECC95B]">
+              <div className="mt-6 flex items-center gap-3.5 border-t border-[#D5E5E9] pt-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#102D3A] font-heading text-xs font-extrabold tracking-wider text-white">
                   {item.initials}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="truncate font-heading text-sm font-bold text-[#1D2D1B]">
+                  <h3 className="truncate font-heading text-sm font-bold text-[#102D3A]">
                     {item.role}
                   </h3>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-[#5A6558]">
-                    <MapPin className="h-3 w-3 shrink-0 text-[#637D3B]" />
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-[#627D89]">
+                    <MapPin className="h-3 w-3 shrink-0 text-[#1D5368]" />
                     <span className="truncate">{item.location}</span>
                   </p>
                 </div>
@@ -233,8 +233,8 @@ export function TestimonialsSection() {
                 onClick={() => scrollToCard(idx)}
                 className={`h-2 rounded-full transition-all duration-200 ${
                   isActive
-                    ? "w-7 bg-[#354E33]"
-                    : "w-2 bg-[#354E33]/25 hover:bg-[#354E33]/55"
+                    ? "w-7 bg-[#102D3A]"
+                    : "w-2 bg-[#102D3A]/25 hover:bg-[#102D3A]/55"
                 }`}
               />
             );

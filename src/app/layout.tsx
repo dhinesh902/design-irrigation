@@ -96,7 +96,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#1F2937]">
+      <body className="min-h-full flex flex-col bg-white text-[#102D3A]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

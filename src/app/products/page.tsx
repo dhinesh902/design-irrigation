@@ -12,7 +12,7 @@ export default function ProductsPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#4B5563]">
+        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-[#627D89]">
           Loading product catalog...
         </div>
       }

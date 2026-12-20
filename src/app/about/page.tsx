@@ -85,7 +85,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Split Curved Hero Banner */}
-      <section className="relative overflow-hidden bg-[#2F462F] text-white">
+      <section className="relative overflow-hidden bg-[#102D3A] text-white">
         <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-12">
           {/* Left Olive Editorial Column */}
           <div className="relative z-20 flex flex-col justify-between px-6 py-16 sm:px-10 sm:py-20 lg:col-span-6 lg:py-24 lg:pl-16 xl:pl-24">
@@ -109,8 +109,8 @@ export default function AboutPage() {
             </svg>
 
             <div className="relative max-w-xl">
-              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#ECC95B]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ECC95B]" />
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#3D91A5]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#3D91A5]" />
                 Established 2014 • Pioneer in Irrigation
               </p>
 
@@ -129,16 +129,16 @@ export default function AboutPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/solutions"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#ECC95B] py-2.5 pl-6 pr-2.5 text-sm font-bold text-[#1D2D1B] shadow-lg transition-all hover:bg-[#F5D673]"
+                  className="inline-flex items-center gap-3 rounded-full bg-[#286F85] py-2.5 pl-6 pr-2.5 text-sm font-bold text-white shadow-lg transition-all hover:bg-[#1D5368]"
                 >
                   <span>Explore Our Services</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2F462F] text-[#ECC95B]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#102D3A] text-[#3D91A5]">
                     <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#2F462F] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#102D3A] transition-colors"
                 >
                   Contact Us
                 </Link>
@@ -148,7 +148,7 @@ export default function AboutPage() {
             {/* Bottom step bar */}
             <div className="relative mt-12 flex items-center gap-3 text-xs font-semibold tracking-wider text-white/80">
               <span>2014</span>
-              <span className="h-[2px] w-14 bg-[#ECC95B]" />
+              <span className="h-[2px] w-14 bg-[#3D91A5]" />
               <span>11+ YRS EXPERIENCE</span>
             </div>
           </div>
@@ -171,22 +171,22 @@ export default function AboutPage() {
             >
               <path
                 d="M0,0 L72,0 C115,140 15,240 55,390 C82,495 105,550 85,600 L0,600 Z"
-                fill="#2F462F"
+                fill="#102D3A"
               />
               <path
                 d="M72,0 C115,140 15,240 55,390 C82,495 105,550 85,600"
                 fill="none"
-                stroke="#ECC95B"
+                stroke="#3D91A5"
                 strokeWidth="6"
               />
             </svg>
 
             {/* Circular Stat Medallion */}
             <div className="absolute bottom-6 right-6 z-20 flex h-28 w-28 flex-col items-center justify-center rounded-full bg-white text-center shadow-xl ring-4 ring-white/40 sm:h-32 sm:w-32">
-              <span className="font-heading text-2xl font-extrabold text-[#2F462F] sm:text-3xl">
+              <span className="font-heading text-2xl font-extrabold text-[#102D3A] sm:text-3xl">
                 11+
               </span>
-              <span className="mt-0.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-[#5A6558]">
+              <span className="mt-0.5 px-2 text-[10px] font-semibold uppercase tracking-wider text-[#627D89]">
                 Years Agri Engg.
               </span>
             </div>
@@ -195,7 +195,7 @@ export default function AboutPage() {
       </section>
 
       {/* Pioneers in Drip Irrigation Materials & Turnkey Field Work */}
-      <section className="bg-[#FAF8F2] py-20 lg:py-28">
+      <section className="bg-[#F0F7F9] py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
             {/* Left Square Photo with Offset Olive-Gold Corner Accents */}
@@ -203,11 +203,11 @@ export default function AboutPage() {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div
                   aria-hidden="true"
-                  className="absolute -right-4 -top-4 h-36 w-52 rounded-xl bg-[#2F462F] sm:h-44 sm:w-64"
+                  className="absolute -right-4 -top-4 h-36 w-52 rounded-xl bg-[#102D3A] sm:h-44 sm:w-64"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-4 -left-4 h-36 w-52 rounded-xl bg-[#D6B13A] sm:h-44 sm:w-64"
+                  className="absolute -bottom-4 -left-4 h-36 w-52 rounded-xl bg-[#3D91A5] sm:h-44 sm:w-64"
                 />
                 <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-white shadow-xl">
                   <Image
@@ -224,26 +224,26 @@ export default function AboutPage() {
             {/* Right Centered Botanical Emblem, Title & Story */}
             <div className="lg:col-span-7">
               <div className="mx-auto max-w-xl text-center">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center text-[#2F462F]">
+                <div className="mx-auto flex h-11 w-11 items-center justify-center text-[#102D3A]">
                   <Sprout className="h-9 w-9" strokeWidth={1.6} />
                 </div>
 
-                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#1D2D1B] sm:text-4xl lg:text-[2.6rem] leading-[1.15]">
+                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#102D3A] sm:text-4xl lg:text-[2.6rem] leading-[1.15]">
                   Pioneers in Drip Irrigation Materials &amp; Turnkey Field Work
                 </h2>
 
-                <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#5A6558] sm:text-base">
+                <div className="mt-6 space-y-5 text-sm leading-relaxed text-[#627D89] sm:text-base">
                   <p>
                     Established in the year{" "}
-                    <strong className="text-[#2F462F]">2014</strong>,{" "}
-                    <strong className="text-[#2F462F]">
+                    <strong className="text-[#102D3A]">2014</strong>,{" "}
+                    <strong className="text-[#102D3A]">
                       Design Irrigation
                     </strong>{" "}
                     is a pioneer in the field of irrigation. The Proprietor of
                     the company,{" "}
-                    <strong className="text-[#2F462F]">Mr. Gopal</strong>, has
+                    <strong className="text-[#102D3A]">Mr. Gopal</strong>, has
                     bestowed his{" "}
-                    <strong className="text-[#2F462F]">
+                    <strong className="text-[#102D3A]">
                       11 years experience in Agri engineering
                     </strong>{" "}
                     for the success of the company.
@@ -252,7 +252,7 @@ export default function AboutPage() {
                     With the support of experienced staff and robust
                     infrastructure, we have carved a niche in providing premium
                     quality{" "}
-                    <strong className="text-[#2F462F]">
+                    <strong className="text-[#102D3A]">
                       Drip Irrigation Materials
                     </strong>{" "}
                     to the clients. We are also doing counter sale and
@@ -267,7 +267,7 @@ export default function AboutPage() {
       </section>
 
       {/* Firm Modality Highlights */}
-      <section className="relative flex min-h-[460px] items-center overflow-hidden bg-[#1D2D1B] py-28 text-white sm:py-36 lg:py-44">
+      <section className="relative flex min-h-[460px] items-center overflow-hidden bg-[#102D3A] py-28 text-white sm:py-36 lg:py-44">
         <Image
           src="/images/solutions/drip.jpg"
           alt="Precision drip irrigation installation and craftsmanship"
@@ -278,7 +278,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-black/60" />
 
         <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ECC95B] sm:text-xs">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#3D91A5] sm:text-xs">
             Est. 2014 &bull; 11+ Years Agri Engineering &bull; LEED Norms
           </p>
 
@@ -303,7 +303,7 @@ export default function AboutPage() {
           <div className="mt-9">
             <Link
               href="/solutions"
-              className="inline-flex items-center justify-center rounded-md bg-[#ECC95B] px-8 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-[#1D2D1B] shadow-md transition-colors hover:bg-[#F5D673]"
+              className="inline-flex items-center justify-center rounded-md bg-[#286F85] px-8 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-md transition-colors hover:bg-[#1D5368]"
             >
               Discover More
             </Link>
@@ -315,10 +315,10 @@ export default function AboutPage() {
       <section className="bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-heading text-3xl font-bold tracking-tight text-[#1A1A1A] sm:text-4xl lg:text-[2.6rem]">
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-[#102D3A] sm:text-4xl lg:text-[2.6rem]">
               Nature of Service
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4B5563] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#627D89] sm:text-base">
               From counter supply of drip irrigation materials to automated turf,
               plantation systems, rainwater harvesting, fountains, and pools.
             </p>
@@ -329,16 +329,16 @@ export default function AboutPage() {
       </section>
 
       {/* Objective, Vision & Mission — Image 2 Editorial Split Style */}
-      <section className="border-t border-[#E5E7EB] bg-white py-20 lg:py-24">
+      <section className="border-t border-[#D5E5E9] bg-white py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-heading text-3xl font-semibold tracking-tight text-[#1A1A1A] sm:text-4xl">
+          <h2 className="text-center font-heading text-3xl font-semibold tracking-tight text-[#102D3A] sm:text-4xl">
             Objective, Vision &amp; Mission
           </h2>
 
           <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Rounded Field Photo */}
             <div className="lg:col-span-5">
-              <div className="relative h-80 w-full overflow-hidden rounded-xl bg-[#F4F3EF] shadow-sm sm:h-[420px]">
+              <div className="relative h-80 w-full overflow-hidden rounded-xl bg-[#F0F7F9] shadow-sm sm:h-[420px]">
                 <Image
                   src="/images/smart-irrigation.jpg"
                   alt="Irrigation infrastructure and water management network"
@@ -350,10 +350,10 @@ export default function AboutPage() {
             </div>
 
             {/* Right Clean Editorial Narrative */}
-            <div className="lg:col-span-7 space-y-4 text-sm leading-relaxed text-[#2D2D2D] sm:text-base">
+            <div className="lg:col-span-7 space-y-4 text-sm leading-relaxed text-[#102D3A] sm:text-base">
               {objectives.map((obj) => (
                 <p key={obj.number}>
-                  <strong className="text-[#1A1A1A]">
+                  <strong className="text-[#102D3A]">
                     Objective {obj.number} — {obj.title} ({obj.tag}):
                   </strong>{" "}
                   {obj.description}
@@ -361,13 +361,13 @@ export default function AboutPage() {
               ))}
 
               <p>
-                <strong className="text-[#1A1A1A]">Our Vision:</strong>{" "}
+                <strong className="text-[#102D3A]">Our Vision:</strong>{" "}
                 &ldquo;To be recognized as a dynamic, most dependable, and most
                 innovative irrigation service provider in the region.&rdquo;
               </p>
 
               <p>
-                <strong className="text-[#1A1A1A]">Our Mission:</strong>{" "}
+                <strong className="text-[#102D3A]">Our Mission:</strong>{" "}
                 &ldquo;We develop, manufacture, and market drip/micro irrigation
                 products. We are dedicated to providing exceptional services to
                 our customers, and unique products of lasting values that best
@@ -380,9 +380,9 @@ export default function AboutPage() {
       </section>
 
       {/* Our Values */}
-      <section className="border-t border-[#E6E2D5] bg-[#FAF8F2] py-20 lg:py-24">
+      <section className="border-t border-[#D5E5E9] bg-[#F0F7F9] py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-heading text-3xl font-semibold tracking-tight text-[#2F462F] sm:text-4xl">
+          <h2 className="text-center font-heading text-3xl font-semibold tracking-tight text-[#102D3A] sm:text-4xl">
             Our Values
           </h2>
 
@@ -398,7 +398,7 @@ export default function AboutPage() {
                   className="object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-6 text-white">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#ECC95B]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3D91A5]">
                     Our Guiding Ethos • 06 Pillars
                   </p>
                   <p className="mt-1 font-heading text-xl font-bold">
@@ -415,17 +415,17 @@ export default function AboutPage() {
                 return (
                   <div
                     key={val.title}
-                    className="group flex flex-col items-center justify-center rounded-md border border-[#E6E2D5] bg-white px-6 py-8 text-center shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all duration-200 hover:bg-[#2F462F] hover:shadow-md"
+                    className="group flex flex-col items-center justify-center rounded-md border border-[#D5E5E9] bg-white px-6 py-8 text-center shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all duration-200 hover:bg-[#102D3A] hover:shadow-md"
                   >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FAF8F2] text-[#2F462F] transition-colors group-hover:bg-[#ECC95B] group-hover:text-[#1D2D1B]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F7F9] text-[#102D3A] transition-colors group-hover:bg-[#286F85] group-hover:text-white">
                       <Icon className="h-7 w-7" strokeWidth={1.6} />
                     </div>
 
-                    <h3 className="mt-4 font-heading text-lg font-semibold text-[#1D2D1B] group-hover:text-white transition-colors">
+                    <h3 className="mt-4 font-heading text-lg font-semibold text-[#102D3A] group-hover:text-white transition-colors">
                       {val.title}
                     </h3>
 
-                    <p className="mt-2 text-xs leading-relaxed text-[#5A6558] group-hover:text-white/80 sm:text-sm transition-colors">
+                    <p className="mt-2 text-xs leading-relaxed text-[#627D89] group-hover:text-white/80 sm:text-sm transition-colors">
                       {val.quote}
                     </p>
                   </div>

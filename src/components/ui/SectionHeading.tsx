@@ -22,16 +22,16 @@ export function SectionHeading({
       {eyebrow && (
         <div
           className={`mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] ${
-            light ? "text-[#ECC95B]" : "text-[#607D4F]"
+            light ? "text-[#3D91A5]" : "text-[#1D5368]"
           }`}
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-[#D6B13A]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#3D91A5]" />
           {eyebrow}
         </div>
       )}
       <h2
         className={`font-heading text-3xl font-bold tracking-tight sm:text-4xl ${
-          light ? "text-white" : "text-[#2F462F]"
+          light ? "text-white" : "text-[#102D3A]"
         }`}
       >
         {title}
@@ -39,7 +39,7 @@ export function SectionHeading({
       {description && (
         <p
           className={`mt-4 text-base leading-relaxed sm:text-lg ${
-            light ? "text-white/85" : "text-[#5A6558]"
+            light ? "text-white/85" : "text-[#627D89]"
           }`}
         >
           {description}

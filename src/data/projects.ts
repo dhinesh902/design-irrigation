@@ -9,10 +9,15 @@ export type ProjectSector =
 
 export interface ProjectItem {
   id: number;
+  slug: string;
   name: string;
   location: string;
   sector: ProjectSector;
   image: string;
+  gallery: string[];
+  summary: string;
+  systemArchitecture: string;
+  installationScope: string[];
   year?: string;
   featured?: boolean;
 }
@@ -70,7 +75,119 @@ function assignImage(sector: ProjectSector, index: number): string {
   return pool[index % pool.length];
 }
 
-const rawProjects: Omit<ProjectItem, "image">[] = [
+function buildGallery(sector: ProjectSector, index: number): string[] {
+  const pool = sectorImagePools[sector];
+  return [
+    pool[index % pool.length],
+    pool[(index + 1) % pool.length],
+    pool[(index + 2) % pool.length],
+  ];
+}
+
+function slugifyProject(id: number, name: string): string {
+  const clean = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `${id}-${clean}`;
+}
+
+const sectorProjectProfiles: Record<
+  ProjectSector,
+  {
+    architecture: string;
+    summaryTemplate: (name: string, location: string) => string;
+    installationScope: string[];
+  }
+> = {
+  "IT & Corporate": {
+    architecture: "Automated Multi-Zone Landscape & Smart Central Control",
+    summaryTemplate: (name, location) =>
+      `Automated campus lawn, avenue tree, and courtyard irrigation engineered for ${name} in ${location}.`,
+    installationScope: [
+      "Full campus landscape water audit and CAD hydraulic zoning layout",
+      "Rain Bird weather-sensing controller and solenoid valve manifold setup",
+      "Low-profile pop-up rotary sprinkler and subsurface drip lateral trenching",
+      "Pressure calibration, schedule programming, and maintenance handover",
+    ],
+  },
+  "Textiles & Apparel": {
+    architecture: "Industrial Campus Grounds & Greenbelt Sprinkler Network",
+    summaryTemplate: (name, location) =>
+      `High-durability greenbelt irrigation and pumping infrastructure commissioned for ${name}, ${location}.`,
+    installationScope: [
+      "Facility site survey across industrial perimeter lawns and buffers",
+      "Filtration headworks, pressure-regulating valves, and mainline HDPE piping",
+      "Automated rotor zones scheduled around plant utility shifts",
+      "Hydraulic flow testing and operator training for estate teams",
+    ],
+  },
+  Education: {
+    architecture: "Institution Campus Turf, Playfields & Botanical Grounds",
+    summaryTemplate: (name, location) =>
+      `Turnkey turf and campus garden irrigation designed for reliable low-maintenance operation at ${name}, ${location}.`,
+    installationScope: [
+      "Playfield and quadrangle zoning to eliminate dry patches and runoff",
+      "Heavy-duty gear-driven rotors with safety rubber-cover turf caps",
+      "Timed solenoid stations optimizing overnight campus watering windows",
+      "Commissioning inspection and seasonal nozzle alignment walkthrough",
+    ],
+  },
+  "Industrial & Power": {
+    architecture: "Heavy-Duty Transfer Pumping, Filtration & Dust Suppression Greens",
+    summaryTemplate: (name, location) =>
+      `Turnkey water distribution, filtration headworks, and landscaped utility zone irrigation for ${name} in ${location}.`,
+    installationScope: [
+      "Source pump intake assessment and hydrocyclone grit separation sizing",
+      "High-pressure mainline trenching with pressure-control valve assemblies",
+      "Automated greenbelt sprinkler coverage across industrial campus zones",
+      "Commissioning diagnostics, valve timing, and lifecycle support",
+    ],
+  },
+  "Healthcare & Hospitality": {
+    architecture: "Quiet Matched-Precipitation Turf & Ornamental Garden Micro-Drip",
+    summaryTemplate: (name, location) =>
+      `Whisper-quiet landscape rotors and hidden root-zone drip networks installed for ${name} in ${location}.`,
+    installationScope: [
+      "Micro-climate zoning separating ornamental beds from open lawn turf",
+      "Inline pressure-compensating driplines along walkways and courtyards",
+      "Weather-adaptive smart controller eliminating daytime overspray",
+      "Aesthetic flush-grade finishing and hospitality maintenance training",
+    ],
+  },
+  "Residences & Estates": {
+    architecture: "Precision Orchard Drip & Private Estate Garden Automation",
+    summaryTemplate: (name, location) =>
+      `Custom automated drip and lawn sprinkler system engineered for ${name} in ${location}.`,
+    installationScope: [
+      "Topographic elevation check across garden lawns and plantation blocks",
+      "Inline pressure-compensating drip and micro-emitter assembly layout",
+      "Smart timer zoning with rain shutoff for effortless water savings",
+      "Complete installation, pressure check, and homeowner walkthrough",
+    ],
+  },
+  "Civic, Parks & Defense": {
+    architecture: "Large-Scale Central Decoder Turf & Civic Park Distribution",
+    summaryTemplate: (name, location) =>
+      `Large-area public turf, parade ground, and civic green irrigation executed for ${name} in ${location}.`,
+    installationScope: [
+      "Master hydraulic network layout across expansive civic turf zones",
+      "Two-wire decoder control and robust booster pump station commissioning",
+      "Matched-precipitation sprinklers engineered for wind resilience",
+      "Comprehensive coverage testing and long-term maintenance documentation",
+    ],
+  },
+};
+
+const rawProjects: Omit<
+  ProjectItem,
+  | "slug"
+  | "image"
+  | "gallery"
+  | "summary"
+  | "systemArchitecture"
+  | "installationScope"
+>[] = [
   {
     id: 1,
     name: "MCR TEXTILES.",
@@ -478,7 +595,19 @@ const rawProjects: Omit<ProjectItem, "image">[] = [
   },
 ];
 
-export const projects: ProjectItem[] = rawProjects.map((project, idx) => ({
-  ...project,
-  image: assignImage(project.sector, idx),
-}));
+export const projects: ProjectItem[] = rawProjects.map((project, idx) => {
+  const profile = sectorProjectProfiles[project.sector];
+  return {
+    ...project,
+    slug: slugifyProject(project.id, project.name),
+    image: assignImage(project.sector, idx),
+    gallery: buildGallery(project.sector, idx),
+    summary: profile.summaryTemplate(project.name, project.location),
+    systemArchitecture: profile.architecture,
+    installationScope: profile.installationScope,
+  };
+});
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  return projects.find((p) => p.slug === slug);
+}

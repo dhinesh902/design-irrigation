@@ -4,59 +4,12 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowRight,
-  MapPin,
-  ChevronLeft,
-  ChevronRight,
-  Cpu,
-  Factory,
-  GraduationCap,
-  Building2,
-  HeartPulse,
-  Home,
-  Trees,
-} from "lucide-react";
-import { projects, type ProjectSector } from "@/data/projects";
-
-const sectorIcons: Record<ProjectSector, React.ReactNode> = {
-  "IT & Corporate": <Cpu className="h-8 w-8" strokeWidth={1.6} />,
-  "Textiles & Apparel": <Factory className="h-8 w-8" strokeWidth={1.6} />,
-  Education: <GraduationCap className="h-8 w-8" strokeWidth={1.6} />,
-  "Industrial & Power": <Building2 className="h-8 w-8" strokeWidth={1.6} />,
-  "Healthcare & Hospitality": (
-    <HeartPulse className="h-8 w-8" strokeWidth={1.6} />
-  ),
-  "Residences & Estates": <Home className="h-8 w-8" strokeWidth={1.6} />,
-  "Civic, Parks & Defense": <Trees className="h-8 w-8" strokeWidth={1.6} />,
-};
-
-const archThemes = [
-  {
-    bg: "bg-[#F0BE42]",
-    shadow: "shadow-[0_6px_0_#F8E3A3]",
-    iconColor: "text-[#B87D14]",
-  },
-  {
-    bg: "bg-[#4DA375]",
-    shadow: "shadow-[0_6px_0_#BFE3CE]",
-    iconColor: "text-[#276B47]",
-  },
-  {
-    bg: "bg-[#C87933]",
-    shadow: "shadow-[0_6px_0_#ECC8A7]",
-    iconColor: "text-[#9C571B]",
-  },
-  {
-    bg: "bg-[#F0BE42]",
-    shadow: "shadow-[0_6px_0_#F8E3A3]",
-    iconColor: "text-[#B87D14]",
-  },
-];
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { projects } from "@/data/projects";
 
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
-  const previewProjects = projects.slice(0, 8);
+  const previewProjects = projects.slice(0, 10);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [activePage, setActivePage] = useState(0);
 
@@ -84,17 +37,22 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-white">
-      {/* Full-Bleed Edge-to-Edge Photographic Hero Banner */}
-      <div className="relative flex min-h-[540px] items-center sm:min-h-[600px] lg:min-h-[640px]">
-        <Image
-          src="https://static.vecteezy.com/system/resources/thumbnails/058/159/339/small/lush-green-fields-with-irrigation-system-in-a-rural-landscape-under-a-clear-blue-sky-photo.jpg"
-          alt="Modern agricultural and landscape precision sprinkler irrigation system"
-          fill
-          preload
-          unoptimized
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+      {/* Full-Bleed Edge-to-Edge Video Hero Banner */}
+      <div className="relative flex min-h-[540px] items-center overflow-hidden bg-[#132617] sm:min-h-[600px] lg:min-h-[640px]">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        >
+          <source
+            src="https://videotourl.com/videos/1797745275384-8aecba29-3f1d-4ac5-a6e4-897189b4eba0.mp4"
+            type="video/mp4"
+          />
+        </video>
 
         {/* Warm Olive-Dark Gradient Overlay for Crisp White Readability */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#132617]/75 via-[#1D3520]/45 to-[#132617]/20" />
@@ -210,7 +168,7 @@ export function HeroSection() {
               onClick={() => scrollToPage(activePage - 1)}
               disabled={activePage === 0}
               aria-label="Previous completed projects"
-              className="hidden sm:flex absolute left-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#F5D2AE] text-white shadow-xs transition-all hover:bg-[#C87933] disabled:opacity-45"
+              className="hidden sm:flex absolute left-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E2DEC9] bg-[#FAF8F2] text-[#2F462F] shadow-xs transition-all hover:border-[#354E33] hover:bg-[#354E33] hover:text-[#ECC95B] disabled:opacity-45"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -221,54 +179,47 @@ export function HeroSection() {
               onClick={() => scrollToPage(activePage + 1)}
               disabled={activePage >= totalPages - 1}
               aria-label="Next completed projects"
-              className="hidden sm:flex absolute right-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-[#D98842] text-white shadow-xs transition-all hover:bg-[#C87933] disabled:opacity-45"
+              className="hidden sm:flex absolute right-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E2DEC9] bg-[#FAF8F2] text-[#2F462F] shadow-xs transition-all hover:border-[#354E33] hover:bg-[#354E33] hover:text-[#ECC95B] disabled:opacity-45"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
 
-            {/* Slidable Arch Cards Track */}
+            {/* Slidable Circular Photo Cards Track matching Reference Style */}
             <div
               ref={trackRef}
               onScroll={handleScroll}
-              className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {previewProjects.map((project, idx) => {
-                const theme = archThemes[idx % archThemes.length];
-                return (
-                  <Link
-                    key={project.id}
-                    href="/projects"
-                    className={`group flex w-[82%] shrink-0 snap-start flex-col items-center justify-between rounded-t-[150px] rounded-b-xl px-6 pb-8 pt-10 text-center transition-transform duration-300 hover:-translate-y-1.5 sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)] ${theme.bg} ${theme.shadow}`}
-                  >
-                    {/* Top Circular Emblem */}
-                    <div className="relative flex h-24 w-24 items-center justify-center rounded-full bg-white/95 shadow-sm transition-transform duration-300 group-hover:scale-105">
-                      <span className={theme.iconColor}>
-                        {sectorIcons[project.sector]}
-                      </span>
-                      <span className="absolute -right-1 -top-1 flex h-7 w-7 items-center justify-center rounded-full bg-[#1D2D1B] font-heading text-[10px] font-bold text-white shadow-xs">
-                        {String(project.id).padStart(2, "0")}
-                      </span>
-                    </div>
+              {previewProjects.map((project) => (
+                <Link
+                  key={project.id}
+                  href={`/projects/${project.slug}`}
+                  className="group flex w-[76%] shrink-0 snap-start flex-col items-center px-2 py-2 text-center sm:w-[calc(33.333%-1rem)] lg:w-[calc(20%-1.2rem)]"
+                >
+                  {/* Clean Circular Project Image */}
+                  <div className="relative h-36 w-36 overflow-hidden rounded-full border-4 border-[#FAF8F2] bg-[#FAF8F2] shadow-sm transition-transform duration-300 group-hover:scale-105">
+                    <Image
+                      src={project.image}
+                      alt={project.name}
+                      fill
+                      sizes="144px"
+                      className="object-cover object-center"
+                    />
+                  </div>
 
-                    {/* Centered Project Name & Location */}
-                    <div className="mt-6">
-                      <span className="inline-block rounded-full bg-white/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1A1A1A]">
-                        {project.sector}
-                      </span>
-                      <h3 className="mt-2.5 font-heading text-base font-extrabold leading-snug text-[#1A1A1A] line-clamp-2 sm:text-lg">
-                        {project.name}
-                      </h3>
-                      <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs font-semibold text-[#1A1A1A]/80">
-                        <MapPin className="h-3.5 w-3.5 shrink-0" />
-                        <span>
-                          {project.location}
-                          {project.year ? ` • ${project.year}` : ""}
-                        </span>
-                      </p>
-                    </div>
-                  </Link>
-                );
-              })}
+                  {/* Centered Uppercase Project Name + Location Name */}
+                  <h3 className="mt-5 font-heading text-sm font-bold uppercase leading-snug tracking-wide text-[#2F462F] line-clamp-2 transition-colors group-hover:text-[#637D3B] sm:text-[15px]">
+                    {project.name}
+                  </h3>
+                  <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs font-medium text-[#5A6558]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#637D3B]" />
+                    <span>
+                      {project.location}
+                      {project.year ? ` • ${project.year}` : ""}
+                    </span>
+                  </p>
+                </Link>
+              ))}
             </div>
 
             {/* Bottom Pill Pagination Indicators */}
@@ -288,8 +239,8 @@ export function HeroSection() {
                     aria-label={`Projects slide ${idx + 1}`}
                     onClick={() => scrollToPage(idx)}
                     className={`h-1.5 rounded-full transition-all duration-200 ${isActive
-                      ? "w-7 bg-[#C87933]"
-                      : "w-4 bg-[#EBC9A8] hover:bg-[#D98842]"
+                      ? "w-7 bg-[#354E33]"
+                      : "w-4 bg-[#D6D2C4] hover:bg-[#637D3B]"
                       }`}
                   />
                 );

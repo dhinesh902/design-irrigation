@@ -6,6 +6,8 @@ import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { StatisticsSection } from "@/components/home/StatisticsSection";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { BrandsSection } from "@/components/home/BrandsSection";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
+import { VideosSection } from "@/components/home/VideosSection";
 
 export default function HomePage() {
   return (
@@ -18,6 +20,8 @@ export default function HomePage() {
       <StatisticsSection />
       <CtaBanner />
       <BrandsSection />
+      <TestimonialsSection />
+      <VideosSection />
     </>
   );
 }

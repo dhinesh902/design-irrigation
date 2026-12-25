@@ -80,13 +80,19 @@ export default function WhereToBuyPage() {
                 Locate our closest South India office below.
               </p>
 
-              <div className="mt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#office-locations"
                   className="inline-flex items-center justify-center rounded-sm bg-[#123C46] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-xs transition-colors hover:bg-[#176B70]"
                 >
                   Find a Location
                 </a>
+                <Link
+                  href="/send-quote"
+                  className="inline-flex items-center justify-center rounded-sm border border-[#123C46] bg-white px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#123C46] shadow-xs transition-colors hover:bg-[#176B70] hover:border-[#176B70] hover:text-white"
+                >
+                  Send Quote
+                </Link>
               </div>
             </div>
 

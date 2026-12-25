@@ -86,12 +86,12 @@ export function ProductCatalogClient() {
   return (
     <div className="bg-white">
       {/* Top 50/50 Olive Green & Dynamic Product Photo Split Card */}
-      <section className="border-b border-[#D5E5E9] bg-white">
+      <section className="border-b border-[#8BCBC1] bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* Left Deep Olive-Green Editorial Panel */}
-          <div className="flex flex-col justify-center bg-[#102D3A] px-6 py-14 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          <div className="flex flex-col justify-center bg-[#123C46] px-6 py-14 text-white sm:px-12 sm:py-16 lg:px-16 lg:py-20">
             <div className="mx-auto w-full max-w-lg">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3D91A5]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8BCBC1]">
                 {activeCategoryObj ? "Product Range" : "Our Products"}
               </p>
               <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] leading-[1.08]">
@@ -101,7 +101,7 @@ export function ProductCatalogClient() {
                 {heroDescription}
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-white">
-                <span className="rounded-full bg-[#1D5368] px-3.5 py-1.5">
+                <span className="rounded-full bg-[#176B70] px-3.5 py-1.5">
                   {filteredProducts.length} Products
                 </span>
                 <span className="rounded-full bg-white/15 px-3.5 py-1.5">
@@ -130,13 +130,13 @@ export function ProductCatalogClient() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <div className="flex items-center justify-center gap-4">
-              <span className="h-[2px] w-14 bg-[#3D91A5]" />
-              <h2 className="font-heading text-3xl font-extrabold text-[#102D3A] sm:text-4xl">
+              <span className="h-[2px] w-14 bg-[#176B70]" />
+              <h2 className="font-heading text-3xl font-extrabold text-[#123C46] sm:text-4xl">
                 Our Product Range
               </h2>
-              <span className="h-[2px] w-14 bg-[#3D91A5]" />
+              <span className="h-[2px] w-14 bg-[#176B70]" />
             </div>
-            <p className="mt-2.5 text-sm text-[#627D89] sm:text-base">
+            <p className="mt-2.5 text-sm text-[#3E626A] sm:text-base">
               Advanced irrigation solutions for modern agriculture and
               industries
             </p>
@@ -155,8 +155,8 @@ export function ProductCatalogClient() {
                       true
                     )
                   }
-                  className={`group relative block h-52 overflow-hidden bg-[#F0F7F9] text-left shadow-xs transition-all duration-300 hover:shadow-lg sm:h-56 ${
-                    isSelected ? "ring-2 ring-[#3D91A5]" : ""
+                  className={`group relative block h-52 overflow-hidden bg-[#E8F5F1] text-left shadow-xs transition-all duration-300 hover:shadow-lg sm:h-56 ${
+                    isSelected ? "ring-2 ring-[#176B70]" : ""
                   }`}
                 >
                   <Image
@@ -170,8 +170,8 @@ export function ProductCatalogClient() {
                   <div
                     className={`absolute inset-x-0 bottom-0 px-4 py-3 text-center transition-colors duration-200 ${
                       isSelected
-                        ? "bg-[#102D3A]/95"
-                        : "bg-black/65 group-hover:bg-[#102D3A]/92"
+                        ? "bg-[#123C46]/95"
+                        : "bg-black/65 group-hover:bg-[#123C46]/92"
                     }`}
                   >
                     <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1">
@@ -188,20 +188,20 @@ export function ProductCatalogClient() {
       {/* Complete Filterable Product Portfolio Directory */}
       <section
         id="catalog-directory"
-        className="border-t border-[#D5E5E9] bg-[#F0F7F9] py-14 lg:py-16"
+        className="border-t border-[#8BCBC1] bg-[#E8F5F1] py-14 lg:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {/* Redesigned Clean Editorial Catalog Bar */}
-          <div className="mb-10 rounded-xl border border-[#D5E5E9] bg-white p-6 shadow-[0_8px_28px_rgba(16,45,58,0.05)] sm:p-7">
-            <div className="flex flex-col gap-5 border-b border-[#D5E5E9] pb-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="mb-10 rounded-xl border border-[#8BCBC1] bg-white p-6 shadow-[0_8px_28px_rgba(18,60,70,0.05)] sm:p-7">
+            <div className="flex flex-col gap-5 border-b border-[#8BCBC1] pb-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-[#1D5368]">
-                  <span className="h-[2px] w-6 bg-[#3D91A5]" />
+                <div className="inline-flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.18em] text-[#176B70]">
+                  <span className="h-[2px] w-6 bg-[#176B70]" />
                   <span>Complete Irrigation Catalog</span>
                 </div>
-                <h2 className="mt-2 font-heading text-2xl font-bold text-[#102D3A] sm:text-3xl">
+                <h2 className="mt-2 font-heading text-2xl font-bold text-[#123C46] sm:text-3xl">
                   Showing{" "}
-                  <span className="tabular-nums text-[#102D3A]">
+                  <span className="tabular-nums text-[#123C46]">
                     {filteredProducts.length}
                   </span>{" "}
                   of {products.length} Irrigation Products
@@ -210,21 +210,21 @@ export function ProductCatalogClient() {
 
               <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
                 <div className="relative w-full sm:w-72">
-                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#627D89]" />
+                  <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
                   <input
                     type="search"
                     value={searchQuery}
                     onChange={(e) => handleSearchChange(e.target.value)}
                     placeholder="Search rotors, valves, dripline..."
                     aria-label="Search products"
-                    className="h-11 w-full rounded-md border border-[#D5E5E9] bg-[#F0F7F9] pl-10 pr-9 text-xs font-medium text-[#102D3A] placeholder:text-[#627D89]/70 focus:border-[#102D3A] focus:bg-white focus:outline-none"
+                    className="h-11 w-full rounded-md border border-[#8BCBC1] bg-[#E8F5F1] pl-10 pr-9 text-xs font-medium text-[#123C46] placeholder:text-[#3E626A]/70 focus:border-[#123C46] focus:bg-white focus:outline-none"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => handleSearchChange("")}
                       aria-label="Clear search"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#627D89] hover:text-[#102D3A]"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3E626A] hover:text-[#123C46]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -239,7 +239,7 @@ export function ProductCatalogClient() {
                       setSearchQuery("");
                       router.replace("/products", { scroll: false });
                     }}
-                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-[#286F85] px-4 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#1D5368] transition-colors"
+                    className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-[#176B70] px-4 text-xs font-extrabold uppercase tracking-wider text-white hover:bg-[#123C46] transition-colors"
                   >
                     <X className="h-3.5 w-3.5" />
                     Reset
@@ -255,8 +255,8 @@ export function ProductCatalogClient() {
                 onClick={() => handleCategoryChange("all")}
                 className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
                   selectedCategory === "all"
-                    ? "bg-[#102D3A] text-white"
-                    : "border border-[#D5E5E9] bg-[#F0F7F9] text-[#102D3A] hover:border-[#102D3A] hover:bg-white"
+                    ? "bg-[#123C46] text-white"
+                    : "border border-[#8BCBC1] bg-[#E8F5F1] text-[#123C46] hover:border-[#123C46] hover:bg-white"
                 }`}
               >
                 All Products ({products.length})
@@ -273,8 +273,8 @@ export function ProductCatalogClient() {
                     onClick={() => handleCategoryChange(cat.slug)}
                     className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
                       isActive
-                        ? "bg-[#102D3A] text-white"
-                        : "border border-[#D5E5E9] bg-[#F0F7F9] text-[#102D3A] hover:border-[#102D3A] hover:bg-white"
+                        ? "bg-[#123C46] text-white"
+                        : "border border-[#8BCBC1] bg-[#E8F5F1] text-[#123C46] hover:border-[#123C46] hover:bg-white"
                     }`}
                   >
                     {cat.name} ({count})
@@ -286,11 +286,11 @@ export function ProductCatalogClient() {
 
           {/* Product Items Grid */}
           {filteredProducts.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#D5E5E9] bg-white p-12 text-center">
-              <h3 className="font-heading text-lg font-bold text-[#102D3A]">
+            <div className="rounded-xl border border-dashed border-[#8BCBC1] bg-white p-12 text-center">
+              <h3 className="font-heading text-lg font-bold text-[#123C46]">
                 No matching products found
               </h3>
-              <p className="mt-2 text-sm text-[#627D89]">
+              <p className="mt-2 text-sm text-[#3E626A]">
                 Try clearing your search terms or viewing All Products.
               </p>
               <button
@@ -300,7 +300,7 @@ export function ProductCatalogClient() {
                   setSearchQuery("");
                   router.replace("/products", { scroll: false });
                 }}
-                className="mt-4 rounded-md bg-[#286F85] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white"
+                className="mt-4 rounded-md bg-[#176B70] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white"
               >
                 Show All Products
               </button>
@@ -311,7 +311,7 @@ export function ProductCatalogClient() {
                 <Link
                   key={product.id}
                   href={`/products/${product.slug}`}
-                  className="group relative block h-56 overflow-hidden bg-[#F0F7F9] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                  className="group relative block h-56 overflow-hidden bg-[#E8F5F1] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
                 >
                   <Image
                     src={product.image}
@@ -321,7 +321,7 @@ export function ProductCatalogClient() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#102D3A]/92">
+                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#123C46]/92">
                     <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
                       {product.name}
                     </h3>

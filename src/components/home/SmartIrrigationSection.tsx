@@ -13,7 +13,7 @@ export function SmartIrrigationSection() {
             {/* Left Clean Rectangular Photo */}
             <div className="lg:col-span-5">
               <Reveal>
-                <div className="relative h-80 w-full overflow-hidden bg-[#F0F7F9] shadow-xs sm:h-[430px] lg:h-[470px]">
+                <div className="relative h-80 w-full overflow-hidden bg-[#E8F5F1] shadow-xs sm:h-[430px] lg:h-[470px]">
                   <Image
                     src="/images/hero-irrigation.jpg"
                     alt="Design Irrigation smart water management and engineering infrastructure"
@@ -28,42 +28,42 @@ export function SmartIrrigationSection() {
             {/* Right Editorial Statement + Signature + Sharp Outlined CTA */}
             <div className="lg:col-span-7">
               <Reveal delay={0.08}>
-                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#102D3A]">
-                  <span className="h-[2px] w-7 bg-[#3D91A5]" />
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#123C46]">
+                  <span className="h-[2px] w-7 bg-[#176B70]" />
                   <span>Smart Irrigation Technology</span>
                 </div>
 
-                <blockquote className="mt-6 font-heading text-2xl font-light leading-[1.42] text-[#102D3A] sm:text-3xl lg:text-[2.05rem]">
+                <blockquote className="mt-6 font-heading text-2xl font-light leading-[1.42] text-[#123C46] sm:text-3xl lg:text-[2.05rem]">
                   &ldquo;We deliver prompt, modern irrigation automation built for{" "}
-                  <strong className="font-bold text-[#102D3A]">
+                  <strong className="font-bold text-[#123C46]">
                     economy, simplicity, flexibility, and dependability.
                   </strong>{" "}
                   Associated with{" "}
-                  <strong className="font-bold text-[#102D3A]">
+                  <strong className="font-bold text-[#123C46]">
                     Rain Bird smart irrigation systems and PEM Fountains, Canada,
                   </strong>{" "}
                   our qualified team executes automated landscape and
                   agricultural projects across South India from{" "}
-                  <strong className="font-bold text-[#102D3A]">
+                  <strong className="font-bold text-[#123C46]">
                     site analysis and system design to turnkey installation and
                     lifetime service.
                   </strong>
                   &rdquo;
                 </blockquote>
 
-                <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-[#D5E5E9] pt-6">
+                <div className="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-[#8BCBC1] pt-6">
                   <div>
-                    <p className="font-heading text-base font-bold text-[#102D3A]">
+                    <p className="font-heading text-base font-bold text-[#123C46]">
                       Design Irrigation
                     </p>
-                    <p className="mt-0.5 text-xs text-[#627D89]">
+                    <p className="mt-0.5 text-xs text-[#3E626A]">
                       Intelligent Solutions for a Greener Tomorrow
                     </p>
                   </div>
 
                   <Link
                     href="/solutions#smart-irrigation-systems"
-                    className="inline-flex items-center gap-3 border border-[#102D3A] bg-white px-6 py-3.5 text-xs font-semibold text-[#102D3A] transition-colors hover:bg-[#102D3A] hover:text-white"
+                    className="inline-flex items-center gap-3 border border-[#123C46] bg-white px-6 py-3.5 text-xs font-semibold text-[#123C46] transition-colors hover:bg-[#123C46] hover:text-white"
                   >
                     <span>Discover Smart Irrigation</span>
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -78,10 +78,10 @@ export function SmartIrrigationSection() {
       {/* Smart Irrigation Benefits Editorial Callout Card */}
       <div className="bg-white pb-16 pt-2">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-xl border-l-4 border-[#3D91A5] bg-[#F0F7F9] px-7 py-8 shadow-[0_6px_24px_rgba(16,45,58,0.06)] sm:px-12 sm:py-10">
+          <div className="rounded-xl border-l-4 border-[#176B70] bg-[#E8F5F1] px-7 py-8 shadow-[0_6px_24px_rgba(18,60,70,0.06)] sm:px-12 sm:py-10">
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
               {/* Left Botanical Emblem */}
-              <div className="shrink-0 text-[#102D3A]">
+              <div className="shrink-0 text-[#123C46]">
                 <svg
                   viewBox="0 0 80 110"
                   fill="currentColor"
@@ -101,35 +101,35 @@ export function SmartIrrigationSection() {
 
               {/* Right Heading & Inline Benefits Summary */}
               <div>
-                <h3 className="font-heading text-2xl font-bold tracking-tight text-[#102D3A] sm:text-3xl">
+                <h3 className="font-heading text-2xl font-bold tracking-tight text-[#123C46] sm:text-3xl">
                   Smart Irrigation Benefits
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#102D3A] sm:text-base">
-                  <strong className="font-bold text-[#102D3A]">
+                <p className="mt-3 text-sm leading-relaxed text-[#123C46] sm:text-base">
+                  <strong className="font-bold text-[#123C46]">
                     Please note:
                   </strong>{" "}
                   Modern automated irrigation delivers{" "}
-                  <strong className="font-semibold text-[#102D3A]">
+                  <strong className="font-semibold text-[#123C46]">
                     Economy
                   </strong>{" "}
                   (Save Water &amp; Cost),{" "}
-                  <strong className="font-semibold text-[#102D3A]">
+                  <strong className="font-semibold text-[#123C46]">
                     Simplicity
                   </strong>{" "}
                   (Easy to Manage),{" "}
-                  <strong className="font-semibold text-[#102D3A]">
+                  <strong className="font-semibold text-[#123C46]">
                     Flexibility
                   </strong>{" "}
                   (Adapt to Your Needs),{" "}
-                  <strong className="font-semibold text-[#102D3A]">
+                  <strong className="font-semibold text-[#123C46]">
                     Dependability
                   </strong>{" "}
                   (On-Time Performance), and{" "}
-                  <strong className="font-semibold text-[#102D3A]">
+                  <strong className="font-semibold text-[#123C46]">
                     Expert Support
                   </strong>{" "}
                   (Always With You) by{" "}
-                  <strong className="font-bold text-[#102D3A]">
+                  <strong className="font-bold text-[#123C46]">
                     Design Irrigation
                   </strong>
                   .

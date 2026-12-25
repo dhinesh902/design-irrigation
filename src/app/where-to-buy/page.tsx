@@ -38,16 +38,16 @@ export default function WhereToBuyPage() {
   const { headOffice, branchOffice } = siteConfig.contact;
 
   return (
-    <div className="bg-white text-[#102D3A]">
+    <div className="bg-white text-[#123C46]">
       {/* Section 1: Clean Uppercase Intro matching Reference Image */}
       <section className="bg-white pb-10 pt-12 sm:pt-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="border-b border-[#D5E5E9] pb-4">
-            <h1 className="font-heading text-2xl font-light uppercase tracking-wide text-[#102D3A] sm:text-3xl">
+          <div className="border-b border-[#8BCBC1] pb-4">
+            <h1 className="font-heading text-2xl font-light uppercase tracking-wide text-[#123C46] sm:text-3xl">
               Where <strong className="font-bold">to Buy</strong>
             </h1>
           </div>
-          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#627D89] sm:text-base">
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#3E626A] sm:text-base">
             Design Irrigation products and complete turnkey systems are supplied
             directly through our Erode Head Office and Coimbatore Branch Office
             and commissioned by qualified irrigation teams across South India.
@@ -56,34 +56,34 @@ export default function WhereToBuyPage() {
       </section>
 
       {/* Section 2: Light Neutral Band — Distributor / Office Look-Up + Circular Map */}
-      <section className="border-y border-[#D5E5E9] bg-[#F0F7F9] py-14 sm:py-16">
+      <section className="border-y border-[#8BCBC1] bg-[#E8F5F1] py-14 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
             {/* Left Copy & CTA */}
             <div className="md:col-span-7">
-              <p className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-[#1D5368]">
+              <p className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-[#176B70]">
                 Professionals &amp; Site Owners
               </p>
-              <h2 className="mt-1.5 font-heading text-xl font-light uppercase tracking-wide text-[#102D3A] sm:text-2xl">
+              <h2 className="mt-1.5 font-heading text-xl font-light uppercase tracking-wide text-[#123C46] sm:text-2xl">
                 Regional Supply{" "}
-                <strong className="font-bold text-[#102D3A]">
+                <strong className="font-bold text-[#123C46]">
                   &amp; Branch Look-Up
                 </strong>
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#627D89]">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#3E626A]">
                 Design Irrigation is dedicated to connecting farmers, landscape
                 architects, facility managers, and contractors with knowledgeable
                 irrigation specialists for genuine components and hydraulic
                 design support.
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#627D89]">
+              <p className="mt-3 text-sm leading-relaxed text-[#3E626A]">
                 Locate our closest South India office below.
               </p>
 
               <div className="mt-6">
                 <a
                   href="#office-locations"
-                  className="inline-flex items-center justify-center rounded-sm bg-[#102D3A] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-xs transition-colors hover:bg-[#163E50]"
+                  className="inline-flex items-center justify-center rounded-sm bg-[#123C46] px-7 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-xs transition-colors hover:bg-[#176B70]"
                 >
                   Find a Location
                 </a>
@@ -95,7 +95,7 @@ export default function WhereToBuyPage() {
               <a
                 href="#office-locations"
                 aria-label="View Design Irrigation office locations"
-                className="group relative block h-56 w-56 overflow-hidden rounded-full border-4 border-white bg-[#F0F7F9] shadow-[0_14px_34px_rgba(16,45,58,0.12)] transition-transform duration-300 hover:scale-[1.03] sm:h-64 sm:w-64"
+                className="group relative block h-56 w-56 overflow-hidden rounded-full border-4 border-white bg-[#E8F5F1] shadow-[0_14px_34px_rgba(18,60,70,0.12)] transition-transform duration-300 hover:scale-[1.03] sm:h-64 sm:w-64"
               >
                 <svg
                   viewBox="0 0 260 260"
@@ -103,23 +103,24 @@ export default function WhereToBuyPage() {
                   aria-hidden="true"
                   className="h-full w-full"
                 >
-                  <rect width="260" height="260" fill="#F0F7F9" />
-                  <rect x="20" y="25" width="70" height="50" rx="6" fill="#D5E5E9" />
-                  <rect x="115" y="18" width="110" height="45" rx="6" fill="#E3EFF3" />
-                  <rect x="18" y="110" width="85" height="62" rx="6" fill="#D5E5E9" />
-                  <rect x="125" y="125" width="105" height="75" rx="6" fill="#E3EFF3" />
-                  <rect x="45" y="195" width="95" height="45" rx="6" fill="#D5E5E9" />
+                  <rect width="260" height="260" fill="#E8F5F1" />
+                  <rect x="20" y="25" width="70" height="50" rx="6" fill="#8BCBC1" />
+                  <rect x="115" y="18" width="110" height="45" rx="6" fill="#8BCBC1" />
+                  <rect x="18" y="110" width="85" height="62" rx="6" fill="#8BCBC1" />
+                  <rect x="125" y="125" width="105" height="75" rx="6" fill="#8BCBC1" />
+                  <rect x="45" y="195" width="95" height="45" rx="6" fill="#8BCBC1" />
 
                   <path
                     d="M-10,72 C55,62 95,95 155,70 C195,54 235,60 275,78"
-                    stroke="#3D91A5"
+                    stroke="#176B70"
+                    strokeOpacity="0.25"
                     strokeWidth="22"
                     strokeLinecap="round"
                   />
 
                   <path
                     d="M0,125 L260,125 M92,0 L92,260 M176,0 L176,260 M15,205 L250,185"
-                    stroke="#D5E5E9"
+                    stroke="#8BCBC1"
                     strokeWidth="7"
                   />
                   <path
@@ -141,16 +142,16 @@ export default function WhereToBuyPage() {
                         cy="2"
                         rx="6"
                         ry="2.5"
-                        fill="#102D3A"
+                        fill="#123C46"
                         fillOpacity="0.22"
                       />
                       <path
                         d="M0,-24 C-7,-24 -12,-18.8 -12,-12 C-12,-4 0,1 0,1 C0,1 12,-4 12,-12 C12,-18.8 7,-24 0,-24 Z"
-                        fill="#102D3A"
+                        fill="#123C46"
                         stroke="#FFFFFF"
                         strokeWidth="2"
                       />
-                      <circle cx="0" cy="-12.5" r="3.8" fill="#3D91A5" />
+                      <circle cx="0" cy="-12.5" r="3.8" fill="#269A91" />
                     </g>
                   ))}
                 </svg>
@@ -163,12 +164,12 @@ export default function WhereToBuyPage() {
       {/* Section 3: CONTACT SALES — 3 Columns with Circular Photos & Outlined Buttons */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="border-b border-[#D5E5E9] pb-4">
-            <h2 className="font-heading text-2xl font-light uppercase tracking-wide text-[#102D3A] sm:text-3xl">
+          <div className="border-b border-[#8BCBC1] pb-4">
+            <h2 className="font-heading text-2xl font-light uppercase tracking-wide text-[#123C46] sm:text-3xl">
               Contact <strong className="font-bold">Sales</strong>
             </h2>
           </div>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#627D89]">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#3E626A]">
             Design Irrigation&apos;s engineers and field managers support
             agricultural, commercial, municipal, and golf irrigation projects.
             Choose the enquiry track that matches your project below.
@@ -178,9 +179,9 @@ export default function WhereToBuyPage() {
             {salesCards.map((card) => (
               <div
                 key={card.title}
-                className="flex flex-col items-center justify-between bg-[#F0F7F9] px-6 py-9 text-center transition-shadow duration-200 hover:shadow-md"
+                className="flex flex-col items-center justify-between bg-[#E8F5F1] px-6 py-9 text-center transition-shadow duration-200 hover:shadow-md"
               >
-                <h3 className="min-h-[3.25rem] font-heading text-base font-bold uppercase leading-snug tracking-wide text-[#102D3A] sm:text-lg">
+                <h3 className="min-h-[3.25rem] font-heading text-base font-bold uppercase leading-snug tracking-wide text-[#123C46] sm:text-lg">
                   {card.title}
                 </h3>
 
@@ -196,7 +197,7 @@ export default function WhereToBuyPage() {
 
                 <Link
                   href={card.href}
-                  className="inline-flex w-full max-w-[230px] items-center justify-center rounded-sm border border-[#102D3A] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:bg-[#102D3A] hover:text-white"
+                  className="inline-flex w-full max-w-[230px] items-center justify-center rounded-sm border border-[#123C46] bg-white px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-[#123C46] transition-colors hover:bg-[#123C46] hover:text-white"
                 >
                   {card.ctaLabel}
                 </Link>
@@ -209,11 +210,11 @@ export default function WhereToBuyPage() {
       {/* Section 4: South India Office Locations (Matching Contact Us Head & Branch Office UI Look) */}
       <section
         id="office-locations"
-        className="border-t border-[#D5E5E9] bg-[#F0F7F9] py-16"
+        className="border-t border-[#8BCBC1] bg-[#E8F5F1] py-16"
       >
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
-          <div className="border-b border-[#D5E5E9] pb-4">
-            <h2 className="font-heading text-2xl font-light uppercase tracking-wide text-[#102D3A] sm:text-3xl">
+          <div className="border-b border-[#8BCBC1] pb-4">
+            <h2 className="font-heading text-2xl font-light uppercase tracking-wide text-[#123C46] sm:text-3xl">
               South India <strong className="font-bold">Office Locations</strong>
             </h2>
           </div>
@@ -221,9 +222,9 @@ export default function WhereToBuyPage() {
           {/* Head Office & Branch Office Cards styled with Olive Green Palette */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {/* Head Office — Erode */}
-            <div className="overflow-hidden border border-[#D5E5E9] bg-white">
-              <div className="bg-[#102D3A] px-6 py-5 text-white">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#3D91A5]">
+            <div className="overflow-hidden border border-[#8BCBC1] bg-white">
+              <div className="bg-[#123C46] px-6 py-5 text-white">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8BCBC1]">
                   Head Office
                 </p>
                 <h3 className="mt-1 font-heading text-2xl font-semibold text-white">
@@ -231,21 +232,21 @@ export default function WhereToBuyPage() {
                 </h3>
               </div>
               <div className="px-6 py-5">
-                <p className="text-sm leading-relaxed text-[#102D3A]">
+                <p className="text-sm leading-relaxed text-[#123C46]">
                   {headOffice.address}
                 </p>
-                <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-medium text-[#102D3A]">
+                <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-medium text-[#123C46]">
                   <a
                     href={headOffice.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline underline-offset-4 hover:text-[#1D5368]"
+                    className="underline underline-offset-4 hover:text-[#176B70]"
                   >
                     Open in Google Maps
                   </a>
                   <a
                     href="tel:+919688766107"
-                    className="underline underline-offset-4 hover:text-[#1D5368]"
+                    className="underline underline-offset-4 hover:text-[#176B70]"
                   >
                     Call +91 96887 66107
                   </a>
@@ -254,9 +255,9 @@ export default function WhereToBuyPage() {
             </div>
 
             {/* Branch Office — Coimbatore */}
-            <div className="overflow-hidden border border-[#D5E5E9] bg-white">
-              <div className="bg-[#1D5368] px-6 py-5 text-white">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#3D91A5]">
+            <div className="overflow-hidden border border-[#8BCBC1] bg-white">
+              <div className="bg-[#176B70] px-6 py-5 text-white">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8BCBC1]">
                   Branch Office
                 </p>
                 <h3 className="mt-1 font-heading text-2xl font-semibold text-white">
@@ -264,21 +265,21 @@ export default function WhereToBuyPage() {
                 </h3>
               </div>
               <div className="px-6 py-5">
-                <p className="text-sm leading-relaxed text-[#102D3A]">
+                <p className="text-sm leading-relaxed text-[#123C46]">
                   {branchOffice.address}
                 </p>
-                <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-medium text-[#102D3A]">
+                <div className="mt-4 flex flex-wrap items-center gap-5 text-xs font-medium text-[#123C46]">
                   <a
                     href={branchOffice.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline underline-offset-4 hover:text-[#1D5368]"
+                    className="underline underline-offset-4 hover:text-[#176B70]"
                   >
                     Open in Google Maps
                   </a>
                   <a
                     href="tel:+918870574907"
-                    className="underline underline-offset-4 hover:text-[#1D5368]"
+                    className="underline underline-offset-4 hover:text-[#176B70]"
                   >
                     Call +91 88705 74907
                   </a>

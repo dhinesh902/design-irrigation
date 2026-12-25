@@ -116,14 +116,14 @@ function ServiceCard({ service }: { service: ServiceItem }) {
   };
 
   return (
-    <div className="flex flex-col rounded-xl border border-[#D5E5E9] bg-white p-4 shadow-[0_6px_20px_rgba(16,45,58,0.04)] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(16,45,58,0.1)]">
+    <div className="flex flex-col rounded-xl border border-[#8BCBC1] bg-white p-4 shadow-[0_6px_20px_rgba(18,60,70,0.04)] transition-shadow duration-200 hover:shadow-[0_14px_32px_rgba(18,60,70,0.1)]">
       {/* Title Centered Above Photo */}
-      <h3 className="pb-3.5 text-center font-heading text-base font-semibold text-[#102D3A] sm:text-[17px]">
+      <h3 className="pb-3.5 text-center font-heading text-base font-semibold text-[#123C46] sm:text-[17px]">
         {service.title}
       </h3>
 
       {/* Photo Frame with Left & Right Circular Arrow Controls */}
-      <div className="relative h-56 w-full overflow-hidden rounded-lg bg-[#F0F7F9]">
+      <div className="relative h-56 w-full overflow-hidden rounded-lg bg-[#E8F5F1]">
         <Image
           src={service.images[imageIndex]}
           alt={service.title}
@@ -152,7 +152,7 @@ function ServiceCard({ service }: { service: ServiceItem }) {
       </div>
 
       {/* Concise Service Description Preserved Below */}
-      <p className="mt-3.5 text-center text-xs leading-relaxed text-[#627D89]">
+      <p className="mt-3.5 text-center text-xs leading-relaxed text-[#3E626A]">
         {service.description}
       </p>
     </div>

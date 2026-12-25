@@ -11,17 +11,17 @@ export function ContactMapCard() {
   const current = activeOffice === "head" ? headOffice : branchOffice;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#D5E5E9] bg-white shadow-[0_14px_40px_rgba(16,45,58,0.06)]">
+    <div className="overflow-hidden rounded-2xl border border-[#8BCBC1] bg-white shadow-[0_14px_40px_rgba(18,60,70,0.06)]">
       {/* Segmented Control Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D5E5E9] bg-[#F0F7F9] px-5 py-4">
-        <div className="inline-flex rounded-xl border border-[#D5E5E9] bg-white p-1 shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#8BCBC1] bg-[#E8F5F1] px-5 py-4">
+        <div className="inline-flex rounded-xl border border-[#8BCBC1] bg-white p-1 shadow-2xs">
           <button
             type="button"
             onClick={() => setActiveOffice("head")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeOffice === "head"
-                ? "bg-[#102D3A] text-white shadow-xs"
-                : "text-[#627D89] hover:text-[#102D3A]"
+                ? "bg-[#123C46] text-white shadow-xs"
+                : "text-[#3E626A] hover:text-[#123C46]"
             }`}
           >
             <MapPin className="h-3.5 w-3.5" />
@@ -32,8 +32,8 @@ export function ContactMapCard() {
             onClick={() => setActiveOffice("branch")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all ${
               activeOffice === "branch"
-                ? "bg-[#102D3A] text-white shadow-xs"
-                : "text-[#627D89] hover:text-[#102D3A]"
+                ? "bg-[#123C46] text-white shadow-xs"
+                : "text-[#3E626A] hover:text-[#123C46]"
             }`}
           >
             <MapPin className="h-3.5 w-3.5" />
@@ -45,7 +45,7 @@ export function ContactMapCard() {
           href={current.externalUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#D5E5E9] bg-white px-3.5 py-2 text-xs font-semibold text-[#102D3A] hover:border-[#3D91A5] hover:bg-[#286F85] hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#8BCBC1] bg-white px-3.5 py-2 text-xs font-semibold text-[#123C46] hover:border-[#269A91] hover:bg-[#176B70] hover:text-white transition-colors"
         >
           <Navigation className="h-3.5 w-3.5" />
           <span>Directions</span>
@@ -54,7 +54,7 @@ export function ContactMapCard() {
       </div>
 
       {/* Interactive Map View */}
-      <div className="relative h-72 w-full bg-[#F0F7F9] sm:h-80">
+      <div className="relative h-72 w-full bg-[#E8F5F1] sm:h-80">
         <iframe
           key={current.embedUrl}
           title={`Design Irrigation ${current.label}`}
@@ -66,14 +66,14 @@ export function ContactMapCard() {
         />
 
         {/* Floating Glass Office Badge */}
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm rounded-2xl border border-[#D5E5E9] bg-white/95 p-3.5 shadow-lg backdrop-blur-md">
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 sm:right-auto sm:max-w-sm rounded-2xl border border-[#8BCBC1] bg-white/95 p-3.5 shadow-lg backdrop-blur-md">
           <div className="flex items-start gap-2.5">
-            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#102D3A] text-[#3D91A5]">
+            <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#123C46] text-[#8BCBC1]">
               <MapPin className="h-3.5 w-3.5" />
             </span>
             <div className="min-w-0">
-              <p className="text-xs font-bold text-[#102D3A]">{current.label}</p>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-[#627D89]">
+              <p className="text-xs font-bold text-[#123C46]">{current.label}</p>
+              <p className="mt-0.5 text-[11px] leading-relaxed text-[#3E626A]">
                 {current.address}
               </p>
             </div>

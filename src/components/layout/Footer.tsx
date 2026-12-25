@@ -30,7 +30,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#102D3A] text-white">
+    <footer className="relative overflow-hidden bg-[#123C46] text-white">
       {/* Subtle Background Field Texture */}
       <div className="pointer-events-none absolute inset-0">
         <Image
@@ -58,18 +58,18 @@ export function Footer() {
 
             <ul className="space-y-3 text-xs sm:text-sm text-white/90">
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#3D91A5]" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#8BCBC1]" />
                 <div className="flex flex-wrap gap-x-1.5 font-medium">
                   <a
                     href="tel:+919688766107"
-                    className="hover:text-[#3D91A5] transition-colors"
+                    className="hover:text-[#8BCBC1] transition-colors"
                   >
                     +91 96887 66107
                   </a>
                   <span className="text-white/40">/</span>
                   <a
                     href="tel:+918870574907"
-                    className="hover:text-[#3D91A5] transition-colors"
+                    className="hover:text-[#8BCBC1] transition-colors"
                   >
                     88705 74907
                   </a>
@@ -77,17 +77,17 @@ export function Footer() {
               </li>
 
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[#3D91A5]" />
+                <Mail className="h-4 w-4 shrink-0 text-[#8BCBC1]" />
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="truncate font-medium hover:text-[#3D91A5] transition-colors"
+                  className="truncate font-medium hover:text-[#8BCBC1] transition-colors"
                 >
                   {siteConfig.contact.email}
                 </a>
               </li>
 
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#3D91A5]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8BCBC1]" />
                 <span className="leading-relaxed text-white/85">
                   {siteConfig.contact.headOffice.address}
                 </span>
@@ -118,10 +118,10 @@ export function Footer() {
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#3D91A5]">
+                    <p className="text-xs font-semibold text-[#8BCBC1]">
                       {sol.highlightTag}
                     </p>
-                    <p className="mt-1 font-heading text-sm font-bold leading-snug text-white transition-colors group-hover:text-[#3D91A5]">
+                    <p className="mt-1 font-heading text-sm font-bold leading-snug text-white transition-colors group-hover:text-[#8BCBC1]">
                       {sol.title}
                     </p>
                   </div>
@@ -132,7 +132,7 @@ export function Footer() {
             <div className="mt-6 flex justify-end pr-4">
               <Link
                 href="/solutions"
-                className="text-xs font-medium text-white/75 hover:text-[#3D91A5] transition-colors"
+                className="text-xs font-medium text-white/75 hover:text-[#8BCBC1] transition-colors"
               >
                 More Solutions
               </Link>
@@ -149,7 +149,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/about"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   About Us
                 </Link>
@@ -157,7 +157,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/products"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   Our Products
                 </Link>
@@ -165,7 +165,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/solutions"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   Solutions
                 </Link>
@@ -173,7 +173,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/projects"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   Our Projects
                 </Link>
@@ -181,7 +181,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/faqs"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   FAQ&rsquo;s
                 </Link>
@@ -189,7 +189,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/privacy-policy"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   Privacy Policy
                 </Link>
@@ -197,7 +197,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/terms"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   Terms &amp; Conditions
                 </Link>
@@ -205,7 +205,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="hover:text-[#3D91A5] transition-colors"
+                  className="hover:text-[#8BCBC1] transition-colors"
                 >
                   Contact Us
                 </Link>
@@ -237,21 +237,21 @@ export function Footer() {
                     if (status !== "idle") setStatus("idle");
                   }}
                   placeholder="email address"
-                  className="min-w-0 flex-1 bg-transparent text-xs text-[#102D3A] placeholder:text-gray-400 focus:outline-none sm:text-sm"
+                  className="min-w-0 flex-1 bg-transparent text-xs text-[#123C46] placeholder:text-gray-400 focus:outline-none sm:text-sm"
                 />
                 <button
                   type="submit"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#102D3A] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#286F85] hover:text-white"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#123C46] text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#176B70] hover:text-white"
                 >
                   GO
                 </button>
               </div>
 
               {status === "error" && (
-                <p className="mt-2 text-xs text-[#3D91A5]">{feedback}</p>
+                <p className="mt-2 text-xs text-[#8BCBC1]">{feedback}</p>
               )}
               {status === "success" && (
-                <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#3D91A5]">
+                <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#8BCBC1]">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                   {feedback}
                 </p>
@@ -262,7 +262,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Sage-Green Copyright & Social Bar matching Reference Image 2 */}
-      <div className="relative z-10 bg-[#1D5368]">
+      <div className="relative z-10 bg-[#176B70]">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-4 text-xs text-white/95 sm:flex-row sm:px-6 lg:px-8">
           <p className="text-center sm:text-left">
             &copy; Copyright {new Date().getFullYear()} by{" "}
@@ -275,7 +275,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Design Irrigation on LinkedIn"
-              className="text-white/90 hover:text-[#3D91A5] transition-colors"
+              className="text-white/90 hover:text-[#8BCBC1] transition-colors"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -291,7 +291,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Design Irrigation on YouTube"
-              className="text-white/90 hover:text-[#3D91A5] transition-colors"
+              className="text-white/90 hover:text-[#8BCBC1] transition-colors"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -307,7 +307,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Design Irrigation on Instagram"
-              className="text-white/90 hover:text-[#3D91A5] transition-colors"
+              className="text-white/90 hover:text-[#8BCBC1] transition-colors"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -323,7 +323,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Design Irrigation Web Updates"
-              className="text-white/90 hover:text-[#3D91A5] transition-colors"
+              className="text-white/90 hover:text-[#8BCBC1] transition-colors"
             >
               <Globe className="h-4 w-4" />
             </a>

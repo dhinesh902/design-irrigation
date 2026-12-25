@@ -13,13 +13,16 @@ export interface DivisionItem {
   recommendedProductSlugs: string[];
 }
 
+export type DivisionSlug =
+  | "landscape-irrigation"
+  | "landscape-lighting"
+  | "golf-irrigation"
+  | "agricultural-irrigation";
+
 export interface HeaderDivisionLink {
   label: string;
   href: string;
-  divisionSlug?:
-  | "landscape-irrigation"
-  | "golf-irrigation"
-  | "agricultural-irrigation";
+  divisionSlug?: DivisionSlug;
 }
 
 export const divisions: DivisionItem[] = [
@@ -110,6 +113,9 @@ export const divisions: DivisionItem[] = [
       "di-smart-wifi-controller",
       "di-solenoid-control-valve",
       "di-pvc-riser-manifold",
+      "di-multistage-booster-pump",
+      "di-rain-soil-sensor-kit",
+      "di-rotary-spray-nozzle",
     ],
   },
   {
@@ -215,6 +221,7 @@ export const headerDivisionLinks: HeaderDivisionLink[] = [
   {
     label: "Landscape Lighting",
     href: "/divisions/landscape-lighting",
+    divisionSlug: "landscape-lighting",
   },
   {
     label: "Golf Irrigation",

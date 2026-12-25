@@ -4,10 +4,10 @@ export function BrandsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Centered Heading + Subtle Divider Line */}
         <div className="text-center">
-          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#102D3A] sm:text-3xl">
+          <h2 className="font-heading text-2xl font-extrabold tracking-tight text-[#123C46] sm:text-3xl">
             Brands we deal with,
           </h2>
-          <div className="mx-auto mt-3.5 h-[2px] w-16 bg-[#3D91A5]" />
+          <div className="mx-auto mt-3.5 h-[2px] w-16 bg-[#176B70]" />
         </div>
 
         {/* Trusted Technology Partner Logos (Rain Bird & PEM Fountains Canada) */}
@@ -33,15 +33,15 @@ export function BrandsSection() {
           {/* PEM Fountains Canada */}
           <div className="flex flex-col items-center leading-none select-none opacity-95 transition-opacity hover:opacity-100">
             <div className="flex items-center gap-2">
-              <span className="font-heading text-2xl font-extrabold tracking-widest text-[#1F2937] sm:text-3xl">
+              <span className="font-heading text-2xl font-extrabold tracking-widest text-[#123C46] sm:text-3xl">
                 PEM
               </span>
               <span
                 aria-hidden="true"
-                className="inline-block h-4 w-4 rotate-45 rounded-xs bg-red-600"
+                className="inline-block h-4 w-4 rotate-45 rounded-xs bg-[#176B70]"
               />
             </div>
-            <span className="mt-1.5 text-[11px] font-bold tracking-[0.24em] text-[#4B5563] uppercase">
+            <span className="mt-1.5 text-[11px] font-bold tracking-[0.24em] text-[#3E626A] uppercase">
               Fountains Canada
             </span>
           </div>

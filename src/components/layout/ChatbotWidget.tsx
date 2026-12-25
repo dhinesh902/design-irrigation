@@ -277,25 +277,25 @@ export function ChatbotWidget() {
         <div
           role="dialog"
           aria-label="Design Irrigation Assistant"
-          className="fixed bottom-40 right-4 z-[60] flex h-[480px] max-h-[calc(100vh-12rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[22px] border border-[#D5E5E9] bg-white shadow-[0_24px_70px_rgba(16,45,58,0.22)] sm:bottom-5 sm:right-24 sm:h-[500px] sm:max-h-[calc(100vh-8.5rem)] sm:w-[400px]"
+          className="fixed bottom-40 right-4 z-[60] flex h-[480px] max-h-[calc(100vh-12rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[22px] border border-[#8BCBC1] bg-white shadow-[0_24px_70px_rgba(18,60,70,0.22)] sm:bottom-5 sm:right-24 sm:h-[500px] sm:max-h-[calc(100vh-8.5rem)] sm:w-[400px]"
         >
           {/* Crisp White Corporate Header with Olive-Gold Sparkle Emblem */}
-          <div className="flex items-center justify-between gap-3 border-b border-[#D5E5E9] bg-gradient-to-r from-[#F0F7F9] via-white to-[#F0F7F9] px-5 py-3.5">
+          <div className="flex items-center justify-between gap-3 border-b border-[#8BCBC1] bg-gradient-to-r from-[#E8F5F1] via-white to-[#E8F5F1] px-5 py-3.5">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#102D3A] to-[#1D5368] text-[#3D91A5] shadow-xs">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#123C46] to-[#176B70] text-[#8BCBC1] shadow-xs">
                 <Sparkles className="h-4 w-4" />
               </span>
               <div className="leading-tight">
                 <div className="flex items-center gap-2">
-                  <p className="font-heading text-sm font-extrabold tracking-tight text-[#102D3A]">
+                  <p className="font-heading text-sm font-extrabold tracking-tight text-[#123C46]">
                     Design Irrigation Guide
                   </p>
-                  <span className="rounded-full bg-[#F0F7F9] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#102D3A]">
+                  <span className="rounded-full bg-[#E8F5F1] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[#123C46]">
                     24/7
                   </span>
                 </div>
-                <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#627D89]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#22C55E]" />
+                <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[#3E626A]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#176B70]" />
                   Sales &amp; Engineering Desk
                 </p>
               </div>
@@ -308,7 +308,7 @@ export function ChatbotWidget() {
                   onClick={handleReset}
                   aria-label="New conversation"
                   title="New chat"
-                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#627D89] transition-colors hover:bg-[#F0F7F9] hover:text-[#102D3A]"
+                  className="flex h-8 w-8 items-center justify-center rounded-full text-[#3E626A] transition-colors hover:bg-[#E8F5F1] hover:text-[#123C46]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                 </button>
@@ -317,7 +317,7 @@ export function ChatbotWidget() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close assistant"
-                className="flex h-8 w-8 items-center justify-center rounded-full text-[#627D89] transition-colors hover:bg-[#F0F7F9] hover:text-[#102D3A]"
+                className="flex h-8 w-8 items-center justify-center rounded-full text-[#3E626A] transition-colors hover:bg-[#E8F5F1] hover:text-[#123C46]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -330,14 +330,14 @@ export function ChatbotWidget() {
               /* Executive Welcome State (GoDaddy Airo Pattern) */
               <div className="flex h-full flex-col justify-between">
                 <div>
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F0F7F9] text-[#102D3A] ring-1 ring-[#D5E5E9]">
-                    <Sparkles className="h-5 w-5 text-[#1D5368]" />
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#E8F5F1] text-[#123C46] ring-1 ring-[#8BCBC1]">
+                    <Sparkles className="h-5 w-5 text-[#176B70]" />
                   </div>
 
-                  <h3 className="mt-4 font-heading text-xl font-extrabold leading-snug tracking-tight text-[#102D3A]">
+                  <h3 className="mt-4 font-heading text-xl font-extrabold leading-snug tracking-tight text-[#123C46]">
                     How can we help your project today?
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#627D89]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#3E626A]">
                     Ask anything about sprinklers, drip networks, division
                     solutions, or connect with our Erode &amp; Coimbatore teams.
                   </p>
@@ -351,15 +351,15 @@ export function ChatbotWidget() {
                           key={card.title}
                           type="button"
                           onClick={() => sendMessage(card.prompt)}
-                          className="group flex flex-col items-start rounded-2xl border border-[#D5E5E9] bg-[#F0F7F9] p-3.5 text-left transition-all hover:border-[#102D3A] hover:bg-white hover:shadow-sm"
+                          className="group flex flex-col items-start rounded-2xl border border-[#8BCBC1] bg-[#E8F5F1] p-3.5 text-left transition-all hover:border-[#123C46] hover:bg-white hover:shadow-sm"
                         >
-                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#102D3A] shadow-2xs ring-1 ring-[#D5E5E9] transition-colors group-hover:bg-[#102D3A] group-hover:text-white">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-white text-[#123C46] shadow-2xs ring-1 ring-[#8BCBC1] transition-colors group-hover:bg-[#123C46] group-hover:text-white">
                             <Icon className="h-4 w-4" strokeWidth={1.75} />
                           </span>
-                          <p className="mt-2.5 font-heading text-xs font-bold text-[#102D3A]">
+                          <p className="mt-2.5 font-heading text-xs font-bold text-[#123C46]">
                             {card.title}
                           </p>
-                          <p className="mt-0.5 text-[11px] text-[#627D89]">
+                          <p className="mt-0.5 text-[11px] text-[#3E626A]">
                             {card.subtitle}
                           </p>
                         </button>
@@ -375,7 +375,7 @@ export function ChatbotWidget() {
                       key={chip}
                       type="button"
                       onClick={() => sendMessage(chip)}
-                      className="rounded-full border border-[#D5E5E9] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#102D3A] transition-colors hover:border-[#102D3A] hover:bg-[#F0F7F9]"
+                      className="rounded-full border border-[#8BCBC1] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#123C46] transition-colors hover:border-[#123C46] hover:bg-[#E8F5F1]"
                     >
                       {chip}
                     </button>
@@ -395,22 +395,22 @@ export function ChatbotWidget() {
                       }`}
                     >
                       {isUser ? (
-                        <div className="max-w-[84%] rounded-2xl rounded-br-xs bg-[#102D3A] px-4 py-2.5 text-xs font-medium leading-relaxed text-white shadow-2xs">
+                        <div className="max-w-[84%] rounded-2xl rounded-br-xs bg-[#123C46] px-4 py-2.5 text-xs font-medium leading-relaxed text-white shadow-2xs">
                           {msg.text}
                         </div>
                       ) : (
                         <div className="flex w-full items-start gap-2.5">
-                          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F0F7F9] text-[#102D3A] ring-1 ring-[#D5E5E9]">
+                          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] ring-1 ring-[#8BCBC1]">
                             <Sparkles className="h-3.5 w-3.5" />
                           </span>
 
                           <div className="min-w-0 flex-1 space-y-2">
-                            <div className="rounded-2xl rounded-tl-xs border border-[#D5E5E9] bg-[#F0F7F9] px-4 py-3 text-xs leading-relaxed text-[#102D3A]">
+                            <div className="rounded-2xl rounded-tl-xs border border-[#8BCBC1] bg-[#E8F5F1] px-4 py-3 text-xs leading-relaxed text-[#123C46]">
                               {msg.text}
                             </div>
 
                             {msg.links && msg.links.length > 0 && (
-                              <div className="overflow-hidden rounded-xl border border-[#D5E5E9] bg-white divide-y divide-[#D5E5E9]">
+                              <div className="overflow-hidden rounded-xl border border-[#8BCBC1] bg-white divide-y divide-[#8BCBC1]">
                                 {msg.links.map((link) =>
                                   link.external ? (
                                     <a
@@ -418,7 +418,7 @@ export function ChatbotWidget() {
                                       href={link.href}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-[#1D5368] transition-colors hover:bg-[#F0F7F9]"
+                                      className="flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-[#176B70] transition-colors hover:bg-[#E8F5F1]"
                                     >
                                       <span>{link.label}</span>
                                       <ChevronRight className="h-3.5 w-3.5 shrink-0" />
@@ -428,10 +428,10 @@ export function ChatbotWidget() {
                                       key={link.label}
                                       href={link.href}
                                       onClick={() => setIsOpen(false)}
-                                      className="flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-[#102D3A] transition-colors hover:bg-[#F0F7F9]"
+                                      className="flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-[#123C46] transition-colors hover:bg-[#E8F5F1]"
                                     >
                                       <span>{link.label}</span>
-                                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#1D5368]" />
+                                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#176B70]" />
                                     </Link>
                                   )
                                 )}
@@ -449,28 +449,28 @@ export function ChatbotWidget() {
           </div>
 
           {/* Sleek Pill Input Composer Bar */}
-          <div className="border-t border-[#D5E5E9] bg-white px-4 pb-3 pt-3">
+          <div className="border-t border-[#8BCBC1] bg-white px-4 pb-3 pt-3">
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 rounded-2xl border border-[#D5E5E9] bg-[#F0F7F9] p-1.5 pl-4 transition-all focus-within:border-[#102D3A] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#102D3A]/15"
+              className="flex items-center gap-2 rounded-2xl border border-[#8BCBC1] bg-[#E8F5F1] p-1.5 pl-4 transition-all focus-within:border-[#123C46] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#123C46]/15"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask a question..."
-                className="flex-1 bg-transparent text-xs text-[#102D3A] placeholder:text-[#627D89] focus:outline-none"
+                className="flex-1 bg-transparent text-xs text-[#123C46] placeholder:text-[#3E626A] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send message"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#102D3A] text-white transition-colors hover:bg-[#102D3A] disabled:bg-[#D5E5E9] disabled:text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#123C46] text-white transition-colors hover:bg-[#123C46] disabled:bg-[#8BCBC1] disabled:text-white"
               >
                 <ArrowUp className="h-4 w-4" strokeWidth={2.2} />
               </button>
             </form>
-            <p className="mt-2 text-center text-[10px] font-medium text-[#627D89]">
+            <p className="mt-2 text-center text-[10px] font-medium text-[#3E626A]">
               Design Irrigation Assistant &bull; Erode &amp; Coimbatore
             </p>
           </div>
@@ -489,16 +489,16 @@ export function ChatbotWidget() {
         aria-expanded={isOpen}
         className="group flex items-center gap-2.5 focus:outline-none"
       >
-        <span className="pointer-events-none hidden rounded-full border border-[#D5E5E9] bg-white px-3.5 py-1.5 text-xs font-bold text-[#102D3A] opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 sm:inline-block">
+        <span className="pointer-events-none hidden rounded-full border border-[#8BCBC1] bg-white px-3.5 py-1.5 text-xs font-bold text-[#123C46] opacity-0 shadow-md transition-all duration-200 group-hover:opacity-100 sm:inline-block">
           {isOpen ? "Minimize Chat" : "Ask Design Irrigation"}
         </span>
-        <span className="relative flex h-13 w-13 items-center justify-center rounded-full bg-[#102D3A] text-white shadow-[0_12px_30px_rgba(16,45,58,0.28)] ring-2 ring-[#3D91A5]/90 transition-all duration-200 group-hover:scale-105 group-hover:bg-[#102D3A] sm:h-14 sm:w-14">
+        <span className="relative flex h-13 w-13 items-center justify-center rounded-full bg-[#123C46] text-white shadow-[0_12px_30px_rgba(18,60,70,0.28)] ring-2 ring-[#269A91]/90 transition-all duration-200 group-hover:scale-105 group-hover:bg-[#123C46] sm:h-14 sm:w-14">
           {isOpen ? (
             <X className="h-5 w-5" strokeWidth={2.2} />
           ) : (
             <>
               <MessageSquareText className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={2} />
-              <Sparkles className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 text-[#3D91A5]" />
+              <Sparkles className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 text-[#8BCBC1]" />
             </>
           )}
         </span>

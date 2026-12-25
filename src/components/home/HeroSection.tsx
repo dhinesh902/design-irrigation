@@ -38,7 +38,7 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-white">
       {/* Full-Bleed Edge-to-Edge Video Hero Banner */}
-      <div className="relative flex min-h-[540px] items-center overflow-hidden bg-[#102D3A] sm:min-h-[600px] lg:min-h-[640px]">
+      <div className="relative flex min-h-[540px] items-center overflow-hidden bg-[#123C46] sm:min-h-[600px] lg:min-h-[640px]">
         <video
           autoPlay
           loop
@@ -55,8 +55,8 @@ export function HeroSection() {
         </video>
 
         {/* Warm Olive-Dark Gradient Overlay for Crisp White Readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102D3A]/75 via-[#102D3A]/45 to-[#102D3A]/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#102D3A]/40 via-transparent to-[#102D3A]/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#123C46]/75 via-[#123C46]/45 to-[#123C46]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#123C46]/40 via-transparent to-[#123C46]/15" />
 
         {/* Hero Content */}
         <div className="relative z-20 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
@@ -99,7 +99,7 @@ export function HeroSection() {
               <div className="relative inline-flex items-center">
                 <Link
                   href="/products"
-                  className="inline-flex items-center justify-center rounded-md bg-[#286F85] px-9 py-4 text-xs font-extrabold uppercase tracking-[0.16em] text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D5368]"
+                  className="inline-flex items-center justify-center rounded-md bg-[#176B70] px-9 py-4 text-xs font-extrabold uppercase tracking-[0.16em] text-white shadow-[0_12px_30px_rgba(0,0,0,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#123C46]"
                 >
                   Explore Our Products
                 </Link>
@@ -109,7 +109,7 @@ export function HeroSection() {
                   viewBox="0 0 120 76"
                   fill="none"
                   aria-hidden="true"
-                  className="pointer-events-none ml-3 -mt-6 hidden h-16 w-28 text-[#3D91A5] sm:block"
+                  className="pointer-events-none ml-3 -mt-6 hidden h-16 w-28 text-[#8BCBC1] sm:block"
                 >
                   <path
                     d="M110,8 C94,44 58,60 12,60"
@@ -129,7 +129,7 @@ export function HeroSection() {
 
               <Link
                 href="/contact?subject=Free%20Consultation"
-                className="inline-flex items-center gap-2 rounded-md border border-white/55 bg-white/10 px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-all duration-200 hover:bg-white hover:text-[#102D3A]"
+                className="inline-flex items-center gap-2 rounded-md border border-white/55 bg-white/10 px-6 py-4 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-all duration-200 hover:bg-white hover:text-[#123C46]"
               >
                 <span>Get a Free Consultation</span>
                 <ArrowRight className="h-4 w-4" />
@@ -140,21 +140,21 @@ export function HeroSection() {
       </div>
 
       {/* Our Completed Projects — Arch Cards Carousel matching Reference Image 2 */}
-      <div className="border-b border-[#D5E5E9] bg-white py-14 lg:py-16">
+      <div className="border-b border-[#8BCBC1] bg-white py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8">
             <div>
-              <h2 className="font-heading text-2xl font-extrabold text-[#102D3A] sm:text-3xl">
+              <h2 className="font-heading text-2xl font-extrabold text-[#123C46] sm:text-3xl">
                 Our Completed Projects
               </h2>
-              <p className="mt-1 text-sm text-[#627D89]">
+              <p className="mt-1 text-sm text-[#3E626A]">
                 Selected turnkey irrigation installations across South India.
               </p>
             </div>
 
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-md border border-[#D5E5E9] bg-[#F0F7F9] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#102D3A] transition-colors hover:border-[#3D91A5] hover:bg-[#286F85] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-md border border-[#8BCBC1] bg-[#E8F5F1] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#123C46] transition-colors hover:border-[#269A91] hover:bg-[#176B70] hover:text-white"
             >
               <span>View All Projects</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -168,7 +168,7 @@ export function HeroSection() {
               onClick={() => scrollToPage(activePage - 1)}
               disabled={activePage === 0}
               aria-label="Previous completed projects"
-              className="hidden sm:flex absolute left-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#D5E5E9] bg-[#F0F7F9] text-[#102D3A] shadow-xs transition-all hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-white disabled:opacity-45"
+              className="hidden sm:flex absolute left-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#8BCBC1] bg-[#E8F5F1] text-[#123C46] shadow-xs transition-all hover:border-[#123C46] hover:bg-[#123C46] hover:text-white disabled:opacity-45"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -179,7 +179,7 @@ export function HeroSection() {
               onClick={() => scrollToPage(activePage + 1)}
               disabled={activePage >= totalPages - 1}
               aria-label="Next completed projects"
-              className="hidden sm:flex absolute right-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#D5E5E9] bg-[#F0F7F9] text-[#102D3A] shadow-xs transition-all hover:border-[#102D3A] hover:bg-[#102D3A] hover:text-white disabled:opacity-45"
+              className="hidden sm:flex absolute right-0 top-1/2 z-10 h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#8BCBC1] bg-[#E8F5F1] text-[#123C46] shadow-xs transition-all hover:border-[#123C46] hover:bg-[#123C46] hover:text-white disabled:opacity-45"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -197,7 +197,7 @@ export function HeroSection() {
                   className="group flex w-[76%] shrink-0 snap-start flex-col items-center px-2 py-2 text-center sm:w-[calc(33.333%-1rem)] lg:w-[calc(20%-1.2rem)]"
                 >
                   {/* Clean Circular Project Image */}
-                  <div className="relative h-36 w-36 overflow-hidden rounded-full border-4 border-[#F0F7F9] bg-[#F0F7F9] shadow-sm transition-transform duration-300 group-hover:scale-105">
+                  <div className="relative h-36 w-36 overflow-hidden rounded-full border-4 border-[#E8F5F1] bg-[#E8F5F1] shadow-sm transition-transform duration-300 group-hover:scale-105">
                     <Image
                       src={project.image}
                       alt={project.name}
@@ -208,11 +208,11 @@ export function HeroSection() {
                   </div>
 
                   {/* Centered Uppercase Project Name + Location Name */}
-                  <h3 className="mt-5 font-heading text-sm font-bold uppercase leading-snug tracking-wide text-[#102D3A] line-clamp-2 transition-colors group-hover:text-[#1D5368] sm:text-[15px]">
+                  <h3 className="mt-5 font-heading text-sm font-bold uppercase leading-snug tracking-wide text-[#123C46] line-clamp-2 transition-colors group-hover:text-[#176B70] sm:text-[15px]">
                     {project.name}
                   </h3>
-                  <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs font-medium text-[#627D89]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#1D5368]" />
+                  <p className="mt-2 inline-flex items-center justify-center gap-1 text-xs font-medium text-[#3E626A]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#176B70]" />
                     <span>
                       {project.location}
                       {project.year ? ` • ${project.year}` : ""}
@@ -239,8 +239,8 @@ export function HeroSection() {
                     aria-label={`Projects slide ${idx + 1}`}
                     onClick={() => scrollToPage(idx)}
                     className={`h-1.5 rounded-full transition-all duration-200 ${isActive
-                      ? "w-7 bg-[#102D3A]"
-                      : "w-4 bg-[#D5E5E9] hover:bg-[#1D5368]"
+                      ? "w-7 bg-[#123C46]"
+                      : "w-4 bg-[#8BCBC1] hover:bg-[#123C46]"
                       }`}
                   />
                 );

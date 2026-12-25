@@ -57,11 +57,11 @@ export function DownloadDatasheetButton({ product }: { product: Product }) {
     <button
       type="button"
       onClick={handleDownload}
-      className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#102D3A] bg-white px-5 py-3 text-sm font-semibold text-[#102D3A] hover:bg-[#F0F7F9] transition-colors"
+      className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#123C46] bg-white px-5 py-3 text-sm font-semibold text-[#123C46] hover:bg-[#E8F5F1] transition-colors"
     >
       {downloaded ? (
         <>
-          <Check className="h-4 w-4 text-[#3D91A5]" />
+          <Check className="h-4 w-4 text-[#176B70]" />
           Datasheet Downloaded
         </>
       ) : (

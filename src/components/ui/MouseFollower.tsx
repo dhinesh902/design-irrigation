@@ -96,7 +96,7 @@ export function MouseFollower() {
           opacity: { duration: 0.16 },
           scale: { type: "spring", stiffness: 380, damping: 24 },
         }}
-        className="absolute left-0 top-0 -ml-3 -mt-3 h-6 w-6 rounded-full border-2 border-[#286F85]/80 bg-[#3D91A5]/15 shadow-[0_0_10px_rgba(61,145,165,0.25)]"
+        className="absolute left-0 top-0 -ml-3 -mt-3 h-6 w-6 rounded-full border-2 border-[#176B70]/80 bg-[#269A91]/15 shadow-[0_0_10px_rgba(23,107,112,0.25)]"
       />
 
       {/* Tiny inner animated dot */}
@@ -110,7 +110,7 @@ export function MouseFollower() {
           opacity: { duration: 0.12 },
           scale: { type: "spring", stiffness: 500, damping: 28 },
         }}
-        className="absolute left-0 top-0 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-[#3D91A5] ring-1 ring-[#102D3A]/35"
+        className="absolute left-0 top-0 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-[#269A91] ring-1 ring-[#123C46]/35"
       />
     </div>
   );

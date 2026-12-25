@@ -87,24 +87,24 @@ export function WhyChooseSection() {
 
   return (
     <section
-      className="relative overflow-x-clip bg-[#1D5368] py-20 lg:py-24 bg-cover bg-center lg:bg-fixed"
+      className="relative overflow-x-clip bg-[#176B70] py-20 lg:py-24 bg-cover bg-center lg:bg-fixed"
       style={{ backgroundImage: "url('/images/smart-irrigation.jpg')" }}
     >
       {/* Cool Cerulean-Teal Translucent Wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#286F85]/88 via-[#1D5368]/86 to-[#163E50]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#176B70]/88 via-[#176B70]/86 to-[#123C46]/90"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Top Centered Emblem + Eyebrow + Heading */}
         <Reveal>
           <div className="mx-auto flex max-w-xl items-center justify-center gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border-2 border-[#3D91A5] bg-[#102D3A] text-[#3D91A5] shadow-md">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl border-2 border-[#269A91] bg-[#123C46] text-[#8BCBC1] shadow-md">
               <Leaf className="h-7 w-7" strokeWidth={1.6} />
             </div>
             <div className="text-left">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#D5E5E9]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#8BCBC1]">
                 Why Choose Design Irrigation
               </p>
               <h2 className="mt-0.5 font-heading text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -122,7 +122,7 @@ export function WhyChooseSection() {
             onClick={() => scrollToCard(activeIndex - 1)}
             disabled={activeIndex === 0}
             aria-label="Previous advantage card"
-            className="hidden lg:flex absolute -left-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#102D3A] shadow-md transition-all hover:bg-[#102D3A] hover:text-[#3D91A5] disabled:pointer-events-none disabled:opacity-35"
+            className="hidden lg:flex absolute -left-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#123C46] shadow-md transition-all hover:bg-[#123C46] hover:text-[#8BCBC1] disabled:pointer-events-none disabled:opacity-35"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -132,7 +132,7 @@ export function WhyChooseSection() {
             onClick={() => scrollToCard(activeIndex + 1)}
             disabled={activeIndex >= advantages.length - 1}
             aria-label="Next advantage card"
-            className="hidden lg:flex absolute -right-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#102D3A] shadow-md transition-all hover:bg-[#102D3A] hover:text-[#3D91A5] disabled:pointer-events-none disabled:opacity-35"
+            className="hidden lg:flex absolute -right-5 top-1/2 z-20 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#123C46] shadow-md transition-all hover:bg-[#123C46] hover:text-[#8BCBC1] disabled:pointer-events-none disabled:opacity-35"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -148,25 +148,25 @@ export function WhyChooseSection() {
               return (
                 <div
                   key={item.title}
-                  className="group relative w-full shrink-0 snap-start rounded-lg bg-white p-8 shadow-[0_14px_34px_rgba(16,45,58,0.16)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#102D3A] hover:shadow-[0_20px_42px_rgba(16,45,58,0.28)] md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] sm:p-9"
+                  className="group relative w-full shrink-0 snap-start rounded-lg bg-white p-8 shadow-[0_14px_34px_rgba(18,60,70,0.16)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#123C46] hover:shadow-[0_20px_42px_rgba(18,60,70,0.28)] md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] sm:p-9"
                 >
                   {/* Aqua Outline Icon Top-Left */}
-                  <div className="inline-flex text-[#286F85] transition-transform duration-300 group-hover:scale-105 group-hover:text-[#3D91A5]">
+                  <div className="inline-flex text-[#176B70] transition-transform duration-300 group-hover:scale-105 group-hover:text-[#8BCBC1]">
                     <Icon className="h-12 w-12" strokeWidth={1.35} />
                   </div>
 
                   {/* Card Title */}
-                  <h3 className="mt-7 font-heading text-lg font-bold text-[#102D3A] transition-colors duration-300 group-hover:text-white">
+                  <h3 className="mt-7 font-heading text-lg font-bold text-[#123C46] transition-colors duration-300 group-hover:text-white">
                     {item.title}
                   </h3>
 
                   {/* Card Description */}
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#627D89] transition-colors duration-300 group-hover:text-white/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#3E626A] transition-colors duration-300 group-hover:text-white/80">
                     {item.description}
                   </p>
 
                   {/* Subtle Bottom Accent Bar */}
-                  <div className="mt-6 h-[2px] w-10 bg-transparent transition-all duration-300 group-hover:w-16 group-hover:bg-[#3D91A5]" />
+                  <div className="mt-6 h-[2px] w-10 bg-transparent transition-all duration-300 group-hover:w-16 group-hover:bg-[#269A91]" />
                 </div>
               );
             })}
@@ -191,7 +191,7 @@ export function WhyChooseSection() {
                 onClick={() => scrollToCard(idx)}
                 className={`rounded-full transition-all duration-200 ${
                   isActive
-                    ? "h-3 w-3 bg-white ring-2 ring-[#3D91A5]/60"
+                    ? "h-3 w-3 bg-white ring-2 ring-[#269A91]/60"
                     : "h-2 w-2 bg-white/40 hover:bg-white/75"
                 }`}
               />

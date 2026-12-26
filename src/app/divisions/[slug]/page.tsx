@@ -70,26 +70,26 @@ export default async function DivisionDetailPage({
   );
 
   return (
-    <div className="bg-white text-[#123C46]">
+    <div className="bg-white text-[#0F172A]">
       {/* Breadcrumb + Quick Sibling Division Switcher Strip */}
-      <div className="border-b border-[#8BCBC1] bg-[#E8F5F1]">
+      <div className="border-b border-[#CBE3F2] bg-[#F2F7FA]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#3E626A]"
+            className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#0F172A]"
           >
-            <Link href="/" className="transition-colors hover:text-[#123C46]">
+            <Link href="/" className="transition-colors hover:text-[#0F172A]">
               Home
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
               href="/solutions"
-              className="transition-colors hover:text-[#123C46]"
+              className="transition-colors hover:text-[#0F172A]"
             >
               Divisions
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
-            <span className="font-semibold text-[#123C46]">
+            <span className="font-semibold text-[#0F172A]">
               {division.title}
             </span>
           </nav>
@@ -104,8 +104,8 @@ export default async function DivisionDetailPage({
                   href={`/divisions/${item.slug}`}
                   className={`rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${
                     isCurrent
-                      ? "bg-[#123C46] text-white shadow-2xs"
-                      : "border border-[#8BCBC1] bg-white text-[#123C46] hover:border-[#123C46]"
+                      ? "bg-[#26619C] text-white shadow-2xs"
+                      : "border border-[#CBE3F2] bg-white text-[#0F172A] hover:border-[#26619C]"
                   }`}
                 >
                   {item.title}
@@ -117,7 +117,7 @@ export default async function DivisionDetailPage({
       </div>
 
       {/* 1. Asymmetric Olive-Forest Architectural Hero with Offset Layered Photo */}
-      <section className="relative overflow-hidden bg-[#123C46] py-16 text-white lg:py-24">
+      <section className="relative overflow-hidden bg-[#26619C] py-16 text-white lg:py-24">
         {/* Subtle Botanical SVG Motif */}
         <svg
           viewBox="0 0 200 200"
@@ -141,8 +141,8 @@ export default async function DivisionDetailPage({
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left Editorial Typography + CTAs */}
             <div className="lg:col-span-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8BCBC1] backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#269A91]" />
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#CBE3F2] backdrop-blur-xs">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0076B6]" />
                 {division.eyebrow}
               </p>
 
@@ -156,7 +156,7 @@ export default async function DivisionDetailPage({
 
               {/* Micro-Badges Row */}
               <div className="mt-6 flex flex-wrap items-center gap-3 text-xs font-semibold text-white/90">
-                <span className="rounded-full bg-[#176B70]/85 px-3.5 py-1.5">
+                <span className="rounded-full bg-[#0076B6]/85 px-3.5 py-1.5">
                   South India Turnkey Design
                 </span>
                 <span className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5">
@@ -170,7 +170,7 @@ export default async function DivisionDetailPage({
                   href={`/contact?subject=${encodeURIComponent(
                     `Division Consultation: ${division.title}`
                   )}`}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#176B70] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#123C46]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#0076B6] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#26619C]"
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>Request Consultation</span>
@@ -180,9 +180,9 @@ export default async function DivisionDetailPage({
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-[#123C46]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-[#0F172A]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#8BCBC1]" />
+                  <MessageCircle className="h-4 w-4 text-[#CBE3F2]" />
                   <span>WhatsApp Engineers</span>
                 </a>
               </div>
@@ -193,14 +193,14 @@ export default async function DivisionDetailPage({
               <div className="relative mx-auto max-w-xl lg:max-w-none">
                 <div
                   aria-hidden="true"
-                  className="absolute -right-3 -top-3 h-32 w-44 rounded-xl bg-[#176B70] sm:h-40 sm:w-56"
+                  className="absolute -right-3 -top-3 h-32 w-44 rounded-xl bg-[#0076B6] sm:h-40 sm:w-56"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute -bottom-3 -left-3 h-32 w-44 rounded-xl bg-[#269A91] sm:h-40 sm:w-56"
+                  className="absolute -bottom-3 -left-3 h-32 w-44 rounded-xl bg-[#0076B6] sm:h-40 sm:w-56"
                 />
 
-                <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-white/15 bg-[#123C46] shadow-2xl sm:h-[430px]">
+                <div className="relative h-80 w-full overflow-hidden rounded-2xl border border-white/15 bg-[#26619C] shadow-2xl sm:h-[430px]">
                   <Image
                     src={division.heroImage}
                     alt={division.title}
@@ -209,21 +209,21 @@ export default async function DivisionDetailPage({
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover object-center"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#123C46]/75 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#26619C]/75 via-transparent to-transparent" />
 
                   {/* Bottom Floating White Architectural Inset Badge */}
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white/95 p-4 text-[#123C46] shadow-lg backdrop-blur-xs">
+                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white/95 p-4 text-[#0F172A] shadow-lg backdrop-blur-xs">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#176B70]">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0076B6]">
                         Specialized Division
                       </p>
-                      <p className="mt-0.5 font-heading text-sm font-extrabold text-[#123C46]">
+                      <p className="mt-0.5 font-heading text-sm font-extrabold text-[#0F172A]">
                         {division.title} &amp; Automation
                       </p>
                     </div>
                     <Link
                       href="/projects"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#123C46] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#176B70]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#26619C] px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#0076B6]"
                     >
                       <span>Projects</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -242,7 +242,7 @@ export default async function DivisionDetailPage({
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             {/* Left Vertical Editorial Photo + Metric Badge */}
             <div className="lg:col-span-5">
-              <div className="relative h-80 overflow-hidden rounded-2xl border border-[#8BCBC1] bg-[#E8F5F1] shadow-sm sm:h-[440px]">
+              <div className="relative h-80 overflow-hidden rounded-2xl border border-[#CBE3F2] bg-[#F2F7FA] shadow-sm sm:h-[440px]">
                 <Image
                   src="/images/smart-irrigation.jpg"
                   alt={`${division.title} hydraulic design`}
@@ -250,10 +250,10 @@ export default async function DivisionDetailPage({
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-center"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#123C46]/75 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#26619C]/75 via-transparent to-transparent" />
 
-                <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-[#123C46]/85 p-4 text-white backdrop-blur-md">
-                  <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#8BCBC1]">
+                <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-white/20 bg-[#26619C]/85 p-4 text-white backdrop-blur-md">
+                  <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#CBE3F2]">
                     <Compass className="h-3.5 w-3.5" />
                     <span>Turnkey Engineering Workflow</span>
                   </div>
@@ -267,23 +267,23 @@ export default async function DivisionDetailPage({
 
             {/* Right Editorial Statement + Applications Pills */}
             <div className="lg:col-span-7">
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#123C46]">
-                <span className="h-[2px] w-7 bg-[#176B70]" />
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#0F172A]">
+                <span className="h-[2px] w-7 bg-[#0076B6]" />
                 <span>Division Overview</span>
               </div>
 
-              <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#123C46] sm:text-3xl lg:text-[2.2rem]">
+              <h2 className="mt-4 font-heading text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl lg:text-[2.2rem]">
                 Precision Delivery for {division.title}
               </h2>
 
-              <p className="mt-5 text-base leading-relaxed text-[#3E626A]">
+              <p className="mt-5 text-base leading-relaxed text-[#0F172A]">
                 {division.overview}
               </p>
 
               {/* Deployment Sectors 2-Column Grid */}
-              <div className="mt-8 border-t border-[#8BCBC1] pt-7">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#123C46]">
-                  <Layers className="h-4 w-4 text-[#176B70]" />
+              <div className="mt-8 border-t border-[#CBE3F2] pt-7">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+                  <Layers className="h-4 w-4 text-[#0076B6]" />
                   <span>Where We Deploy {division.title}</span>
                 </div>
 
@@ -291,10 +291,10 @@ export default async function DivisionDetailPage({
                   {division.applications.map((app) => (
                     <div
                       key={app}
-                      className="flex items-start gap-3 rounded-xl border border-[#8BCBC1] bg-[#E8F5F1] p-4 transition-colors hover:border-[#176B70]/50"
+                      className="flex items-start gap-3 rounded-xl border border-[#CBE3F2] bg-[#F2F7FA] p-4 transition-colors hover:border-[#0076B6]/50"
                     >
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#176B70]" />
-                      <span className="text-sm font-medium leading-snug text-[#123C46]">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0076B6]" />
+                      <span className="text-sm font-medium leading-snug text-[#0F172A]">
                         {app}
                       </span>
                     </div>
@@ -307,22 +307,22 @@ export default async function DivisionDetailPage({
       </section>
 
       {/* 3. Stylish Capabilities Showcase on Warm Cream Band (Hover-Dark Olive Flip Cards) */}
-      <section className="border-y border-[#8BCBC1] bg-[#E8F5F1] py-16 lg:py-20">
+      <section className="border-y border-[#CBE3F2] bg-[#F2F7FA] py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-end justify-between gap-4 pb-10">
             <div>
-              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#123C46]">
-                <span className="h-[2px] w-7 bg-[#176B70]" />
+              <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#0F172A]">
+                <span className="h-[2px] w-7 bg-[#0076B6]" />
                 <span>Core Strengths</span>
               </div>
-              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#123C46] sm:text-3xl">
+              <h2 className="mt-3 font-heading text-2xl font-extrabold tracking-tight text-[#0F172A] sm:text-3xl">
                 Key {division.title} Capabilities
               </h2>
             </div>
 
             <Link
               href="/solutions"
-              className="inline-flex items-center gap-2 rounded-md border border-[#8BCBC1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#123C46] transition-colors hover:border-[#269A91] hover:bg-[#176B70] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-md border border-[#CBE3F2] bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0F172A] transition-colors hover:border-[#0076B6] hover:bg-[#0076B6] hover:text-white"
             >
               <span>All Solutions</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -335,28 +335,28 @@ export default async function DivisionDetailPage({
               return (
                 <div
                   key={item.title}
-                  className="group flex flex-col justify-between rounded-xl border border-[#8BCBC1] border-t-[3px] border-t-[#269A91] bg-white p-7 shadow-[0_10px_28px_rgba(18,60,70,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#123C46] hover:bg-[#123C46] hover:shadow-[0_18px_38px_rgba(18,60,70,0.16)]"
+                  className="group flex flex-col justify-between rounded-xl border border-[#CBE3F2] border-t-[3px] border-t-[#0076B6] bg-white p-7 shadow-[0_10px_28px_rgba(38,97,156,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#26619C] hover:bg-[#26619C] hover:shadow-[0_18px_38px_rgba(38,97,156,0.16)]"
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F5F1] text-[#123C46] transition-colors duration-300 group-hover:bg-white/10 group-hover:text-[#8BCBC1]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F2F7FA] text-[#0F172A] transition-colors duration-300 group-hover:bg-white/10 group-hover:text-[#CBE3F2]">
                         <Icon className="h-6 w-6" strokeWidth={1.6} />
                       </span>
-                      <span className="font-heading text-xs font-extrabold tracking-wider text-[#3E626A] group-hover:text-[#8BCBC1]">
+                      <span className="font-heading text-xs font-extrabold tracking-wider text-[#0F172A] group-hover:text-[#CBE3F2]">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <h3 className="mt-6 font-heading text-lg font-bold text-[#123C46] transition-colors duration-300 group-hover:text-white">
+                    <h3 className="mt-6 font-heading text-lg font-bold text-[#0F172A] transition-colors duration-300 group-hover:text-white">
                       {item.title}
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#3E626A] transition-colors duration-300 group-hover:text-white/80">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#0F172A] transition-colors duration-300 group-hover:text-white/80">
                       {item.detail}
                     </p>
                   </div>
 
-                  <div className="mt-6 h-[2px] w-10 bg-transparent transition-all duration-300 group-hover:w-16 group-hover:bg-[#123C46]" />
+                  <div className="mt-6 h-[2px] w-10 bg-transparent transition-all duration-300 group-hover:w-16 group-hover:bg-[#26619C]" />
                 </div>
               );
             })}
@@ -370,18 +370,18 @@ export default async function DivisionDetailPage({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
-                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#123C46]">
-                  <span className="h-[2px] w-7 bg-[#176B70]" />
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#0F172A]">
+                  <span className="h-[2px] w-7 bg-[#0076B6]" />
                   <span>Featured Hardware</span>
                 </div>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#123C46] sm:text-3xl">
+                <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
                   Recommended Products for {division.title}
                 </h2>
               </div>
 
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-md border border-[#8BCBC1] bg-[#E8F5F1] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#123C46] transition-colors hover:border-[#269A91] hover:bg-[#176B70] hover:text-white"
+                className="inline-flex items-center gap-2 rounded-md border border-[#CBE3F2] bg-[#F2F7FA] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#0F172A] transition-colors hover:border-[#0076B6] hover:bg-[#0076B6] hover:text-white"
               >
                 <span>View All Products</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -393,7 +393,7 @@ export default async function DivisionDetailPage({
                 <Link
                   key={product.id}
                   href={`/products/${product.slug}`}
-                  className="group relative block h-56 overflow-hidden bg-[#E8F5F1] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
+                  className="group relative block h-56 overflow-hidden bg-[#F2F7FA] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
                 >
                   <Image
                     src={product.image}
@@ -403,7 +403,7 @@ export default async function DivisionDetailPage({
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#123C46]/92">
+                  <div className="absolute inset-x-0 bottom-0 bg-black/65 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#26619C]/92">
                     <h3 className="font-heading text-sm font-bold uppercase tracking-[0.07em] text-white line-clamp-1 sm:text-[15px]">
                       {product.name}
                     </h3>

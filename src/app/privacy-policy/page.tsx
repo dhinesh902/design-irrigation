@@ -59,7 +59,7 @@ const policySections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-[#E8F5F1]">
+    <div className="bg-[#F2F7FA]">
       <PolicySplitHero
         eyebrow="Company Policies"
         titlePrefix="Privacy"
@@ -75,21 +75,21 @@ export default function PrivacyPolicyPage() {
             return (
               <div
                 key={sec.number}
-                className="relative overflow-hidden rounded-2xl border border-[#8BCBC1] bg-white p-7 shadow-[0_8px_28px_rgba(18,60,70,0.05)]"
+                className="relative overflow-hidden rounded-2xl border border-[#CBE3F2] bg-white p-7 shadow-[0_8px_28px_rgba(38,97,156,0.05)]"
               >
-                <div className="absolute inset-x-0 top-0 h-1 bg-[#176B70]" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-[#0076B6]" />
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F5F1] text-[#123C46]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F2F7FA] text-[#0F172A]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="font-heading text-2xl font-extrabold text-[#8BCBC1]">
+                  <span className="font-heading text-2xl font-extrabold text-[#CBE3F2]">
                     {sec.number}
                   </span>
                 </div>
-                <h2 className="mt-4 font-heading text-lg font-bold text-[#123C46]">
+                <h2 className="mt-4 font-heading text-lg font-bold text-[#0F172A]">
                   {sec.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#3E626A]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#0F172A]">
                   {sec.body}
                 </p>
               </div>
@@ -98,9 +98,9 @@ export default function PrivacyPolicyPage() {
         </div>
 
         {/* Bottom Contact Callout */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#123C46] p-7 text-white sm:flex-row sm:items-center sm:p-9">
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-2xl bg-[#26619C] p-7 text-white sm:flex-row sm:items-center sm:p-9">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#8BCBC1]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#CBE3F2]">
               Privacy Questions
             </p>
             <h2 className="mt-1 font-heading text-xl font-bold sm:text-2xl">
@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
               Reach our team directly at{" "}
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="underline hover:text-[#8BCBC1]"
+                className="underline hover:text-[#CBE3F2]"
               >
                 {siteConfig.contact.email}
               </a>
@@ -119,7 +119,7 @@ export default function PrivacyPolicyPage() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#176B70] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#123C46] transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md bg-[#0076B6] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white hover:bg-[#26619C] transition-colors"
           >
             Contact Us
             <ArrowRight className="h-4 w-4" />

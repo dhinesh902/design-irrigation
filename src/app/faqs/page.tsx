@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function FaqsPage() {
   return (
-    <div className="bg-[#E8F5F1]">
+    <div className="bg-[#F2F7FA]">
       <PolicySplitHero
         eyebrow="Company Policies & Help"
         titlePrefix="Frequently Asked"

@@ -66,19 +66,19 @@ export function StatisticsSection() {
   ];
 
   return (
-    <section className="bg-[#E8F5F1] py-16 lg:py-20 border-b border-[#8BCBC1]">
+    <section className="bg-[#F2F7FA] py-16 lg:py-20 border-b border-[#CBE3F2]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, idx) => (
             <Reveal key={stat.label} delay={idx * 0.06}>
-              <div className="relative overflow-hidden rounded-lg border border-[#8BCBC1] border-t-[3px] border-t-[#176B70] bg-white p-7 text-center shadow-[0_8px_24px_rgba(18,60,70,0.05)] transition-transform duration-200 hover:-translate-y-0.5">
-                <p className="font-heading text-4xl font-extrabold tracking-tight text-[#123C46] sm:text-5xl">
+              <div className="relative overflow-hidden rounded-lg border border-[#CBE3F2] border-t-[3px] border-t-[#0076B6] bg-white p-7 text-center shadow-[0_8px_24px_rgba(38,97,156,0.05)] transition-transform duration-200 hover:-translate-y-0.5">
+                <p className="font-heading text-4xl font-extrabold tracking-tight text-[#0F172A] sm:text-5xl">
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </p>
-                <h3 className="mt-2.5 font-heading text-base font-bold text-[#123C46]">
+                <h3 className="mt-2.5 font-heading text-base font-bold text-[#0F172A]">
                   {stat.label}
                 </h3>
-                <p className="mt-1 text-xs text-[#3E626A]">{stat.caption}</p>
+                <p className="mt-1 text-xs text-[#0F172A]">{stat.caption}</p>
               </div>
             </Reveal>
           ))}

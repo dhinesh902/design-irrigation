@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #123C46;
-  --secondary: #176B70;
-  --accent: #269A91;
-  --highlight: #8BCBC1;
-  --background: #E8F5F1;
+  --primary: #0076B6;
+  --secondary: #26619C;
+  --accent: #0076B6;
+  --highlight: #CBE3F2;
+  --background: #F2F7FA;
   --surface: #FFFFFF;
-  --text-primary: #123C46;
-  --text-secondary: #3E626A;
-  --border: #8BCBC1;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --border: #CBE3F2;
 }
 
 @theme inline {
@@ -27,14 +27,14 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--background);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,

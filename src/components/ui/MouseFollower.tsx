@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
@@ -30,6 +30,9 @@ export function MouseFollower() {
   const [isInteractive, setIsInteractive] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
 
+  const visibleRef = useRef(false);
+  const interactiveRef = useRef(false);
+
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
 
@@ -47,26 +50,51 @@ export function MouseFollower() {
     const interactiveSelector =
       'a, button, [role="button"], input, select, textarea, label, [data-cursor="interactive"]';
 
+    let rafId = 0;
+    let latestTarget: EventTarget | null = null;
+
+    const flushInteractiveState = () => {
+      rafId = 0;
+      const el = latestTarget as HTMLElement | null;
+      const nextInteractive = Boolean(el?.closest?.(interactiveSelector));
+      if (nextInteractive !== interactiveRef.current) {
+        interactiveRef.current = nextInteractive;
+        setIsInteractive(nextInteractive);
+      }
+    };
+
     const handleMouseMove = (event: MouseEvent) => {
       mouseX.set(event.clientX);
       mouseY.set(event.clientY);
-      setIsVisible(true);
 
-      const target = event.target as HTMLElement | null;
-      setIsInteractive(Boolean(target?.closest(interactiveSelector)));
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
+
+      latestTarget = event.target;
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(flushInteractiveState);
+      }
     };
 
-    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setIsVisible(false);
+      }
+    };
     const handleMouseDown = () => setIsPressed(true);
     const handleMouseUp = () => setIsPressed(false);
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     window.addEventListener("blur", handleMouseLeave);
-    window.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("mousedown", handleMouseDown, { passive: true });
+    window.addEventListener("mouseup", handleMouseUp, { passive: true });
 
     return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       window.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("blur", handleMouseLeave);
@@ -87,7 +115,7 @@ export function MouseFollower() {
     >
       {/* Small outer rounded spring ring */}
       <motion.div
-        style={{ x: ringX, y: ringY }}
+        style={{ x: ringX, y: ringY, willChange: "transform" }}
         animate={{
           opacity: isVisible ? 1 : 0,
           scale: ringScale,
@@ -96,12 +124,12 @@ export function MouseFollower() {
           opacity: { duration: 0.16 },
           scale: { type: "spring", stiffness: 380, damping: 24 },
         }}
-        className="absolute left-0 top-0 -ml-3 -mt-3 h-6 w-6 rounded-full border-2 border-[#176B70]/80 bg-[#269A91]/15 shadow-[0_0_10px_rgba(23,107,112,0.25)]"
+        className="absolute left-0 top-0 -ml-3 -mt-3 h-6 w-6 rounded-full border-2 border-[#0076B6]/80 bg-[#0076B6]/15"
       />
 
       {/* Tiny inner animated dot */}
       <motion.div
-        style={{ x: dotX, y: dotY }}
+        style={{ x: dotX, y: dotY, willChange: "transform" }}
         animate={{
           opacity: isVisible ? 1 : 0,
           scale: dotScale,
@@ -110,7 +138,7 @@ export function MouseFollower() {
           opacity: { duration: 0.12 },
           scale: { type: "spring", stiffness: 500, damping: 28 },
         }}
-        className="absolute left-0 top-0 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-[#269A91] ring-1 ring-[#123C46]/35"
+        className="absolute left-0 top-0 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-[#0076B6] ring-1 ring-[#26619C]/35"
       />
     </div>
   );

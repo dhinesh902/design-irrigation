@@ -11,8 +11,9 @@ import {
   Send,
   X,
 } from "lucide-react";
-import { getWhatsAppHref, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { productCategories } from "@/data/products";
+import { apiService } from "@/services/apiService";
 
 interface QuoteFormErrors {
   fullName?: string;
@@ -71,7 +72,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
   const [errors, setErrors] = useState<QuoteFormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] || null;
@@ -146,64 +147,36 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setServerError(null);
+    setSuccessMessage(null);
 
     const clientErrors = validate();
     setErrors(clientErrors);
     if (Object.keys(clientErrors).length > 0) return;
 
-    const details: string[] = [
-      `Application Type: ${applicationType}`,
-      `Project Type: ${projectType}`,
-      `Project Location: ${projectLocation.trim()}`,
-      `Required Products: ${requiredProducts}`,
-    ];
-    if (quantity.trim()) details.push(`Quantity: ${quantity.trim()}`);
-    if (estimatedArea.trim()) {
-      details.push(
-        `Estimated Area: ${estimatedArea.trim()}${areaUnit ? ` ${areaUnit}` : ""
-        }`
-      );
-    } else if (areaUnit) {
-      details.push(`Preferred Area Unit: ${areaUnit}`);
-    }
-    if (preferredContactMethod) {
-      details.push(`Preferred Contact Method: ${preferredContactMethod}`);
-    }
+    const formData = new FormData();
+    formData.append("fullname", fullName.trim());
+    formData.append("emailaddress", email.trim());
+    formData.append("phonenumber", phone.trim());
+    formData.append("companyname", companyName.trim());
+    formData.append("applicationtype", applicationType);
+    formData.append("projectlocation", projectLocation.trim());
+    formData.append("projecttype", projectType);
+    formData.append("requiredproducts", JSON.stringify([requiredProducts]));
+    formData.append("quantity", quantity.trim());
+    formData.append("estimatedarea", estimatedArea.trim());
+    formData.append("areaunit", areaUnit);
+    formData.append("preferredcontactmethod", preferredContactMethod);
     if (attachment) {
-      details.push(
-        `Attachment: ${attachment.name} (${Math.max(
-          1,
-          Math.round(attachment.size / 1024)
-        )} KB)`
-      );
+      formData.append("attachment", attachment);
     }
-
-    const composedMessage = `${projectDescription.trim()}\n\n[${details.join(
-      " | "
-    )}]`;
+    formData.append("projectdescription", projectDescription.trim());
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName: fullName.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          companyName: companyName.trim(),
-          subject: `Quote Request: ${requiredProducts} (${applicationType})`,
-          message: composedMessage,
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        setServerError(data.error || "Unable to submit quote request.");
-        return;
-      }
-
-      setReferenceId(data.referenceId);
+      const res = await apiService.submitQuote(formData);
+      setSuccessMessage(
+        res.message || "Quote request submitted successfully."
+      );
       setFullName("");
       setEmail("");
       setPhone("");
@@ -219,9 +192,11 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
       setPreferredContactMethod("");
       clearAttachment();
       setErrors({});
-    } catch {
+    } catch (error) {
       setServerError(
-        "Network error while submitting your quote request. Please try again or reach us via WhatsApp."
+        error instanceof Error
+          ? error.message
+          : "Network error while submitting your quote request. Please try again or reach us via WhatsApp."
       );
     } finally {
       setSubmitting(false);
@@ -229,24 +204,24 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
   };
 
   const inputBase =
-    "h-12 w-full rounded-md bg-[#E8F5F1] px-4 text-sm text-[#123C46] placeholder:text-[#3E626A] border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2";
+    "h-12 w-full rounded-md bg-[#F2F7FA] px-4 text-sm text-[#0F172A] placeholder:text-[#0F172A]/60 border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2";
 
   return (
     <div
       id="send-quote-form"
-      className="rounded-2xl border border-[#8BCBC1] bg-white p-6 shadow-[0_14px_40px_rgba(18,60,70,0.06)] sm:p-10 lg:p-12"
+      className="rounded-2xl border border-[#CBE3F2] bg-white p-6 shadow-[0_14px_40px_rgba(38,97,156,0.06)] sm:p-10 lg:p-12"
     >
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Sidebar Editorial Column matching ContactForm */}
         <div className="flex flex-col justify-between lg:col-span-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#176B70]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0076B6]">
               Estimate &amp; BOQ
             </p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#123C46] sm:text-4xl lg:text-[2.45rem]">
+            <h2 className="mt-2 font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.45rem]">
               Send Quote Request
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-[#3E626A]">
+            <p className="mt-5 text-sm leading-relaxed text-[#0F172A]">
               Share your site area, application type, and required irrigation
               components to receive a customized Bill of Quantities (BOQ) and
               project quote from our Erode or Coimbatore engineering desk.
@@ -259,7 +234,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation on LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -276,7 +251,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation on YouTube"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -293,7 +268,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation on Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -310,7 +285,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation Website Updates"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <Globe className="h-4 w-4" />
               </a>
@@ -320,19 +295,17 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
 
         {/* Right 2-Column Quote Input Form */}
         <div className="lg:col-span-8">
-          {referenceId && (
+          {successMessage && (
             <div
               role="status"
-              className="mb-5 flex items-start gap-3 rounded-md border border-[#176B70]/30 bg-[#E8F5F1] p-4 text-sm text-[#176B70]"
+              className="mb-5 flex items-start gap-3 rounded-md border border-[#0076B6]/30 bg-[#F2F7FA] p-4 text-sm text-[#0076B6]"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#176B70]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0076B6]" />
               <div>
-                <p className="font-bold">Quote Request Sent Successfully</p>
-                <p className="mt-0.5 text-xs text-[#3E626A]">
-                  Reference ID:{" "}
-                  <span className="font-semibold">{referenceId}</span>. Our
-                  sales engineering team will review your requirements and get
-                  back shortly.
+                <p className="font-bold">{successMessage}</p>
+                <p className="mt-0.5 text-xs text-[#0F172A]">
+                  Our sales engineering team will review your requirements and
+                  get back shortly.
                 </p>
               </div>
             </div>
@@ -363,8 +336,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Full Name *"
                   className={`${inputBase} ${errors.fullName
-                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                    : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                     }`}
                 />
                 {errors.fullName && (
@@ -385,8 +358,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address *"
                   className={`${inputBase} ${errors.email
-                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                    : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                     }`}
                 />
                 {errors.email && (
@@ -407,8 +380,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone Number *"
                   className={`${inputBase} ${errors.phone
-                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                    : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                     }`}
                 />
                 {errors.phone && (
@@ -428,7 +401,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="Company Name"
-                  className={`${inputBase} focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 />
               </div>
 
@@ -444,8 +417,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                     value={applicationType}
                     onChange={(e) => setApplicationType(e.target.value)}
                     className={`${inputBase} appearance-none pr-9 ${errors.applicationType
-                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                        : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                       }`}
                   >
                     <option value="">Application Type *</option>
@@ -455,7 +428,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
                 </div>
                 {errors.applicationType && (
                   <p className="mt-1 text-xs text-red-600">
@@ -477,8 +450,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   onChange={(e) => setProjectLocation(e.target.value)}
                   placeholder="Project Location (City / District) *"
                   className={`${inputBase} ${errors.projectLocation
-                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                    : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                     }`}
                 />
                 {errors.projectLocation && (
@@ -500,8 +473,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
                     className={`${inputBase} appearance-none pr-9 ${errors.projectType
-                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                        : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                       }`}
                   >
                     <option value="">Project Type *</option>
@@ -511,7 +484,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
                 </div>
                 {errors.projectType && (
                   <p className="mt-1 text-xs text-red-600">
@@ -532,8 +505,8 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                     value={requiredProducts}
                     onChange={(e) => setRequiredProducts(e.target.value)}
                     className={`${inputBase} appearance-none pr-9 ${errors.requiredProducts
-                        ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                        : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                       }`}
                   >
                     <option value="">Required Products *</option>
@@ -549,7 +522,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                       Multiple Products (Described Below)
                     </option>
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
                 </div>
                 {errors.requiredProducts && (
                   <p className="mt-1 text-xs text-red-600">
@@ -570,7 +543,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
                   placeholder="Quantity (e.g., 500 m, 25 rotors)"
-                  className={`${inputBase} focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 />
               </div>
 
@@ -586,7 +559,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   value={estimatedArea}
                   onChange={(e) => setEstimatedArea(e.target.value)}
                   placeholder="Estimated Area"
-                  className={`${inputBase} focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 />
               </div>
 
@@ -600,7 +573,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   name="areaUnit"
                   value={areaUnit}
                   onChange={(e) => setAreaUnit(e.target.value)}
-                  className={`${inputBase} appearance-none pr-9 focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} appearance-none pr-9 focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 >
                   <option value="">Area Unit (Optional)</option>
                   {areaUnits.map((unit) => (
@@ -609,7 +582,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
               </div>
 
               {/* Preferred Contact Method (Optional Dropdown: Email / Phone / WhatsApp) */}
@@ -625,7 +598,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   name="preferredContactMethod"
                   value={preferredContactMethod}
                   onChange={(e) => setPreferredContactMethod(e.target.value)}
-                  className={`${inputBase} appearance-none pr-9 focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} appearance-none pr-9 focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 >
                   <option value="">Preferred Contact Method (Optional)</option>
                   {contactMethods.map((method) => (
@@ -634,7 +607,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
               </div>
 
               {/* Attachment (Optional File Upload: PDF / Image) */}
@@ -642,10 +615,10 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                 <label htmlFor="quote-attachment" className="sr-only">
                   Attachment (PDF / Image)
                 </label>
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-[#8BCBC1] bg-[#E8F5F1] px-4 py-3 text-sm text-[#123C46]">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-dashed border-[#CBE3F2] bg-[#F2F7FA] px-4 py-3 text-sm text-[#0F172A]">
                   <div className="flex min-w-0 items-center gap-2.5">
-                    <Paperclip className="h-4 w-4 shrink-0 text-[#176B70]" />
-                    <span className="truncate text-xs text-[#3E626A] sm:text-sm">
+                    <Paperclip className="h-4 w-4 shrink-0 text-[#0076B6]" />
+                    <span className="truncate text-xs text-[#0F172A] sm:text-sm">
                       {attachment
                         ? `${attachment.name} (${Math.max(
                           1,
@@ -661,7 +634,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                         type="button"
                         onClick={clearAttachment}
                         aria-label="Remove attachment"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#123C46] hover:bg-red-50 hover:text-red-600"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#0F172A] hover:bg-red-50 hover:text-red-600"
                       >
                         <X className="h-3.5 w-3.5" />
                       </button>
@@ -669,7 +642,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="rounded-md border border-[#176B70] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#176B70] transition-colors hover:bg-[#176B70] hover:text-white"
+                      className="rounded-md border border-[#0076B6] bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0076B6] transition-colors hover:bg-[#0076B6] hover:text-white"
                     >
                       {attachment ? "Change File" : "Choose File"}
                     </button>
@@ -704,9 +677,9 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
                   value={projectDescription}
                   onChange={(e) => setProjectDescription(e.target.value)}
                   placeholder="Project Description (crop/turf details, water source, pressure or timeline) *"
-                  className={`w-full rounded-md bg-[#E8F5F1] p-4 text-sm text-[#123C46] placeholder:text-[#3E626A] border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2 ${errors.projectDescription
-                      ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                  className={`w-full rounded-md bg-[#F2F7FA] p-4 text-sm text-[#0F172A] placeholder:text-[#0F172A]/60 border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2 ${errors.projectDescription
+                    ? "border-red-400 focus:border-red-500 focus:ring-red-200"
+                    : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                     }`}
                 />
                 {errors.projectDescription && (
@@ -721,7 +694,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#176B70] px-8 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-xs transition-colors hover:bg-[#123C46] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0076B6] px-8 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-xs transition-colors hover:bg-[#26619C] disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -742,7 +715,7 @@ export function SendQuoteForm({ bottomSlot }: SendQuoteFormProps) {
 
       {/* Bottom Embedded Offices & Map View Inside Form Container */}
       {bottomSlot && (
-        <div className="mt-10 border-t border-[#8BCBC1] pt-10">
+        <div className="mt-10 border-t border-[#CBE3F2] pt-10">
           {bottomSlot}
         </div>
       )}

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { productCategories } from "@/data/products";
+import { apiService } from "@/services/apiService";
 
 interface FormErrors {
   fullName?: string;
@@ -54,7 +55,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   if (initialSubject !== prevInitialSubject) {
     setPrevInitialSubject(initialSubject);
@@ -92,40 +93,34 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setServerError(null);
+    setSuccessMessage(null);
     const clientErrors = validate();
     setErrors(clientErrors);
     if (Object.keys(clientErrors).length > 0) return;
 
+    const interestedParts = [selectedProduct, subject.trim()].filter(Boolean);
+    const interested = interestedParts.join(" — ") || "General Enquiry";
+
     const contextLines: string[] = [];
-    if (selectedProduct) contextLines.push(`Product: ${selectedProduct}`);
+    if (companyName.trim()) contextLines.push(`Company: ${companyName.trim()}`);
     if (address.trim()) contextLines.push(`Address: ${address.trim()}`);
     if (city.trim()) contextLines.push(`City/District: ${city.trim()}`);
 
-    const composedMessage =
+    const composedDescription =
       contextLines.length > 0
         ? `${message.trim()}\n\n[${contextLines.join(" | ")}]`
         : message.trim();
 
     setSubmitting(true);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          fullName,
-          email,
-          phone,
-          companyName,
-          subject,
-          message: composedMessage,
-        }),
+      const res = await apiService.submitContactUs({
+        fullname: fullName.trim(),
+        mobile: phone.trim(),
+        email: email.trim(),
+        interested,
+        description: composedDescription,
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setServerError(data.error || "Unable to submit enquiry.");
-        return;
-      }
-      setReferenceId(data.referenceId);
+      setSuccessMessage(res.message || "Contact submitted successfully");
       setSelectedProduct("");
       setFullName("");
       setCompanyName("");
@@ -136,9 +131,11 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
       setSubject("");
       setMessage("");
       setErrors({});
-    } catch {
+    } catch (error) {
       setServerError(
-        "Network error while submitting your message. Please try again or reach us via WhatsApp."
+        error instanceof Error
+          ? error.message
+          : "Network error while submitting your message. Please try again or reach us via WhatsApp."
       );
     } finally {
       setSubmitting(false);
@@ -146,25 +143,25 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
   };
 
   const inputBase =
-    "h-12 w-full rounded-md bg-[#E8F5F1] px-4 text-sm text-[#123C46] placeholder:text-[#3E626A] border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2";
+    "h-12 w-full rounded-md bg-[#F2F7FA] px-4 text-sm text-[#0F172A] placeholder:text-[#0F172A]/60 border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2";
 
   return (
     <div
       id="contact-form"
-      className="rounded-2xl border border-[#8BCBC1] bg-white p-6 shadow-[0_14px_40px_rgba(18,60,70,0.06)] sm:p-10 lg:p-12"
+      className="rounded-2xl border border-[#CBE3F2] bg-white p-6 shadow-[0_14px_40px_rgba(38,97,156,0.06)] sm:p-10 lg:p-12"
     >
       {/* Top 2-Column Editorial Form matching Reference Image 2 */}
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Sidebar Info Column */}
         <div className="lg:col-span-4 flex flex-col justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#176B70]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#0076B6]">
               Contact Now
             </p>
-            <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#123C46] sm:text-4xl lg:text-[2.5rem] leading-[1.1]">
+            <h2 className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl lg:text-[2.5rem] leading-[1.1]">
               Get in Touch with Us
             </h2>
-            <p className="mt-5 text-sm leading-relaxed text-[#3E626A]">
+            <p className="mt-5 text-sm leading-relaxed text-[#0F172A]">
               Do you have questions for Design Irrigation, would you like to
               know more about a product or service, or leave us a message?
             </p>
@@ -176,7 +173,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation on LinkedIn"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -193,7 +190,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation on YouTube"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -210,7 +207,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation on Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -227,7 +224,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Design Irrigation Website Updates"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F5F1] text-[#123C46] transition-colors hover:bg-[#176B70] hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F2F7FA] text-[#0F172A] transition-colors hover:bg-[#0076B6] hover:text-white"
               >
                 <Globe className="h-4 w-4" />
               </a>
@@ -238,7 +235,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                 href={getWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-md bg-[#176B70] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-xs transition-colors hover:bg-[#123C46]"
+                className="inline-flex items-center justify-center rounded-md bg-[#0076B6] px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-xs transition-colors hover:bg-[#26619C]"
               >
                 WhatsApp Quick Chat
               </a>
@@ -248,18 +245,16 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
 
         {/* Right 2-Column Clean Input Form */}
         <div className="lg:col-span-8">
-          {referenceId && (
+          {successMessage && (
             <div
               role="status"
-              className="mb-5 flex items-start gap-3 rounded-md border border-[#176B70]/30 bg-[#E8F5F1] p-4 text-sm text-[#176B70]"
+              className="mb-5 flex items-start gap-3 rounded-md border border-[#0076B6]/30 bg-[#F2F7FA] p-4 text-sm text-[#0076B6]"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#176B70]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0076B6]" />
               <div>
-                <p className="font-bold">Message Sent Successfully</p>
-                <p className="mt-0.5 text-xs text-[#3E626A]">
-                  Reference ID:{" "}
-                  <span className="font-semibold">{referenceId}</span>. Our
-                  team will contact you shortly.
+                <p className="font-bold">{successMessage}</p>
+                <p className="mt-0.5 text-xs text-[#0F172A]">
+                  Our team will review your inquiry and contact you shortly.
                 </p>
               </div>
             </div>
@@ -287,7 +282,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   name="productCategory"
                   value={selectedProduct}
                   onChange={(e) => setSelectedProduct(e.target.value)}
-                  className={`${inputBase} appearance-none pr-9 border-[#8BCBC1]/40 focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} appearance-none pr-9 border-[#CBE3F2]/40 focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 >
                   <option value="">Click to select Product</option>
                   {productCategories.map((cat) => (
@@ -299,7 +294,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                     Complete Turnkey System
                   </option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
               </div>
 
               {/* Select Purpose / Subject */}
@@ -316,7 +311,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                     className={`${inputBase} appearance-none pr-9 ${
                       errors.subject
                         ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                        : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                        : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                     }`}
                   >
                     <option value="">Click to select Purpose *</option>
@@ -326,7 +321,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
                 </div>
                 {errors.subject && (
                   <p className="mt-1 text-xs text-red-600">{errors.subject}</p>
@@ -348,7 +343,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   className={`${inputBase} ${
                     errors.fullName
                       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                   }`}
                 />
                 {errors.fullName && (
@@ -368,7 +363,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="Company / Farm Name"
-                  className={`${inputBase} focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 />
               </div>
 
@@ -384,7 +379,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Address"
-                  className={`${inputBase} focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 />
               </div>
 
@@ -400,7 +395,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="City / Town / District"
-                  className={`${inputBase} focus:border-[#176B70] focus:ring-[#176B70]/25`}
+                  className={`${inputBase} focus:border-[#0076B6] focus:ring-[#0076B6]/25`}
                 />
               </div>
 
@@ -419,7 +414,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   className={`${inputBase} ${
                     errors.email
                       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                   }`}
                 />
                 {errors.email && (
@@ -442,7 +437,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   className={`${inputBase} ${
                     errors.phone
                       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                   }`}
                 />
                 {errors.phone && (
@@ -462,10 +457,10 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Comment / Message *"
-                  className={`w-full rounded-md bg-[#E8F5F1] p-4 text-sm text-[#123C46] placeholder:text-[#3E626A] border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
+                  className={`w-full rounded-md bg-[#F2F7FA] p-4 text-sm text-[#0F172A] placeholder:text-[#0F172A]/60 border border-transparent transition-colors focus:bg-white focus:outline-none focus:ring-2 ${
                     errors.message
                       ? "border-red-400 focus:border-red-500 focus:ring-red-200"
-                      : "focus:border-[#176B70] focus:ring-[#176B70]/25"
+                      : "focus:border-[#0076B6] focus:ring-[#0076B6]/25"
                   }`}
                 />
                 {errors.message && (
@@ -478,7 +473,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#176B70] px-8 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-xs transition-colors hover:bg-[#123C46] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#0076B6] px-8 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-xs transition-colors hover:bg-[#26619C] disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -499,7 +494,7 @@ export function ContactForm({ bottomSlot }: ContactFormProps) {
 
       {/* Bottom Embedded Offices & Map View Inside Form Container */}
       {bottomSlot && (
-        <div className="mt-10 border-t border-[#8BCBC1] pt-10">
+        <div className="mt-10 border-t border-[#CBE3F2] pt-10">
           {bottomSlot}
         </div>
       )}

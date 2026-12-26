@@ -53,10 +53,10 @@ export function PolicySplitHero({
       : HelpCircle;
 
   return (
-    <section className="relative overflow-hidden bg-[#123C46] pt-12 text-white sm:pt-16">
+    <section className="relative overflow-hidden bg-[#26619C] pt-12 text-white sm:pt-16">
       {/* Subtle architectural geometric accents */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#269A91]/15 blur-3xl" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-[#176B70]/30 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#0076B6]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-[#0076B6]/30 blur-3xl" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -87,14 +87,14 @@ export function PolicySplitHero({
         {/* Main 2-Column Hero Grid */}
         <div className="grid grid-cols-1 items-end gap-8 pb-12 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#8BCBC1] backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#CBE3F2] backdrop-blur-sm">
               <ActiveIcon className="h-3.5 w-3.5" />
               <span>{eyebrow}</span>
             </div>
 
             <h1 className="mt-4 font-heading text-4xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.08]">
               {titlePrefix}{" "}
-              <span className="text-[#8BCBC1]">{titleAccent}</span>
+              <span className="text-[#CBE3F2]">{titleAccent}</span>
             </h1>
 
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
@@ -105,7 +105,7 @@ export function PolicySplitHero({
           {/* Right Glass Summary Card */}
           <div className="lg:col-span-4">
             <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-md">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#8BCBC1]">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#CBE3F2]">
                 Official Policy Desk
               </p>
               <p className="mt-1.5 text-sm font-semibold text-white">
@@ -120,12 +120,12 @@ export function PolicySplitHero({
                   href={`mailto:${siteConfig.contact.email}`}
                   className="inline-flex items-center gap-1.5 font-medium text-white/90 hover:text-white transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#8BCBC1]" />
+                  <Mail className="h-3.5 w-3.5 text-[#CBE3F2]" />
                   {siteConfig.contact.email}
                 </a>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1 font-semibold text-[#8BCBC1] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 font-semibold text-[#CBE3F2] hover:text-white transition-colors"
                 >
                   Enquire
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -146,16 +146,16 @@ export function PolicySplitHero({
                 href={tab.href}
                 className={`relative inline-flex items-center gap-2 rounded-t-xl px-5 py-3.5 text-xs font-bold transition-all sm:text-sm ${
                   isActive
-                    ? "bg-[#E8F5F1] text-[#123C46] shadow-sm"
+                    ? "bg-[#F2F7FA] text-[#0F172A] shadow-sm"
                     : "bg-white/10 text-white/85 hover:bg-white/20 hover:text-white"
                 }`}
               >
                 {isActive && (
-                  <span className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-[#269A91]" />
+                  <span className="absolute inset-x-0 top-0 h-1 rounded-t-xl bg-[#0076B6]" />
                 )}
                 <Icon
                   className={`h-4 w-4 ${
-                    isActive ? "text-[#8BCBC1]" : "text-white/75"
+                    isActive ? "text-[#CBE3F2]" : "text-white/75"
                   }`}
                 />
                 <span>{tab.label}</span>

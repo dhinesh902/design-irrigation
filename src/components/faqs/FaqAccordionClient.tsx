@@ -90,14 +90,14 @@ export function FaqAccordionClient() {
   return (
     <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* Intro Callout Card */}
-      <div className="mb-8 rounded-2xl border border-[#8BCBC1] bg-white p-6 shadow-[0_10px_30px_rgba(18,60,70,0.06)] sm:p-8">
+      <div className="mb-8 rounded-2xl border border-[#CBE3F2] bg-white p-6 shadow-[0_10px_30px_rgba(38,97,156,0.06)] sm:p-8">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#176B70]">
-              <HelpCircle className="h-4 w-4 text-[#8BCBC1]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0076B6]">
+              <HelpCircle className="h-4 w-4 text-[#CBE3F2]" />
               The Advantages of Owning an Automatic Sprinkler System
             </div>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#3E626A]">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#0F172A]">
               If you are considering installing an automatic sprinkler system on
               your own or hiring a professional team to execute the work, these
               answers help you plan the most convenient and water-efficient way
@@ -107,21 +107,21 @@ export function FaqAccordionClient() {
 
           {/* Search Input */}
           <div className="relative w-full shrink-0 lg:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#3E626A]" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions..."
               aria-label="Search FAQs"
-              className="h-11 w-full rounded-xl border border-[#8BCBC1] bg-[#E8F5F1] pl-10 pr-9 text-sm text-[#123C46] placeholder:text-gray-400 focus:border-[#176B70] focus:bg-white focus:outline-none"
+              className="h-11 w-full rounded-xl border border-[#CBE3F2] bg-[#F2F7FA] pl-10 pr-9 text-sm text-[#0F172A] placeholder:text-gray-400 focus:border-[#0076B6] focus:bg-white focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
                 aria-label="Clear FAQ search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#123C46]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#0F172A]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -132,14 +132,14 @@ export function FaqAccordionClient() {
 
       {/* Accordion Q&A List */}
       {filteredFaqs.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[#8BCBC1] bg-white p-12 text-center">
-          <p className="font-heading text-lg font-bold text-[#123C46]">
+        <div className="rounded-2xl border border-dashed border-[#CBE3F2] bg-white p-12 text-center">
+          <p className="font-heading text-lg font-bold text-[#0F172A]">
             No matching questions found
           </p>
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="mt-4 rounded-full bg-[#123C46] px-5 py-2 text-xs font-semibold text-white"
+            className="mt-4 rounded-full bg-[#26619C] px-5 py-2 text-xs font-semibold text-white"
           >
             Show All Questions
           </button>
@@ -153,8 +153,8 @@ export function FaqAccordionClient() {
                 key={faq.id}
                 className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
                   isOpen
-                    ? "border-[#176B70] shadow-[0_12px_32px_rgba(18,60,70,0.08)]"
-                    : "border-[#8BCBC1] hover:border-[#176B70]"
+                    ? "border-[#0076B6] shadow-[0_12px_32px_rgba(38,97,156,0.08)]"
+                    : "border-[#CBE3F2] hover:border-[#0076B6]"
                 }`}
               >
                 <button
@@ -167,26 +167,26 @@ export function FaqAccordionClient() {
                     <span
                       className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-heading text-xs font-bold transition-colors ${
                         isOpen
-                          ? "bg-[#123C46] text-[#8BCBC1]"
-                          : "bg-[#E8F5F1] text-[#123C46]"
+                          ? "bg-[#26619C] text-[#CBE3F2]"
+                          : "bg-[#F2F7FA] text-[#0F172A]"
                       }`}
                     >
                       Q{faq.id}
                     </span>
-                    <span className="font-heading text-base font-bold text-[#123C46] sm:text-lg">
+                    <span className="font-heading text-base font-bold text-[#0F172A] sm:text-lg">
                       {faq.question}
                     </span>
                   </div>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#123C46] transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#176B70]" : ""
+                    className={`h-5 w-5 shrink-0 text-[#0F172A] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#0076B6]" : ""
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-[#8BCBC1] bg-[#E8F5F1] px-6 py-5 pl-[4.5rem]">
-                    <p className="text-sm leading-relaxed text-[#3E626A] sm:text-base">
+                  <div className="border-t border-[#CBE3F2] bg-[#F2F7FA] px-6 py-5 pl-[4.5rem]">
+                    <p className="text-sm leading-relaxed text-[#0F172A] sm:text-base">
                       {faq.answer}
                     </p>
                   </div>
@@ -198,10 +198,10 @@ export function FaqAccordionClient() {
       )}
 
       {/* Conclusion & Expert Support Strip */}
-      <div className="mt-10 rounded-3xl bg-[#123C46] p-7 text-white shadow-lg sm:p-9">
+      <div className="mt-10 rounded-3xl bg-[#26619C] p-7 text-white shadow-lg sm:p-9">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8BCBC1]">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#CBE3F2]">
               <CheckCircle2 className="h-4 w-4" />
               Ready to Get Started?
             </div>
@@ -226,14 +226,14 @@ export function FaqAccordionClient() {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-[#176B70] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-md hover:bg-[#123C46] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md bg-[#0076B6] px-6 py-3 text-xs font-extrabold uppercase tracking-[0.14em] text-white shadow-md hover:bg-[#26619C] transition-colors"
             >
               <span>Ask Our Team</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <a
               href="tel:+919688766107"
-              className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-[#123C46] transition-colors"
+              className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white hover:bg-white hover:text-[#0F172A] transition-colors"
             >
               <Phone className="h-4 w-4" />
               Call Now

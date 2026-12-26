@@ -9,7 +9,27 @@ const nextConfig: NextConfig = {
         hostname: "powerful-amusement-4a345eda17.media.strapiapp.com",
         pathname: "/**",
       },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "5000",
+        pathname: "/uploads/**",
+      },
     ],
+  },
+  async rewrites() {
+    const backendUrl = (
+      process.env.API_BASE_URL ||
+      process.env.BACKEND_API_URL ||
+      "http://localhost:5000"
+    ).replace(/\/+$/, "");
+
+    return [
+      {
+        source: "/uploads/:path*",
+        destination: `${backendUrl}/uploads/:path*`,
+      },
+    ];
   },
   experimental: {
     turbopackPluginRuntimeStrategy: "forceWorkerThreads",

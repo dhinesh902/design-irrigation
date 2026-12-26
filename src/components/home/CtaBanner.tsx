@@ -16,16 +16,15 @@ export function CtaBanner({
   buttonHref = "/contact",
 }: CtaBannerProps) {
   return (
-    <section className="relative overflow-hidden bg-[#123C46] py-20 lg:py-24 text-white">
+    <section className="relative overflow-hidden bg-[#26619C] py-20 lg:py-24 text-white">
       <div className="absolute inset-0">
-        <Image
-          src="/images/cta-landscape.jpg"
+        <img
+          src="https://media.istockphoto.com/id/638155104/photo/water-sprinklers.jpg?s=612x612&w=0&k=20&c=uD2a0x8RWaDhPizGvvpNSzw5wi8zgAuArrxg166gXkQ="
           alt="Irrigated sustainable green landscape"
-          fill
           sizes="100vw"
-          className="object-cover opacity-35"
+          className="object-cover opacity-35 w-full h-full"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#123C46]/90 via-[#123C46]/82 to-[#123C46]/75" />
+        {/* <div className="absolute inset-0 bg-gradient-to-r from-[#26619C]/90 via-[#26619C]/82 to-[#26619C]/75" /> */}
       </div>
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
@@ -41,14 +40,14 @@ export function CtaBanner({
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
             href={buttonHref}
-            className="inline-flex items-center gap-2.5 rounded-md bg-[#176B70] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#123C46]"
+            className="inline-flex items-center gap-2.5 rounded-md bg-[#0076B6] px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.15em] text-white shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#26619C]"
           >
             <span>{buttonText}</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 rounded-md border border-white/50 bg-white/10 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-all hover:bg-white hover:text-[#123C46]"
+            className="inline-flex items-center gap-2 rounded-md border border-white/50 bg-white/10 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white backdrop-blur-xs transition-all hover:bg-white hover:text-[#0F172A]"
           >
             Browse Products
           </Link>

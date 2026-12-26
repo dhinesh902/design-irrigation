@@ -17,14 +17,14 @@ export async function readOptionalJsonBody(request: Request): Promise<unknown> {
 }
 
 /**
- * Proxies a request to the configured upstream backend base URL (http://localhost:5000 by default).
+ * Proxies a request to the configured upstream backend base URL.
  */
 export async function proxyBackendRequest({
   endpoint,
   method,
   body,
 }: ProxyOptions): Promise<NextResponse> {
-  const baseUrl = API_CONFIG.backendBaseUrl;
+  const baseUrl = API_CONFIG.baseUrl.replace(/\/+$/, "");
   const normalizedEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
   const targetUrl = `${baseUrl}${normalizedEndpoint}`;
 

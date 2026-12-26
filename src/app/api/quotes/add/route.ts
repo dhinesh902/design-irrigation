@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const baseUrl = API_CONFIG.backendBaseUrl;
+  const baseUrl = API_CONFIG.baseUrl.replace(/\/+$/, "");
   const targetUrl = `${baseUrl}${API_ENDPOINTS.quotes.add}`;
 
   const controller = new AbortController();

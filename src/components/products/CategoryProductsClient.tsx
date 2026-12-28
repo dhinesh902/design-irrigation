@@ -57,8 +57,8 @@ export function CategoryProductsClient({
       const categories =
         categoriesRes.status === "fulfilled"
           ? categoriesRes.value.filter(
-              (cat) => !cat.status || cat.status.toLowerCase() === "active"
-            )
+            (cat) => !cat.status || cat.status.toLowerCase() === "active"
+          )
           : [];
 
       if (productsRes.status === "rejected") {
@@ -106,8 +106,8 @@ export function CategoryProductsClient({
   const products = useMemo(
     () =>
       fetchState &&
-      fetchState.categoryId === categoryId &&
-      fetchState.tick === reloadTick
+        fetchState.categoryId === categoryId &&
+        fetchState.tick === reloadTick
         ? fetchState.products
         : [],
     [fetchState, categoryId, reloadTick]
@@ -116,8 +116,8 @@ export function CategoryProductsClient({
   const categories = useMemo(
     () =>
       fetchState &&
-      fetchState.categoryId === categoryId &&
-      fetchState.tick === reloadTick
+        fetchState.categoryId === categoryId &&
+        fetchState.tick === reloadTick
         ? fetchState.categories
         : [],
     [fetchState, categoryId, reloadTick]
@@ -125,8 +125,8 @@ export function CategoryProductsClient({
 
   const error =
     fetchState &&
-    fetchState.categoryId === categoryId &&
-    fetchState.tick === reloadTick
+      fetchState.categoryId === categoryId &&
+      fetchState.tick === reloadTick
       ? fetchState.error
       : null;
 
@@ -250,9 +250,8 @@ export function CategoryProductsClient({
                 <h2 className="mt-2 font-heading text-2xl font-bold text-[#0F172A] sm:text-3xl">
                   {isLoading
                     ? "Loading Products..."
-                    : `Showing ${filteredProducts.length} ${
-                        filteredProducts.length === 1 ? "Product" : "Products"
-                      }`}
+                    : `Showing ${filteredProducts.length} ${filteredProducts.length === 1 ? "Product" : "Products"
+                    }`}
                 </h2>
               </div>
 
@@ -287,11 +286,10 @@ export function CategoryProductsClient({
                     <Link
                       key={cat.id}
                       href={`/products/category/${cat.id}`}
-                      className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${
-                        isActive
+                      className={`rounded-md px-3.5 py-2 text-xs font-semibold transition-colors ${isActive
                           ? "bg-[#26619C] text-white"
                           : "border border-[#CBE3F2] bg-[#F2F7FA] text-[#0F172A] hover:border-[#26619C] hover:bg-white"
-                      }`}
+                        }`}
                     >
                       {cat.categoryname}
                     </Link>
@@ -399,24 +397,24 @@ export function CategoryProductsClient({
                         {(product.radius ||
                           product.precipitationrate ||
                           product.warranty) && (
-                          <div className="flex flex-wrap gap-1.5">
-                            {product.radius && (
-                              <span className="rounded bg-[#F2F7FA] px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
-                                Radius: {product.radius}
-                              </span>
-                            )}
-                            {product.precipitationrate && (
-                              <span className="rounded bg-[#F2F7FA] px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
-                                Rate: {product.precipitationrate}
-                              </span>
-                            )}
-                            {product.warranty && (
-                              <span className="rounded bg-[#CBE3F2]/60 px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
-                                Warranty: {product.warranty}
-                              </span>
-                            )}
-                          </div>
-                        )}
+                            <div className="flex flex-wrap gap-1.5">
+                              {product.radius && (
+                                <span className="rounded bg-[#F2F7FA] px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
+                                  Radius: {product.radius}
+                                </span>
+                              )}
+                              {product.precipitationrate && (
+                                <span className="rounded bg-[#F2F7FA] px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
+                                  Rate: {product.precipitationrate}
+                                </span>
+                              )}
+                              {product.warranty && (
+                                <span className="rounded bg-[#CBE3F2]/60 px-2.5 py-1 text-[10px] font-semibold text-[#0F172A]">
+                                  Warranty: {product.warranty}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                         <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#0076B6]">
                           <span>View Product Details</span>

@@ -102,11 +102,10 @@ export default async function DivisionDetailPage({
                 <Link
                   key={item.slug}
                   href={`/divisions/${item.slug}`}
-                  className={`rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${
-                    isCurrent
+                  className={`rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors ${isCurrent
                       ? "bg-[#26619C] text-white shadow-2xs"
                       : "border border-[#CBE3F2] bg-white text-[#0F172A] hover:border-[#26619C]"
-                  }`}
+                    }`}
                 >
                   {item.title}
                 </Link>

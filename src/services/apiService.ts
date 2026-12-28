@@ -530,8 +530,16 @@ export function resolveMediaUrl(path?: string | null): string {
   if (raw.startsWith("http://") || raw.startsWith("https://")) {
     return raw;
   }
-  if (raw.startsWith("/")) {
+  if (
+    raw.startsWith("/images/") ||
+    raw === "/di-logo.png" ||
+    raw === "/hero.jpeg"
+  ) {
     return raw;
   }
-  return `/${raw}`;
+  const baseUrl = API_CONFIG.baseUrl.replace(/\/+$/, "");
+  if (raw.startsWith("/")) {
+    return `${baseUrl}${raw}`;
+  }
+  return `${baseUrl}/${raw}`;
 }

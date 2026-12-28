@@ -90,11 +90,10 @@ export function FeaturedProducts() {
             role="tab"
             aria-selected={activeTab === "products"}
             onClick={() => setActiveTab("products")}
-            className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
-              activeTab === "products"
-                ? "bg-[#26619C] text-white"
-                : "bg-[#F2F7FA] text-[#0F172A] hover:bg-[#CBE3F2]"
-            }`}
+            className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${activeTab === "products"
+              ? "bg-[#26619C] text-white"
+              : "bg-[#F2F7FA] text-[#0F172A] hover:bg-[#CBE3F2]"
+              }`}
           >
             Products
             {activeTab === "products" && (
@@ -110,11 +109,10 @@ export function FeaturedProducts() {
             role="tab"
             aria-selected={activeTab === "solutions"}
             onClick={() => setActiveTab("solutions")}
-            className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${
-              activeTab === "solutions"
-                ? "bg-[#26619C] text-white"
-                : "bg-[#F2F7FA] text-[#0F172A] hover:bg-[#CBE3F2]"
-            }`}
+            className={`relative py-4 text-center font-heading text-xs font-semibold uppercase tracking-[0.18em] transition-colors sm:text-sm ${activeTab === "solutions"
+              ? "bg-[#26619C] text-white"
+              : "bg-[#F2F7FA] text-[#0F172A] hover:bg-[#CBE3F2]"
+              }`}
           >
             Solutions
             {activeTab === "solutions" && (
@@ -224,12 +222,11 @@ export function FeaturedProducts() {
                     href="/products"
                     className="group relative block h-56 overflow-hidden bg-[#26619C] shadow-xs transition-shadow duration-300 hover:shadow-lg sm:h-60"
                   >
-                    <Image
-                      src="/images/hero-irrigation.jpg"
+                    <img
+                      src="https://m.media-amazon.com/images/I/81F6AszFAGL.jpg"
                       alt="Full Irrigation Product Catalog"
-                      fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover w-full h-full opacity-80 transition-transform duration-500 group-hover:scale-105"
                     />
 
                     <div className="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-3 text-center transition-colors duration-200 group-hover:bg-[#26619C]/95">
